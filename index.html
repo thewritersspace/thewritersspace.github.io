@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A space to express yourself, discover new perspectives, and grow as a writer.">
+
+<title>The Writer's Space</title>
+
+<style>
+
+:root {
+    --cream: #f7f2e9;
+    --paper: #fffaf2;
+    --brown: #40362e;
+    --muted: #796b5d;
+    --accent: #89735b;
+    --border: #d6c9b7;
+    --sand: #eee5d7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: Georgia, serif;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 3px solid #89735b;
+    outline-offset: 5px;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1350px;
+    margin: auto;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+header nav a {
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+    transition: 0.2s;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: #70583f;
+    border-bottom-color: var(--accent);
+}
+
+/* HOMEPAGE BACKGROUND */
+
+.hero {
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 55px 25px;
+
+    background-color: #eee5d7;
+
+   background-image:
+    linear-gradient(
+        to bottom,
+        #f7f2e9 0%,
+        rgba(247, 242, 233, 0.60) 22%,
+        rgba(247, 242, 233, 0.60) 78%,
+        #f7f2e9 100%
+    ),
+    url("./homepage.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    max-width: 850px;
+    width: 100%;
+}
+
+h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 10px 0 20px;
+}
+
+.motto {
+    font-size: clamp(19px, 3vw, 25px);
+    font-style: italic;
+    color: #594735;
+    margin: 15px 0;
+}
+
+.divider {
+    width: 75px;
+    height: 1px;
+    background: #ad987c;
+    margin: 25px auto;
+}
+
+.description {
+    max-width: 580px;
+    margin: 25px auto 30px;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #40362e;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    color: #705b46;
+    text-transform: uppercase;
+    line-height: 1.7;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #79634e;
+    color: #fffaf2;
+    text-decoration: none;
+    padding: 15px 30px;
+    border: 1px solid #79634e;
+    border-radius: 4px;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.primary-button:hover {
+    background: #5c4937;
+    border-color: #5c4937;
+    transform: translateY(-2px);
+}
+
+/* MAIN PATHWAYS */
+
+.pathways {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px 65px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+h2 {
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 28px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+    background: #f0e7d9;
+    box-shadow: 0 10px 25px #40362e12;
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.category h3 {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 16px 0;
+}
+
+.category p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 0 0 25px;
+}
+
+.card-link {
+    display: block;
+    margin-top: auto;
+    padding-top: 12px;
+    color: #70583f;
+    font-size: 14px;
+}
+
+/* THE UNWRITTEN */
+
+.unwritten {
+    background: var(--sand);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.unwritten-content {
+    max-width: 720px;
+    margin: auto;
+}
+
+.unwritten h2 {
+    margin: 18px 0;
+    font-style: italic;
+}
+
+.unwritten p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.unwritten-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #70583f;
+    border-bottom: 1px solid var(--accent);
+    padding: 8px 0;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.unwritten-link:hover {
+    color: var(--brown);
+}
+
+/* CLOSING SECTION */
+
+.about {
+    text-align: center;
+    padding: 60px 25px;
+}
+
+.about h2 {
+    margin: 15px 0;
+}
+
+.about p {
+    max-width: 610px;
+    margin: 20px auto;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.about-symbol {
+    font-size: 28px;
+    color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 35px 25px;
+    background: #f1e9dc;
+}
+
+.footer-title {
+    font-size: 22px;
+    margin: 5px 0 12px;
+}
+
+.footer-motto {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: #705b46;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* PRIVACY AND COMMUNITY GUIDELINES */
+
+.footer-policies {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 25px;
+    max-width: 500px;
+    margin: 20px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-policies a {
+    font-size: 12px;
+    color: #705b46;
+    text-decoration: none;
+}
+
+.footer-policies a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 800px) {
+
+    .nav-container {
+        flex-direction: column;
+        padding: 18px 15px;
+        gap: 14px;
+    }
+
+    header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+    }
+
+    header nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 45px 20px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: auto;
+        gap: 16px;
+    }
+
+    .category {
+        padding: 30px 25px;
+    }
+
+    .pathways {
+        padding: 45px 20px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+
+    .unwritten,
+    .about {
+        padding: 45px 25px;
+    }
+
+    .footer-policies {
+        gap: 10px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+    .category:hover,
+    .primary-button:hover {
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="nav-container">
+
+        <a href="index.html" class="brand">
+
+            <svg class="logo"
+                 viewBox="0 0 48 48"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.4"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <circle cx="24" cy="24" r="22"/>
+
+                <path d="M9 17 Q17 13 24 20
+                         Q31 13 39 17
+                         V33 Q31 29 24 36
+                         Q17 29 9 33 Z"/>
+
+                <path d="M24 20 V36"/>
+
+                <path d="M24 18
+                         Q20 8 33 6
+                         Q33 14 24 18"/>
+
+                <path d="M24 18 L30 10"/>
+
+            </svg>
+
+            <span>THE WRITER'S SPACE</span>
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="index.html"
+               class="active"
+               aria-current="page">Home</a>
+
+            <a href="read.html">Read</a>
+
+            <a href="write.html">Write</a>
+
+            <a href="help.html">Help Creating</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>The Writer’s Space</h1>
+
+            <p class="motto">
+                Made for writers, by writers.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="description">
+                A place to express yourself,
+                discover the words of others,
+                and grow into the writer
+                you want to become.
+            </p>
+
+            <a href="#pathways" class="primary-button">
+                Find Your Words &nbsp; →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN PATHWAYS -->
+
+    <section class="pathways" id="pathways">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">
+                Your story starts here
+            </p>
+
+            <h2>Where would you like to begin?</h2>
+
+            <p>
+                There is no right way to start.
+                Find the space that feels right for you.
+            </p>
+
+        </div>
+
+        <div class="categories">
+
+            <!-- READ -->
+
+            <a href="read.html" class="category">
+
+                <svg class="category-icon"
+                     viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M5 9 Q16 5 24 13
+                             Q32 5 43 9
+                             V37 Q32 33 24 41
+                             Q16 33 5 37 Z"/>
+
+                    <path d="M24 13 V41"/>
+
+                    <path d="M10 16 Q17 14 20 19
+                             M10 23 Q17 21 20 26
+                             M28 19 Q34 14 38 16
+                             M28 26 Q34 21 38 23"/>
+
+                </svg>
+
+                <h3>I want to read</h3>
+
+                <p>
+                    Discover poems, stories and thoughts.
+                    Explore writing by emotion and find
+                    words that resonate with you.
+                </p>
+
+                <span class="card-link">
+                    Explore Writing &nbsp; →
+                </span>
+
+            </a>
+
+            <!-- WRITE -->
+
+            <a href="write.html" class="category">
+
+                <svg class="category-icon"
+                     viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M9 39 L35 10"/>
+
+                    <path d="M15 32
+                             C5 15 23 3 42 5
+                             C42 23 30 37 15 32 Z"/>
+
+                    <path d="M22 24 L20 13
+                             M28 18 L37 18
+                             M16 31 L27 30"/>
+
+                    <path d="M6 43 H35"/>
+
+                </svg>
+
+                <h3>I want to write</h3>
+
+                <p>
+                    Express yourself freely,
+                    save your drafts, explore journaling
+                    and strengthen your writing.
+                </p>
+
+                <span class="card-link">
+                    Open Writing Studio &nbsp; →
+                </span>
+
+            </a>
+
+            <!-- HELP CREATING -->
+
+            <a href="help.html" class="category">
+
+                <svg class="category-icon"
+                     viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M24 4
+                             Q24 24 44 24
+                             Q24 24 24 44
+                             Q24 24 4 24
+                             Q24 24 24 4 Z"/>
+
+                    <path d="M39 3 V13 M34 8 H44
+                             M9 35 V45 M4 40 H14"/>
+
+                </svg>
+
+                <h3>I need inspiration</h3>
+
+                <p>
+                    Discover writing prompts,
+                    creative exercises and tools
+                    to help you find the right words.
+                </p>
+
+                <span class="card-link">
+                    Find Inspiration &nbsp; →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- THE UNWRITTEN -->
+
+    <section class="unwritten">
+
+        <div class="unwritten-content">
+
+            <p class="eyebrow">
+                A moment of inspiration
+            </p>
+
+            <h2>
+                One beginning.<br>
+                A thousand different endings.
+            </h2>
+
+            <p>
+                Every week, a new sentence awaits.
+                Discover The Unwritten, our weekly
+                creative writing challenge, and see
+                where a single sentence takes you.
+            </p>
+
+            <a href="unwritten.html" class="unwritten-link">
+                Discover This Week's Prompt &nbsp; →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="about">
+
+        <div class="about-symbol" aria-hidden="true">
+            ✧
+        </div>
+
+        <h2>Every voice deserves a space.</h2>
+
+        <p>
+            You don't need to be an experienced writer.
+            You don't need the perfect words.
+            You just need somewhere to begin.
+        </p>
+
+        <div class="divider"></div>
+
+        <p>
+            Whether you're searching for inspiration,
+            discovering new perspectives, or simply
+            making sense of your thoughts, there is
+            room here for your creativity.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p class="footer-title">
+        The Writer’s Space
+    </p>
+
+    <p class="footer-motto">
+        Made for writers, by writers.
+    </p>
+
+    <div class="footer-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="read.html">Read</a>
+
+        <a href="write.html">Write</a>
+
+        <a href="help.html">Creative Resources</a>
+
+        <a href="contact.html">Contact &amp; Support</a>
+
+    </div>
+
+    <nav class="footer-policies"
+         aria-label="Website policies">
+
+        <a href="privacy.html">
+            Privacy Policy
+        </a>
+
+        <a href="guidelines.html">
+            Community Guidelines
+        </a>
+
+    </nav>
+
+    <p class="copyright">
+        © <span id="year">2026</span> The Writer’s Space
+    </p>
+
+</footer>
+
+<script src="supabase.js"></script>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>

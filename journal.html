@@ -1,0 +1,1154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Journal | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2, h3 {
+    font-weight: normal;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+.back {
+    color: #89735b;
+    text-decoration: none;
+}
+
+.privacy-note {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 20px 25px;
+    margin: 25px 0;
+    line-height: 1.8;
+}
+
+.privacy-note h3 {
+    margin: 0 0 10px;
+}
+
+.privacy-note p {
+    margin: 5px 0;
+    color: #796b5d;
+    font-size: 14px;
+}
+
+.journal-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.entries-sidebar {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.entries-sidebar h2 {
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+button, input, textarea, select {
+    font-family: Georgia, serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.new-entry {
+    width: 100%;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px;
+    font-size: 15px;
+}
+
+.new-entry:hover {
+    background: #66523e;
+}
+
+.search-input {
+    width: 100%;
+    background: #fffaf2;
+    border: 1px solid #c9b9a4;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: #40362e;
+}
+
+#entry-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.entry-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 12px;
+    color: #40362e;
+    overflow-wrap: anywhere;
+}
+
+.entry-card:hover {
+    background: #e9decc;
+}
+
+.entry-card.active {
+    background: #e0d1bd;
+    border-color: #89735b;
+}
+
+.entry-title {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.entry-preview {
+    font-size: 13px;
+    color: #796b5d;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.entry-date {
+    font-size: 11px;
+    color: #89735b;
+    line-height: 1.6;
+}
+
+.journal-workspace {
+    min-width: 0;
+}
+
+.editor {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.title-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #d6c9b7;
+    padding: 15px 5px;
+    font-size: 27px;
+    color: #40362e;
+}
+
+.editor-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.category-select {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 5px;
+    padding: 10px;
+    color: #796b5d;
+    font-size: 14px;
+}
+
+#current-date {
+    color: #89735b;
+    font-size: 13px;
+}
+
+#journal-content {
+    width: 100%;
+    min-height: 440px;
+    padding: 15px 5px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #40362e;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #c9b9a4;
+    outline-offset: 3px;
+}
+
+.editor-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 0;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 12px;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.action-button {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 5px;
+    padding: 11px 14px;
+    color: #796b5d;
+    font-size: 13px;
+}
+
+.action-button:hover {
+    background: #e0d1bd;
+}
+
+.save-button {
+    background: #89735b;
+    color: white;
+    border-color: #89735b;
+}
+
+.delete-button {
+    color: #985d50;
+}
+
+.empty-message {
+    color: #89735b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#journal-message {
+    font-size: 13px;
+    color: #796b5d;
+    line-height: 1.7;
+}
+
+.journal-quote {
+    background: #eee5d7;
+    border-radius: 8px;
+    padding: 30px;
+    margin-top: 35px;
+    text-align: center;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+@media(max-width: 1100px) {
+
+    .journal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #entry-list {
+        max-height: 240px;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .editor {
+        padding: 18px;
+    }
+
+    #journal-content {
+        min-height: 330px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Just Between the Pages</h1>
+
+    <p class="motto">
+        Not every word is meant for the world.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <a href="help.html" class="back">
+        ← Back to Help Creating
+    </a>
+
+    <div class="privacy-note">
+
+        <h3>✧ A little space of your own.</h3>
+
+        <p>
+            Your journal entries are never automatically
+            published or shared with other writers.
+        </p>
+
+        <p>
+            Entries are saved locally in this browser.
+            They are not password-protected or encrypted,
+            and anyone with access to this browser may
+            be able to read them.
+        </p>
+
+        <p>
+            Clearing browser data may erase your entries.
+            Download important pieces to keep a backup.
+        </p>
+
+        <p>
+            The toolkit only sends the search terms you
+            manually enter to its vocabulary service.
+            Your journal is not automatically scanned.
+        </p>
+
+    </div>
+
+    <div class="journal-layout">
+
+        <aside class="entries-sidebar">
+
+            <h2>Your Pages</h2>
+
+            <button
+                type="button"
+                id="new-entry"
+                class="new-entry"
+            >
+                + New Entry
+            </button>
+
+            <input
+                type="search"
+                id="search-entries"
+                class="search-input"
+                placeholder="Search your pages..."
+                aria-label="Search journal entries"
+            >
+
+            <div id="entry-list"></div>
+
+        </aside>
+
+        <section class="journal-workspace">
+
+            <div class="editor">
+
+                <input
+                    type="text"
+                    id="journal-title"
+                    class="title-input"
+                    placeholder="Give this page a title..."
+                    aria-label="Journal title"
+                    maxlength="150"
+                >
+
+                <div class="editor-details">
+
+                    <select
+                        id="journal-category"
+                        class="category-select"
+                        aria-label="Journal category"
+                    >
+                        <option>Personal Journal</option>
+                        <option>Poems</option>
+                        <option>Narratives</option>
+                        <option>Thoughts</option>
+                        <option>Short Stories</option>
+                        <option>Other</option>
+                    </select>
+
+                    <span id="current-date"></span>
+
+                </div>
+
+                <textarea
+                    id="journal-content"
+                    placeholder="Whatever is on your mind, let it find its way onto the page..."
+                    aria-label="Journal writing"
+                    maxlength="30000"
+                    spellcheck="true"
+                    autocorrect="off"
+                    lang="en"
+                ></textarea>
+
+                <div class="editor-bottom">
+
+                    <span id="word-count">
+                        0 words
+                    </span>
+
+                    <span id="save-status">
+                        Ready to write
+                    </span>
+
+                </div>
+
+                <div class="editor-actions">
+
+                    <button
+                        type="button"
+                        id="save-entry"
+                        class="action-button save-button"
+                    >
+                        Save Entry
+                    </button>
+
+                    <button
+                        type="button"
+                        id="download-entry"
+                        class="action-button"
+                    >
+                        ↓ Download
+                    </button>
+
+                    <button
+                        type="button"
+                        id="delete-entry"
+                        class="action-button delete-button"
+                    >
+                        Delete Entry
+                    </button>
+
+                </div>
+
+                <p id="journal-message" role="status"></p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="journal-quote">
+
+        Some words are meant to be heard.
+        Others are simply meant to be written.
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer's Space</p>
+
+</footer>
+
+<script>
+
+const STORAGE_KEY = "writersSpaceJournal_v1";
+
+const titleInput =
+    document.getElementById("journal-title");
+
+const contentInput =
+    document.getElementById("journal-content");
+
+const categoryInput =
+    document.getElementById("journal-category");
+
+const entryList =
+    document.getElementById("entry-list");
+
+const searchInput =
+    document.getElementById("search-entries");
+
+const saveStatus =
+    document.getElementById("save-status");
+
+const journalMessage =
+    document.getElementById("journal-message");
+
+let entries = [];
+let currentId = null;
+let storageReadFailed = false;
+
+
+// LOAD SAVED ENTRIES
+
+try {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+        const parsed = JSON.parse(saved);
+
+        if (!Array.isArray(parsed)) {
+            throw new Error("Invalid journal data");
+        }
+
+        entries = parsed;
+
+    }
+
+} catch (error) {
+
+    storageReadFailed = true;
+
+    journalMessage.textContent =
+        "Your saved journal could not be loaded. " +
+        "Automatic saving is disabled to protect " +
+        "your existing entries. Download new writing.";
+
+}
+
+
+// SAVE TO BROWSER
+
+function persistEntries() {
+
+    if (storageReadFailed) {
+        return false;
+    }
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(entries)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        journalMessage.textContent =
+            "Your browser could not save this entry. " +
+            "Please download your writing as a backup.";
+
+        saveStatus.textContent = "Not saved";
+
+        return false;
+
+    }
+
+}
+
+
+// DATE FORMATTING
+
+function formatDate(date) {
+
+    return new Date(date).toLocaleDateString(
+        "en-US",
+        {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+// WORD COUNTER
+
+function updateWordCount() {
+
+    const text = contentInput.value.trim();
+
+    const words = text
+        ? text.split(/\s+/).length
+        : 0;
+
+    document.getElementById("word-count")
+        .textContent =
+        words + (words === 1 ? " word" : " words");
+
+}
+
+
+// CREATE A NEW ENTRY
+
+function createEntry() {
+
+    if (currentId !== null && !saveCurrentEntry()) {
+
+        if (!confirm(
+            "Your current entry could not be saved. " +
+            "Continue without saving it?"
+        )) {
+            return;
+        }
+
+    }
+
+    currentId = null;
+
+    titleInput.value = "";
+
+    contentInput.value = "";
+
+    categoryInput.value = "Personal Journal";
+
+    document.getElementById("current-date")
+        .textContent = formatDate(new Date());
+
+    saveStatus.textContent = "New entry";
+
+    if (!storageReadFailed) {
+        journalMessage.textContent = "";
+    }
+
+    updateWordCount();
+
+    renderEntries();
+
+    titleInput.focus();
+
+}
+
+
+// SAVE CURRENT ENTRY
+
+function saveCurrentEntry() {
+
+    const title = titleInput.value.trim();
+
+    const body = contentInput.value;
+
+    const category = categoryInput.value;
+
+    if (!title && !body.trim() && currentId === null) {
+
+        saveStatus.textContent = "Ready to write";
+
+        return true;
+
+    }
+
+    const now = new Date().toISOString();
+
+    let entry = entries.find(
+        item => item.id === currentId
+    );
+
+    if (!entry) {
+
+        currentId =
+            typeof crypto.randomUUID === "function"
+                ? crypto.randomUUID()
+                : Date.now().toString() +
+                  Math.random().toString(36).slice(2);
+
+        entry = {
+            id: currentId,
+            title: title,
+            body: body,
+            category: category,
+            created: now,
+            updated: now
+        };
+
+        entries.unshift(entry);
+
+    } else {
+
+        if (
+            entry.title !== title ||
+            entry.body !== body ||
+            entry.category !== category
+        ) {
+
+            entry.title = title;
+
+            entry.body = body;
+
+            entry.category = category;
+
+            entry.updated = now;
+
+        }
+
+    }
+
+    const saved = persistEntries();
+
+    if (saved) {
+
+        saveStatus.textContent =
+            "✓ Saved on this device";
+
+        journalMessage.textContent = "";
+
+    } else {
+
+        saveStatus.textContent = "Not saved";
+
+    }
+
+    document.getElementById("current-date")
+        .textContent = formatDate(entry.created);
+
+    renderEntries();
+
+    return saved;
+
+}
+
+
+// DISPLAY SAVED JOURNAL ENTRIES
+
+function renderEntries() {
+
+    entryList.replaceChildren();
+
+    const query =
+        searchInput.value.trim().toLowerCase();
+
+    const filtered = entries
+        .filter(entry => {
+
+            return [
+                entry.title,
+                entry.body,
+                entry.category,
+                formatDate(entry.created)
+            ]
+            .join(" ")
+            .toLowerCase()
+            .includes(query);
+
+        })
+        .sort((a, b) =>
+            new Date(b.updated) -
+            new Date(a.updated)
+        );
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty-message";
+
+        empty.textContent = query
+            ? "No matching pages found."
+            : "Your story begins here. Create your first page.";
+
+        entryList.appendChild(empty);
+
+        return;
+
+    }
+
+    filtered.forEach(entry => {
+
+        const card = document.createElement("button");
+
+        card.type = "button";
+
+        card.className = "entry-card";
+
+        if (entry.id === currentId) {
+
+            card.classList.add("active");
+
+            card.setAttribute("aria-current", "true");
+
+        }
+
+        const title = document.createElement("div");
+
+        title.className = "entry-title";
+
+        title.textContent =
+            entry.title || "Untitled Page";
+
+        const preview = document.createElement("div");
+
+        preview.className = "entry-preview";
+
+        preview.textContent =
+            entry.body.trim().slice(0, 85) +
+            (entry.body.trim().length > 85 ? "..." : "");
+
+        const date = document.createElement("div");
+
+        date.className = "entry-date";
+
+        date.textContent =
+            entry.category + " · " +
+            formatDate(entry.created);
+
+        card.append(title, preview, date);
+
+        card.addEventListener("click", () => {
+
+            openEntry(entry.id);
+
+        });
+
+        entryList.appendChild(card);
+
+    });
+
+}
+
+
+// OPEN AN EXISTING ENTRY
+
+function openEntry(id) {
+
+    if (id === currentId) {
+        return;
+    }
+
+    if (
+        currentId !== null ||
+        titleInput.value.trim() ||
+        contentInput.value.trim()
+    ) {
+
+        if (!saveCurrentEntry()) {
+
+            if (!confirm(
+                "Your current entry could not be saved. " +
+                "Open another entry anyway?"
+            )) {
+                return;
+            }
+
+        }
+
+    }
+
+    const entry = entries.find(
+        item => item.id === id
+    );
+
+    if (!entry) return;
+
+    currentId = entry.id;
+
+    titleInput.value = entry.title;
+
+    contentInput.value = entry.body;
+
+    categoryInput.value = entry.category;
+
+    document.getElementById("current-date")
+        .textContent = formatDate(entry.created);
+
+    saveStatus.textContent = "Existing entry";
+
+    updateWordCount();
+
+    renderEntries();
+
+}
+
+
+// DOWNLOAD AN ENTRY
+
+function downloadEntry() {
+
+    const title =
+        titleInput.value.trim() || "Untitled Page";
+
+    const body = contentInput.value;
+
+    const category = categoryInput.value;
+
+    if (!body.trim() && !titleInput.value.trim()) {
+
+        journalMessage.textContent =
+            "Write something before downloading.";
+
+        return;
+
+    }
+
+    const date =
+        document.getElementById("current-date")
+            .textContent;
+
+    const text =
+        title + "\n" +
+        category + "\n" +
+        date + "\n\n" +
+        body;
+
+    const blob = new Blob(
+        [text],
+        {type: "text/plain;charset=utf-8"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        title.replace(/[^a-zA-Z0-9 _-]/g, "_")
+        .slice(0, 100) + ".txt";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+
+
+// DELETE AN ENTRY
+
+function deleteEntry() {
+
+    if (currentId === null) {
+
+        journalMessage.textContent =
+            "There is no saved entry to delete.";
+
+        return;
+
+    }
+
+    const confirmed = confirm(
+        "Permanently delete this journal entry?"
+    );
+
+    if (!confirmed) return;
+
+    const previousEntries = entries.slice();
+
+    entries = entries.filter(
+        item => item.id !== currentId
+    );
+
+    if (!persistEntries()) {
+
+        entries = previousEntries;
+
+        renderEntries();
+
+        return;
+
+    }
+
+    currentId = null;
+
+    titleInput.value = "";
+
+    contentInput.value = "";
+
+    createEntry();
+
+    journalMessage.textContent = "Entry deleted.";
+
+}
+
+
+// AUTOMATIC SAVING
+
+function handleWriting() {
+
+    updateWordCount();
+
+    saveCurrentEntry();
+
+}
+
+titleInput.addEventListener(
+    "input", handleWriting
+);
+
+contentInput.addEventListener(
+    "input", handleWriting
+);
+
+categoryInput.addEventListener(
+    "change", handleWriting
+);
+
+
+// BUTTONS
+
+document.getElementById("new-entry")
+    .addEventListener("click", createEntry);
+
+document.getElementById("save-entry")
+    .addEventListener("click", saveCurrentEntry);
+
+document.getElementById("download-entry")
+    .addEventListener("click", downloadEntry);
+
+document.getElementById("delete-entry")
+    .addEventListener("click", deleteEntry);
+
+searchInput.addEventListener(
+    "input", renderEntries
+);
+
+
+// INITIALIZE JOURNAL
+
+renderEntries();
+
+if (entries.length > 0) {
+
+    const latest = entries.slice().sort(
+        (a, b) =>
+            new Date(b.updated) -
+            new Date(a.updated)
+    )[0];
+
+    openEntry(latest.id);
+
+} else {
+
+    createEntry();
+
+}
+
+</script>
+
+<!-- INTEGRATED WRITER'S TOOLKIT -->
+
+<script src="toolkit-sidebar.js"></script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

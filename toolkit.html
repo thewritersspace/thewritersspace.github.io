@@ -1,0 +1,1338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Writer's Toolkit</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2 {
+    font-size: 30px;
+    font-weight: normal;
+}
+
+h3 {
+    font-weight: normal;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 25px 70px;
+}
+
+.back {
+    color: #89735b;
+    text-decoration: none;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.tab {
+    padding: 13px 20px;
+    border: 1px solid #c9b9a4;
+    border-radius: 30px;
+    background: #fffaf2;
+    color: #796b5d;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #89735b;
+    color: white;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+.description {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.finder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 28px;
+    margin: 25px 0;
+}
+
+.finder-form label {
+    display: block;
+    color: #796b5d;
+    font-size: 15px;
+    margin: 12px 0 8px;
+}
+
+.finder-form input,
+.finder-form select,
+.finder-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #c9b9a4;
+    border-radius: 6px;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+.finder-form textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.search-button {
+    padding: 17px 22px;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.search-button:hover {
+    background: #66523e;
+}
+
+.search-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.clear-button {
+    background: transparent;
+    color: #89735b;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.word-card,
+.lesson {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.result-word {
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+.word-meta {
+    color: #89735b;
+    font-size: 13px;
+}
+
+.definition {
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.dictionary-link {
+    color: #89735b;
+    font-size: 14px;
+}
+
+.result-count {
+    color: #89735b;
+    font-style: italic;
+    margin: 25px 0;
+}
+
+.example {
+    background: #eee5d7;
+    border-left: 3px solid #89735b;
+    padding: 15px 20px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+details {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    margin: 15px 0;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.quote {
+    background: #eee5d7;
+    padding: 30px;
+    margin-top: 40px;
+    text-align: center;
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.8;
+    border-radius: 8px;
+}
+
+#word-results {
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .finder-form {
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+<script>
+if (new URLSearchParams(location.search).get("embedded") === "true") {
+    document.documentElement.classList.add("embedded");
+}
+</script>
+
+<style>
+.embedded header,
+.embedded .hero,
+.embedded .back,
+.embedded footer,
+.embedded .quote {
+    display: none;
+}
+
+.embedded .container {
+    padding: 15px;
+    max-width: 100%;
+}
+
+.embedded .tabs {
+    gap: 6px;
+    margin: 5px 0 20px;
+}
+
+.embedded .tab {
+    font-size: 12px;
+    padding: 9px 12px;
+}
+
+.embedded .field-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+}
+
+.embedded .finder-form {
+    padding: 15px;
+}
+
+.embedded h2 {
+    font-size: 23px;
+}
+
+.embedded .word-card {
+    padding: 15px;
+}
+
+.embedded .result-word {
+    font-size: 23px;
+}
+
+.embedded details {
+    padding: 15px;
+}
+
+.embedded summary {
+    font-size: 17px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>The Writer's Toolkit</h1>
+
+    <p class="motto">
+        Find the words. Keep your voice.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <a href="help.html" class="back">
+        ← Back to Help Creating
+    </a>
+
+    <div class="tabs">
+
+        <button type="button" class="tab active"
+            data-panel="words">Word Finder</button>
+
+        <button type="button" class="tab"
+            data-panel="devices">Literary Devices</button>
+
+        <button type="button" class="tab"
+            data-panel="grammar">Grammar Guide</button>
+
+        <button type="button" class="tab"
+            data-panel="strengthen">Strengthen Your Writing</button>
+
+    </div>
+
+    <!-- WORD FINDER -->
+
+    <section id="words" class="panel active">
+
+        <h2>Beyond the Ordinary Word</h2>
+
+        <p class="description">
+            Find the word you've been searching for.
+            Explore meanings, rhymes, sounds and
+            different shades of emotion.
+        </p>
+
+        <form id="word-form" class="finder-form">
+
+            <div>
+
+                <label for="word-input">
+                    Word or meaning
+                </label>
+
+                <input
+                    id="word-input"
+                    placeholder="e.g. sadness, beautiful, a distant memory"
+                    maxlength="150"
+                >
+
+            </div>
+
+            <div class="field-grid">
+
+                <div>
+
+                    <label for="rhyme-input">
+                        Rhymes with (optional)
+                    </label>
+
+                    <input
+                        id="rhyme-input"
+                        placeholder="e.g. night"
+                        maxlength="60"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="rhyme-type">
+                        Type of rhyme
+                    </label>
+
+                    <select id="rhyme-type">
+                        <option value="rel_rhy">
+                            Perfect rhyme
+                        </option>
+                        <option value="rel_nry">
+                            Near rhyme
+                        </option>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="tone-input">
+                        Emotional tone
+                    </label>
+
+                    <select id="tone-input">
+                        <option value="">Any tone</option>
+                        <option>Poetic</option>
+                        <option>Melancholy</option>
+                        <option>Dramatic</option>
+                        <option>Romantic</option>
+                        <option>Mysterious</option>
+                        <option>Nostalgic</option>
+                        <option>Hopeful</option>
+                        <option>Formal</option>
+                        <option>Casual</option>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="syllables-input">
+                        Number of syllables
+                    </label>
+
+                    <select id="syllables-input">
+                        <option value="">Any length</option>
+                        <option value="1">1 syllable</option>
+                        <option value="2">2 syllables</option>
+                        <option value="3">3 syllables</option>
+                        <option value="4">4 syllables</option>
+                        <option value="5">5+ syllables</option>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="starts-input">
+                        Starts with (optional)
+                    </label>
+
+                    <input
+                        id="starts-input"
+                        placeholder="e.g. s"
+                        maxlength="20"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="ends-input">
+                        Ends with (optional)
+                    </label>
+
+                    <input
+                        id="ends-input"
+                        placeholder="e.g. ing"
+                        maxlength="20"
+                    >
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <label for="part-input">
+                    Part of speech
+                </label>
+
+                <select id="part-input">
+                    <option value="">Any</option>
+                    <option value="n">Noun</option>
+                    <option value="v">Verb</option>
+                    <option value="adj">Adjective</option>
+                    <option value="adv">Adverb</option>
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="extra-input">
+                    Additional guidelines
+                </label>
+
+                <textarea
+                    id="extra-input"
+                    placeholder="Describe the feeling or context of the word you want..."
+                    maxlength="200"
+                ></textarea>
+
+            </div>
+
+            <p class="description" style="font-size:13px;">
+                All guidelines are optional.
+                Emotional tone and additional instructions
+                are search hints, not guaranteed matches.
+                Searches are sent to Datamuse.
+                Please do not include personal information
+                or private writing.
+            </p>
+
+            <button
+                type="button"
+                id="search-button"
+                class="search-button"
+            >
+                Discover Words
+            </button>
+
+            <button
+                type="button"
+                id="clear-button"
+                class="clear-button"
+            >
+                Clear All Filters
+            </button>
+
+        </form>
+
+        <div id="word-results" aria-live="polite"></div>
+
+    </section>
+
+    <!-- LITERARY DEVICES -->
+
+    <section id="devices" class="panel">
+
+        <h2>The Art Behind the Words</h2>
+
+        <p class="description">
+            Explore literary techniques that bring
+            depth, meaning and emotion to your writing.
+            Click each device to learn more.
+        </p>
+
+        <details>
+            <summary>Metaphor</summary>
+            <p>A direct comparison between two unlike things.</p>
+            <div class="example">
+                Her memories were locked doors.
+            </div>
+        </details>
+
+        <details>
+            <summary>Simile</summary>
+            <p>A comparison using like or as.</p>
+            <div class="example">
+                The words fell like autumn leaves.
+            </div>
+        </details>
+
+        <details>
+            <summary>Personification</summary>
+            <p>Giving human qualities to nonhuman things.</p>
+            <div class="example">
+                The wind whispered through the empty streets.
+            </div>
+        </details>
+
+        <details>
+            <summary>Imagery</summary>
+            <p>Language that appeals to the senses.</p>
+            <div class="example">
+                The scent of cinnamon lingered
+                in the warm kitchen.
+            </div>
+        </details>
+
+        <details>
+            <summary>Symbolism</summary>
+            <p>Using an object, action or image to represent
+            a deeper idea.</p>
+            <div class="example">
+                A wilting flower might represent
+                the passing of time.
+            </div>
+        </details>
+
+        <details>
+            <summary>Juxtaposition</summary>
+            <p>Placing contrasting ideas together to
+            emphasize their differences.</p>
+            <div class="example">
+                Laughter filled the room while
+                she sat in silence.
+            </div>
+        </details>
+
+        <details>
+            <summary>Foreshadowing</summary>
+            <p>Introducing hints about events that
+            may happen later.</p>
+            <div class="example">
+                Before leaving, he noticed a crack
+                in the old wooden bridge.
+            </div>
+        </details>
+
+        <details>
+            <summary>Anaphora</summary>
+            <p>Repeating words at the beginning of
+            successive phrases or sentences.</p>
+            <div class="example">
+                I remember the rain.
+                I remember the silence.
+                I remember the beginning.
+            </div>
+        </details>
+
+        <details>
+            <summary>Alliteration</summary>
+            <p>Repeating initial consonant sounds.</p>
+            <div class="example">
+                Soft shadows slipped across the sidewalk.
+            </div>
+        </details>
+
+        <details>
+            <summary>Oxymoron</summary>
+            <p>Combining seemingly contradictory words.</p>
+            <div class="example">
+                Deafening silence. Bittersweet memories.
+            </div>
+        </details>
+
+        <details>
+            <summary>Hyperbole</summary>
+            <p>Deliberate exaggeration for emphasis.</p>
+            <div class="example">
+                I waited a thousand years for an answer.
+            </div>
+        </details>
+
+        <details>
+            <summary>Motif</summary>
+            <p>A recurring image, object or idea that
+            contributes to a work's meaning.</p>
+            <div class="example">
+                Clocks appearing throughout a story
+                might reinforce its theme of time.
+            </div>
+        </details>
+
+        <details>
+            <summary>Assonance</summary>
+            <p>Repetition of vowel sounds in nearby words.</p>
+            <div class="example">
+                The pale rain traced the windowpane.
+            </div>
+        </details>
+
+        <details>
+            <summary>Consonance</summary>
+            <p>Repetition of consonant sounds in nearby words.</p>
+            <div class="example">
+                The blank book sank beneath the stack.
+            </div>
+        </details>
+
+        <details>
+            <summary>Enjambment</summary>
+            <p>Continuing a sentence beyond the end
+            of a line of poetry without a full pause.</p>
+            <div class="example">
+                I carried the morning<br>
+                into every room.
+            </div>
+        </details>
+
+    </section>
+
+    <!-- GRAMMAR GUIDE -->
+
+    <section id="grammar" class="panel">
+
+        <h2>Grammar Without the Confusion</h2>
+
+        <p class="description">
+            Understand the rules so you can decide
+            when to follow them and when to break
+            them intentionally.
+        </p>
+
+        <details>
+            <summary>Subject-Verb Agreement</summary>
+            <p>A verb must agree with its subject.</p>
+            <p>Incorrect: The memories was beautiful.</p>
+            <div class="example">
+                Correct: The memories were beautiful.
+            </div>
+        </details>
+
+        <details>
+            <summary>Comma Splices</summary>
+            <p>A comma alone cannot normally join
+            two independent clauses.</p>
+            <p>Incorrect: It was raining, I stayed inside.</p>
+            <div class="example">
+                Correct: It was raining, so I stayed inside.
+            </div>
+        </details>
+
+        <details>
+            <summary>Sentence Fragments</summary>
+            <p>A fragment is an incomplete sentence.
+            In creative writing, fragments can
+            sometimes be intentional.</p>
+            <div class="example">
+                The room was empty. Completely empty.
+            </div>
+        </details>
+
+        <details>
+            <summary>Semicolons</summary>
+            <p>A semicolon can connect two closely
+            related independent clauses.</p>
+            <div class="example">
+                The sun disappeared; the streets grew quiet.
+            </div>
+        </details>
+
+        <details>
+            <summary>Em Dashes</summary>
+            <p>An em dash can introduce emphasis,
+            interruption or an unexpected thought.</p>
+            <div class="example">
+                She finally understood — some things
+                were never meant to last.
+            </div>
+        </details>
+
+        <details>
+            <summary>Verb Tense Consistency</summary>
+            <p>Maintain a consistent tense unless
+            the time frame intentionally changes.</p>
+            <p>Incorrect: She opened the door and walks inside.</p>
+            <div class="example">
+                Correct: She opened the door and walked inside.
+            </div>
+        </details>
+
+        <details>
+            <summary>Dialogue Punctuation</summary>
+            <p>Use quotation marks around spoken words
+            and punctuate dialogue tags appropriately.</p>
+            <div class="example">
+                "I remember," she whispered.
+            </div>
+        </details>
+
+        <details>
+            <summary>Colons</summary>
+            <p>A colon can introduce a list, explanation
+            or elaboration after a complete sentence.</p>
+            <div class="example">
+                She wanted only one thing: an answer.
+            </div>
+        </details>
+
+    </section>
+
+    <!-- STRENGTHEN YOUR WRITING -->
+
+    <section id="strengthen" class="panel">
+
+        <h2>Make Every Word Matter</h2>
+
+        <p class="description">
+            Small changes can make your writing
+            more vivid, expressive and memorable.
+        </p>
+
+        <div class="lesson">
+            <h3>Show, Don't Tell</h3>
+            <p>Reveal emotions through actions,
+            details and surroundings when useful.</p>
+            <p>Before: She was nervous.</p>
+            <div class="example">
+                After: She folded and unfolded
+                the corner of her letter.
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h3>Choose Precise Verbs</h3>
+            <p>Choose verbs that communicate
+            movement, intention or emotion.</p>
+            <p>Before: He walked into the room.</p>
+            <div class="example">
+                After: He wandered into the room.
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h3>Use Sensory Details</h3>
+            <p>Think about what a character can
+            hear, smell, touch, taste or see.</p>
+            <p>Before: It was autumn.</p>
+            <div class="example">
+                After: Dry leaves crunched beneath
+                her shoes, and the air smelled of rain.
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h3>Vary Sentence Length</h3>
+            <p>Long sentences can build atmosphere.
+            Short sentences can create emphasis.</p>
+            <div class="example">
+                She searched every drawer, every
+                shelf and every forgotten corner.
+                Nothing.
+            </div>
+        </div>
+
+        <div class="lesson">
+            <h3>Trust Simplicity</h3>
+            <p>Complicated vocabulary is not always
+            more powerful. Sometimes the simplest
+            sentence carries the most meaning.</p>
+            <div class="example">
+                The house was still there.
+                It just wasn't home anymore.
+            </div>
+        </div>
+
+    </section>
+
+    <div class="quote">
+        The purpose of finding better words
+        is not to sound like someone else.
+        It is to sound more like yourself.
+    </div>
+
+</main>
+
+<footer>
+    <p>Every voice deserves a space.</p>
+    <p>© 2026 The Writer's Space</p>
+</footer>
+
+<script>
+
+// TAB NAVIGATION
+
+document.querySelectorAll(".tab").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".tab").forEach(function(tab) {
+            tab.classList.remove("active");
+        });
+
+        document.querySelectorAll(".panel").forEach(function(panel) {
+            panel.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        document.getElementById(
+            button.dataset.panel
+        ).classList.add("active");
+
+    });
+
+});
+
+// WORD FINDER
+
+const form = document.getElementById("word-form");
+const results = document.getElementById("word-results");
+const searchButton = document.getElementById("search-button");
+const clearButton = document.getElementById("clear-button");
+
+let activeSearch = null;
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+function showMessage(message) {
+    results.textContent = message;
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    searchWords();
+});
+
+searchButton.addEventListener("click", searchWords);
+
+form.addEventListener("keydown", function(event) {
+
+    if (
+        event.key === "Enter" &&
+        event.target.tagName === "INPUT"
+    ) {
+        event.preventDefault();
+        searchWords();
+    }
+
+});
+
+clearButton.addEventListener("click", function() {
+
+    if (activeSearch) {
+        activeSearch.abort();
+        activeSearch = null;
+    }
+
+    form.reset();
+    results.replaceChildren();
+    searchButton.disabled = false;
+    searchButton.textContent = "Discover Words";
+
+});
+
+async function searchWords() {
+
+    if (searchButton.disabled) {
+        return;
+    }
+
+    const word = getValue("word-input");
+    const rhyme = getValue("rhyme-input");
+    const rhymeType = getValue("rhyme-type");
+    const tone = getValue("tone-input");
+    const syllables = getValue("syllables-input");
+    const starts = getValue("starts-input").toLowerCase();
+    const ends = getValue("ends-input").toLowerCase();
+    const part = getValue("part-input");
+    const extra = getValue("extra-input");
+
+    if (!word && !rhyme && !starts && !ends && !extra && !tone) {
+
+        showMessage(
+            "Enter a word, rhyme or search guideline to begin."
+        );
+
+        return;
+
+    }
+
+    if (
+        (starts && !/^[a-z]+$/.test(starts)) ||
+        (ends && !/^[a-z]+$/.test(ends))
+    ) {
+
+        showMessage(
+            "Please use only letters in the starting and ending fields."
+        );
+
+        return;
+
+    }
+
+    showMessage("Searching for the right words...");
+
+    searchButton.disabled = true;
+    searchButton.textContent = "Searching...";
+
+    const controller = new AbortController();
+    activeSearch = controller;
+
+    const timeout = setTimeout(function() {
+        controller.abort();
+    }, 15000);
+
+    try {
+
+        const params = new URLSearchParams();
+
+        if (word) {
+            params.set("ml", word);
+        } else if (extra && !rhyme) {
+            params.set("ml", extra);
+        } else if (tone && !rhyme && !starts && !ends) {
+            params.set("ml", tone);
+        }
+
+        if (rhyme) {
+            params.set(rhymeType, rhyme);
+        }
+
+        if (starts || ends) {
+            params.set("sp", starts + "*" + ends);
+        }
+
+        const topics = [tone, extra]
+            .filter(Boolean)
+            .join(" ");
+
+        if (topics) {
+            params.set("topics", topics);
+        }
+
+        params.set("md", "dps");
+        params.set("max", "500");
+
+        const url =
+            "https://api.datamuse.com/words?" +
+            params.toString();
+
+        const response = await fetch(url, {
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Word service returned status " +
+                response.status
+            );
+        }
+
+        let words = await response.json();
+
+        if (!Array.isArray(words)) {
+            throw new Error("Unexpected search response");
+        }
+
+        if (syllables) {
+
+            words = words.filter(function(item) {
+
+                if (syllables === "5") {
+                    return item.numSyllables >= 5;
+                }
+
+                return item.numSyllables === Number(syllables);
+
+            });
+
+        }
+
+        if (part) {
+
+            words = words.filter(function(item) {
+                return (item.tags || []).includes(part);
+            });
+
+        }
+
+        if (starts) {
+
+            words = words.filter(function(item) {
+                return item.word.toLowerCase().startsWith(starts);
+            });
+
+        }
+
+        if (ends) {
+
+            words = words.filter(function(item) {
+                return item.word.toLowerCase().endsWith(ends);
+            });
+
+        }
+
+        if (activeSearch !== controller) {
+            return;
+        }
+
+        displayWords(words.slice(0, 30));
+
+    } catch (error) {
+
+        if (activeSearch !== controller) {
+            return;
+        }
+
+        if (error.name === "AbortError") {
+
+            showMessage(
+                "The search took too long. Please try again."
+            );
+
+        } else {
+
+            showMessage(
+                "The word service could not be reached. " +
+                "Check your internet connection and try again. " +
+                "Error: " + error.message
+            );
+
+        }
+
+        console.error(error);
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        if (activeSearch === controller) {
+
+            activeSearch = null;
+            searchButton.disabled = false;
+            searchButton.textContent = "Discover Words";
+
+        }
+
+    }
+
+}
+
+function displayWords(words) {
+
+    results.replaceChildren();
+
+    if (words.length === 0) {
+
+        showMessage(
+            "No matching words were found. " +
+            "Try removing a filter or choosing a near rhyme."
+        );
+
+        return;
+
+    }
+
+    const count = document.createElement("p");
+    count.className = "result-count";
+    count.textContent = words.length + " suggested words";
+    results.appendChild(count);
+
+    const partsOfSpeech = {
+        n: "Noun",
+        v: "Verb",
+        adj: "Adjective",
+        adv: "Adverb",
+        u: "Other"
+    };
+
+    words.forEach(function(item) {
+
+        const card = document.createElement("div");
+        card.className = "word-card";
+
+        const heading = document.createElement("h3");
+        heading.className = "result-word";
+        heading.textContent = item.word;
+
+        card.appendChild(heading);
+
+        const meta = document.createElement("p");
+        meta.className = "word-meta";
+
+        const information = (item.tags || [])
+            .filter(function(tag) {
+                return Object.prototype.hasOwnProperty.call(
+                    partsOfSpeech, tag
+                );
+            })
+            .map(function(tag) {
+                return partsOfSpeech[tag];
+            });
+
+        if (item.numSyllables !== undefined) {
+
+            information.push(
+                item.numSyllables +
+                (item.numSyllables === 1
+                    ? " syllable"
+                    : " syllables")
+            );
+
+        }
+
+        meta.textContent = information.join(" · ");
+        card.appendChild(meta);
+
+        if (item.defs && item.defs.length) {
+
+            item.defs.slice(0, 3).forEach(function(def) {
+
+                const definition = document.createElement("p");
+                definition.className = "definition";
+
+                definition.textContent = def.includes("\t")
+                    ? def.split("\t").slice(1).join(" ")
+                    : def;
+
+                card.appendChild(definition);
+
+            });
+
+        } else {
+
+            const note = document.createElement("p");
+
+            note.textContent =
+                "Explore the dictionary for more information.";
+
+            card.appendChild(note);
+
+        }
+
+        const link = document.createElement("a");
+
+        link.className = "dictionary-link";
+
+        link.href =
+            "https://www.merriam-webster.com/dictionary/" +
+            encodeURIComponent(item.word);
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Explore this word →";
+
+        card.appendChild(link);
+
+const copyButton = document.createElement("button");
+
+copyButton.type = "button";
+copyButton.textContent = "Copy Word";
+
+copyButton.style.background = "#eee5d7";
+copyButton.style.color = "#796b5d";
+copyButton.style.border = "1px solid #d6c9b7";
+copyButton.style.borderRadius = "5px";
+copyButton.style.padding = "8px 12px";
+copyButton.style.marginLeft = "10px";
+copyButton.style.marginTop = "10px";
+copyButton.style.fontSize = "12px";
+
+copyButton.addEventListener("click", async function() {
+
+    try {
+
+        await navigator.clipboard.writeText(item.word);
+
+        copyButton.textContent = "✓ Copied";
+
+        setTimeout(function() {
+
+            copyButton.textContent = "Copy Word";
+
+        }, 1500);
+
+    } catch (error) {
+
+        window.prompt(
+            "Copy this word manually:",
+            item.word
+        );
+
+    }
+
+});
+
+card.appendChild(copyButton);
+
+        results.appendChild(card);
+
+    });
+
+}
+
+</script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

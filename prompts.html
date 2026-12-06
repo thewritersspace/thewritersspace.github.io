@@ -1,0 +1,1797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Daily Writing Prompts | The Writer's Space</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover { text-decoration: underline; }
+
+.hero {
+    text-align: center;
+    padding: 80px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2, h3 { font-weight: normal; }
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 25px 70px;
+}
+
+.back {
+    color: #89735b;
+    text-decoration: none;
+}
+
+.intro {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.intro h2 { font-size: 32px; }
+
+.date {
+    color: #89735b;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.description {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.small-label {
+    color: #89735b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.prompt-card,
+.random-card {
+    display: flex;
+    flex-direction: column;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.symbol {
+    font-size: 35px;
+    color: #89735b;
+}
+
+.prompt-card h3,
+.random-card h3 {
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.style-label {
+    align-self: flex-start;
+    background: #eee5d7;
+    color: #796b5d;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.prompt-text {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+    flex-grow: 1;
+}
+
+.write-button {
+    display: block;
+    text-align: center;
+    background: #89735b;
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.write-button:hover {
+    background: #66523e;
+}
+
+.favorite-button {
+    background: transparent;
+    border: 1px solid #d6c9b7;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    color: #89735b;
+    font-size: 24px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.favorite-button.saved {
+    background: #eee5d7;
+    color: #98574b;
+    border-color: #b89589;
+}
+
+.random-section {
+    background: #eee5d7;
+    padding: 35px;
+    border-radius: 8px;
+    margin-top: 55px;
+    text-align: center;
+}
+
+.random-section h2 {
+    font-size: 30px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9b9a4;
+    background: #fffaf2;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    color: #40362e;
+    font-size: 16px;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.primary-button {
+    display: inline-block;
+    margin: 10px auto;
+    padding: 14px 28px;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.primary-button:hover {
+    background: #66523e;
+}
+
+.secondary-button {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    color: #796b5d;
+    padding: 12px 20px;
+    font-size: 14px;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+    outline: 2px solid #89735b;
+    outline-offset: 4px;
+}
+
+#random-result {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.random-card {
+    max-width: 650px;
+    margin: auto;
+}
+
+.random-note {
+    font-size: 13px;
+    color: #796b5d;
+    line-height: 1.7;
+}
+
+.favorites-section {
+    margin-top: 65px;
+    border-top: 1px solid #d6c9b7;
+    padding-top: 35px;
+}
+
+.favorites-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.favorites-heading h2 {
+    font-size: 32px;
+}
+
+.favorite-count {
+    font-size: 14px;
+    color: #89735b;
+}
+
+.empty-state {
+    background: #fffaf2;
+    border: 1px dashed #d6c9b7;
+    border-radius: 8px;
+    padding: 40px 25px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.empty-state h3 {
+    font-style: italic;
+    font-size: 23px;
+}
+
+#favorites-grid {
+    margin-top: 25px;
+}
+
+#favorite-message {
+    color: #796b5d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.styles-section {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.styles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.style-card {
+    background: #eee5d7;
+    border-radius: 8px;
+    padding: 22px 15px;
+}
+
+.style-card h3 {
+    font-size: 20px;
+}
+
+.style-card p {
+    font-size: 14px;
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.quote {
+    text-align: center;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.8;
+    margin-top: 55px;
+    color: #796b5d;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 800px) {
+
+    .styles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        padding: 30px 15px 50px;
+    }
+
+    .prompt-grid,
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .random-section {
+        padding: 25px 15px;
+    }
+
+    .prompt-card,
+    .random-card {
+        padding: 22px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>A Spark of Inspiration</h1>
+
+    <p class="motto">
+        Every day holds a story waiting to be told.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <a href="help.html" class="back">
+        ← Back to Help Creating
+    </a>
+
+    <!-- DAILY PROMPTS -->
+
+    <section class="intro">
+
+        <p class="date" id="today-date"></p>
+
+        <h2>Today's Writing Prompts</h2>
+
+        <p class="description">
+            Four beginnings. Endless possibilities.
+            Discover a new collection of prompts every day.
+        </p>
+
+        <p class="random-note">
+            A fresh collection arrives every day
+            at midnight UTC.
+        </p>
+
+    </section>
+
+    <section
+        class="prompt-grid"
+        id="daily-prompts"
+    ></section>
+
+    <!-- RANDOM PROMPT GENERATOR -->
+
+    <section class="random-section" id="generator">
+
+        <div class="small-label">
+            FIND YOUR INSPIRATION
+        </div>
+
+        <h2>Still Searching for Inspiration?</h2>
+
+        <p class="description">
+            Sometimes the best ideas come from
+            unexpected places. Choose the kind of
+            writing you feel drawn to today.
+        </p>
+
+        <div class="filters">
+
+            <div class="field">
+
+                <label for="random-category">
+                    Writing Category
+                </label>
+
+                <select id="random-category">
+
+                    <option value="Any">
+                        Any Category
+                    </option>
+
+                    <option value="Poems">Poetry</option>
+                    <option value="Narratives">Narratives</option>
+                    <option value="Thoughts">Thoughts</option>
+                    <option value="Short Stories">Short Stories</option>
+
+                </select>
+
+            </div>
+
+            <div class="field">
+
+                <label for="random-style">
+                    Writing Style
+                </label>
+
+                <select id="random-style">
+
+                    <option value="Any">
+                        Any Style
+                    </option>
+
+                    <option value="Reflective">
+                        Reflective
+                    </option>
+
+                    <option value="Imaginative">
+                        Imaginative
+                    </option>
+
+                    <option value="Descriptive">
+                        Descriptive
+                    </option>
+
+                    <option value="Experimental">
+                        Experimental
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="primary-button"
+            id="random-button"
+        >
+            ✧ Surprise Me
+        </button>
+
+        <p id="pool-count" class="random-note"></p>
+
+        <div id="random-result" aria-live="polite"></div>
+
+        <p id="random-message" class="random-note" role="status"></p>
+
+    </section>
+
+    <!-- SAVED FAVORITES -->
+
+    <section class="favorites-section" id="favorites">
+
+        <div class="small-label">
+            YOUR COLLECTION
+        </div>
+
+        <div class="favorites-heading">
+
+            <h2>Saved Inspiration</h2>
+
+            <span
+                id="favorite-count"
+                class="favorite-count"
+            >
+                0 saved prompts
+            </span>
+
+        </div>
+
+        <p class="description">
+            Some ideas stay with us longer than others.
+            Save the prompts that speak to you and
+            return whenever inspiration finds you.
+        </p>
+
+        <p class="random-note">
+            Favorites are stored in this browser only.
+            They do not sync across devices.
+        </p>
+
+        <p id="favorite-message" role="status"></p>
+
+        <div id="favorites-empty" class="empty-state">
+
+            <div class="symbol">♡</div>
+
+            <h3>
+                A collection waiting to begin.
+            </h3>
+
+            <p class="description">
+                Select the heart beside any prompt
+                to save it here.
+            </p>
+
+        </div>
+
+        <div id="favorites-grid" class="prompt-grid"></div>
+
+    </section>
+
+    <!-- WRITING STYLES -->
+
+    <section class="styles-section">
+
+        <div class="small-label">
+            EXPLORE YOUR CREATIVITY
+        </div>
+
+        <h2>Different Ways to Write</h2>
+
+        <p class="description">
+            Discover a new approach to the blank page.
+        </p>
+
+        <div class="styles-grid">
+
+            <article class="style-card">
+
+                <div class="symbol">☾</div>
+
+                <h3>Reflective</h3>
+
+                <p>
+                    Explore memories, perspectives,
+                    meaningful experiences and ideas.
+                </p>
+
+                <button
+                    class="secondary-button style-choice"
+                    data-style="Reflective"
+                    type="button"
+                >
+                    Explore
+                </button>
+
+            </article>
+
+            <article class="style-card">
+
+                <div class="symbol">✧</div>
+
+                <h3>Imaginative</h3>
+
+                <p>
+                    Invent unexpected worlds,
+                    characters and possibilities.
+                </p>
+
+                <button
+                    class="secondary-button style-choice"
+                    data-style="Imaginative"
+                    type="button"
+                >
+                    Explore
+                </button>
+
+            </article>
+
+            <article class="style-card">
+
+                <div class="symbol">❋</div>
+
+                <h3>Descriptive</h3>
+
+                <p>
+                    Bring moments to life through
+                    imagery and sensory details.
+                </p>
+
+                <button
+                    class="secondary-button style-choice"
+                    data-style="Descriptive"
+                    type="button"
+                >
+                    Explore
+                </button>
+
+            </article>
+
+            <article class="style-card">
+
+                <div class="symbol">✎</div>
+
+                <h3>Experimental</h3>
+
+                <p>
+                    Play with structure, perspective,
+                    language and unconventional forms.
+                </p>
+
+                <button
+                    class="secondary-button style-choice"
+                    data-style="Experimental"
+                    type="button"
+                >
+                    Explore
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <p class="quote">
+        A prompt is not a rule.<br>
+        It is simply a door waiting to be opened.
+    </p>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer's Space</p>
+
+</footer>
+
+<script>
+
+// PROMPT LIBRARY
+// 40 prompts per category.
+// 160 original prompts in total.
+
+const prompts = {
+
+    "Poems": [
+
+        // ORIGINAL PROMPTS
+
+        ["Reflective", "Write a poem about a memory that feels more like a dream."],
+
+        ["Descriptive", "Describe a season without ever mentioning its name."],
+
+        ["Imaginative", "Write a poem in which the ocean represents a feeling."],
+
+        ["Imaginative", "Give a color a personality, a voice and a story."],
+
+        ["Descriptive", "Write about a place you miss using only sensory details."],
+
+        ["Descriptive", "Describe the passage of time through an ordinary object."],
+
+        ["Experimental", "Write a poem beginning with the words: I almost forgot."],
+
+        ["Imaginative", "Imagine that silence could speak. What would it say?"],
+
+        ["Reflective", "Write about two things that seem opposite but belong together."],
+
+        ["Experimental", "Describe hope without using the word hope."],
+
+        ["Descriptive", "Write a poem inspired by the view outside a window."],
+
+        ["Reflective", "Turn a childhood memory into a collection of metaphors."],
+
+        ["Descriptive", "Write about something beautiful that people rarely notice."],
+
+        ["Imaginative", "Describe an emotion as if it were a kind of weather."],
+
+        ["Reflective", "Write a poem addressed to tomorrow."],
+
+        ["Imaginative", "Imagine that every star holds a forgotten memory."],
+
+        ["Experimental", "Write a poem using a repeated opening phrase."],
+
+        ["Reflective", "Describe the feeling of returning somewhere familiar."],
+
+        ["Experimental", "Write about the space between two spoken words."],
+
+        ["Imaginative", "Turn an ordinary morning into something magical."],
+
+        // NEW PROMPTS
+
+        ["Descriptive", "Describe sunlight moving across a room throughout the day."],
+
+        ["Reflective", "Write about something you appreciate more now than you once did."],
+
+        ["Experimental", "Write a poem in which every line is a question."],
+
+        ["Imaginative", "Imagine that the moon keeps a collection of unfinished poems."],
+
+        ["Descriptive", "Capture the atmosphere of a bookstore just before closing."],
+
+        ["Reflective", "Write about the difference between waiting and being patient."],
+
+        ["Experimental", "Write a poem using only images and objects, without explaining their meaning."],
+
+        ["Imaginative", "Write from the perspective of a forgotten umbrella."],
+
+        ["Descriptive", "Describe rain through sound, texture and movement."],
+
+        ["Reflective", "Write a poem celebrating a small personal achievement."],
+
+        ["Experimental", "Begin and end a poem with the same line, but change its meaning."],
+
+        ["Imaginative", "Imagine that dreams are letters delivered by the wind."],
+
+        ["Descriptive", "Describe a garden at the exact moment morning begins."],
+
+        ["Reflective", "Write about the quiet beauty of being a beginner."],
+
+        ["Experimental", "Create a poem that gradually becomes shorter with each stanza."],
+
+        ["Imaginative", "Give the night sky a secret occupation."],
+
+        ["Descriptive", "Capture the feeling of turning the pages of an old book."],
+
+        ["Reflective", "Write about something ordinary that makes you feel grateful."],
+
+        ["Experimental", "Write a poem as a conversation between two seasons."],
+
+        ["Imaginative", "Imagine a world where every kind word becomes a flower."]
+
+    ],
+
+    "Narratives": [
+
+        // ORIGINAL PROMPTS
+
+        ["Reflective", "Describe a moment when something ordinary became extraordinary."],
+
+        ["Reflective", "Write about a time when your perspective changed."],
+
+        ["Reflective", "Tell the story of an unexpected friendship."],
+
+        ["Reflective", "Describe a small decision that made a surprising difference."],
+
+        ["Reflective", "Write about a tradition that holds meaning for you."],
+
+        ["Descriptive", "Tell the story behind an object you treasure, without revealing identifying details."],
+
+        ["Reflective", "Describe a time when you discovered a new interest."],
+
+        ["Reflective", "Write about a moment when you surprised yourself."],
+
+        ["Descriptive", "Describe a familiar place through unfamiliar eyes."],
+
+        ["Reflective", "Tell the story of a day that did not go as planned."],
+
+        ["Reflective", "Write about something you learned outside a classroom."],
+
+        ["Reflective", "Describe a moment of unexpected kindness."],
+
+        ["Reflective", "Tell the story of a meaningful conversation without identifying anyone."],
+
+        ["Reflective", "Write about a time when patience made a difference."],
+
+        ["Reflective", "Describe a moment when you felt proud of your effort."],
+
+        ["Reflective", "Tell the story of a mistake that taught you something."],
+
+        ["Reflective", "Write about an experience that changed your understanding of courage."],
+
+        ["Reflective", "Describe the beginning of a new chapter in your life."],
+
+        ["Descriptive", "Write about a memory associated with a particular scent."],
+
+        ["Reflective", "Tell the story of a simple moment you never forgot."],
+
+        // NEW PROMPTS
+
+        ["Experimental", "Tell a story backward, beginning with its ending."],
+
+        ["Imaginative", "Rewrite an ordinary day as though it were a magical adventure."],
+
+        ["Descriptive", "Recreate a memorable afternoon using sounds, colors and textures."],
+
+        ["Experimental", "Tell the same fictional event from two different perspectives."],
+
+        ["Reflective", "Describe a time when learning something new became unexpectedly enjoyable."],
+
+        ["Imaginative", "Imagine how a childhood toy would describe its adventures."],
+
+        ["Descriptive", "Describe a journey through the changing scenery outside a window."],
+
+        ["Experimental", "Tell a complete story through a series of fictional diary entries."],
+
+        ["Reflective", "Write about discovering the value of taking your time."],
+
+        ["Imaginative", "Imagine meeting a fictional version of your future self in a library."],
+
+        ["Descriptive", "Recreate the atmosphere of a celebration without naming the occasion."],
+
+        ["Experimental", "Tell a story using alternating paragraphs of dialogue and description."],
+
+        ["Reflective", "Write about an occasion when teamwork made something possible."],
+
+        ["Imaginative", "Turn a small everyday inconvenience into a humorous adventure."],
+
+        ["Descriptive", "Describe a peaceful place as if the reader were arriving for the first time."],
+
+        ["Experimental", "Tell a fictional story entirely through a collection of letters."],
+
+        ["Reflective", "Write about learning to appreciate a different point of view."],
+
+        ["Imaginative", "Imagine that an ordinary object could narrate a day in its life."],
+
+        ["Descriptive", "Describe a moment when music transformed the atmosphere of a room."],
+
+        ["Experimental", "Write a narrative in which each paragraph represents a different hour."]
+
+    ],
+
+    "Thoughts": [
+
+        // ORIGINAL PROMPTS
+
+        ["Reflective", "What is something you understand now that you wish you understood earlier?"],
+
+        ["Reflective", "What makes a place feel like home?"],
+
+        ["Reflective", "Is being understood the same as being accepted?"],
+
+        ["Reflective", "What makes a memory meaningful?"],
+
+        ["Reflective", "Why do certain songs remind us of particular moments?"],
+
+        ["Reflective", "What does success mean beyond recognition?"],
+
+        ["Reflective", "Can ordinary moments be more meaningful than extraordinary ones?"],
+
+        ["Reflective", "What is the difference between confidence and courage?"],
+
+        ["Reflective", "Why do people express themselves through art?"],
+
+        ["Reflective", "What does it mean to truly listen to someone?"],
+
+        ["Reflective", "How does curiosity change the way we experience the world?"],
+
+        ["Reflective", "What is something worth appreciating more often?"],
+
+        ["Reflective", "Can a person's perspective change without their surroundings changing?"],
+
+        ["Reflective", "What makes a friendship meaningful?"],
+
+        ["Reflective", "Why is imperfection sometimes beautiful?"],
+
+        ["Reflective", "What does it mean to grow as a person?"],
+
+        ["Reflective", "How can words change the way someone sees an experience?"],
+
+        ["Reflective", "What makes a story worth remembering?"],
+
+        ["Reflective", "What is the difference between being busy and feeling fulfilled?"],
+
+        ["Imaginative", "What would the world look like if kindness were considered an achievement?"],
+
+        // NEW PROMPTS
+
+        ["Experimental", "Explore an idea through questions alone, without answering them."],
+
+        ["Descriptive", "Describe what curiosity feels like using a physical landscape."],
+
+        ["Imaginative", "What if people could exchange perspectives for a single afternoon?"],
+
+        ["Reflective", "Why is being a beginner an important part of learning?"],
+
+        ["Experimental", "Write two opposing arguments about the value of imagination."],
+
+        ["Descriptive", "Describe the atmosphere of a place that encourages creativity."],
+
+        ["Imaginative", "Imagine a society that celebrates mistakes as opportunities to learn."],
+
+        ["Reflective", "What is the difference between listening and simply hearing?"],
+
+        ["Experimental", "Explain a complicated idea using only everyday objects as metaphors."],
+
+        ["Descriptive", "Describe the feeling of inspiration without naming any emotions."],
+
+        ["Imaginative", "What would libraries look like if they contained experiences instead of books?"],
+
+        ["Reflective", "Why can making something with your hands feel meaningful?"],
+
+        ["Experimental", "Write a conversation between curiosity and certainty."],
+
+        ["Descriptive", "Describe the idea of balance through images from nature."],
+
+        ["Imaginative", "What would happen if every person could invent one new word?"],
+
+        ["Reflective", "What makes an act of kindness memorable?"],
+
+        ["Experimental", "Write a reflection as a dictionary entry for an invented word."],
+
+        ["Descriptive", "Describe creativity as though it were a room someone could enter."],
+
+        ["Imaginative", "Imagine a world where everyone is given time each day to create something."],
+
+        ["Experimental", "Explore the same idea through a metaphor, a question and a short observation."]
+
+    ],
+
+    "Short Stories": [
+
+        // ORIGINAL PROMPTS
+
+        ["Imaginative", "A letter arrives twenty years after it was written. What does it say?"],
+
+        ["Imaginative", "A bookstore sells books containing memories instead of stories."],
+
+        ["Imaginative", "Every morning, a mysterious flower appears on the same doorstep."],
+
+        ["Imaginative", "A character discovers a city that only exists during rainfall."],
+
+        ["Imaginative", "Two strangers discover they have been dreaming about the same imaginary place."],
+
+        ["Imaginative", "A clock begins counting toward an unknown event."],
+
+        ["Imaginative", "A painter discovers that everything they paint comes to life."],
+
+        ["Imaginative", "A library contains a book about every possible future."],
+
+        ["Imaginative", "A character finds a map hidden inside an old photograph."],
+
+        ["Experimental", "An entire town wakes up speaking in poetry."],
+
+        ["Imaginative", "A train arrives at a station that does not appear on any map."],
+
+        ["Imaginative", "A character receives a postcard from an imaginary country."],
+
+        ["Imaginative", "A musician discovers a melody that changes the weather."],
+
+        ["Imaginative", "A garden grows flowers based on the stories told inside it."],
+
+        ["Imaginative", "A character discovers a room where time moves backward."],
+
+        ["Imaginative", "A forgotten notebook begins writing its own story."],
+
+        ["Descriptive", "Every door in a mysterious house opens into a different season."],
+
+        ["Reflective", "A village celebrates a holiday whose origins nobody remembers."],
+
+        ["Reflective", "A character finds a mirror that reflects their happiest memories."],
+
+        ["Imaginative", "The moon disappears for one night, and a tiny lantern takes its place."],
+
+        // NEW PROMPTS
+
+        ["Experimental", "Write a mystery using only notes left between fictional characters."],
+
+        ["Descriptive", "A traveler arrives in a city built entirely around enormous gardens."],
+
+        ["Reflective", "A character inherits a collection of unfinished paintings and decides to complete one."],
+
+        ["Imaginative", "A tiny shop repairs broken dreams and misplaced ideas."],
+
+        ["Experimental", "Tell a story in which the narrator is a library book."],
+
+        ["Descriptive", "A character enters a market where every stall represents a different season."],
+
+        ["Reflective", "Two neighbors discover an unexpected shared hobby."],
+
+        ["Imaginative", "A baker discovers a recipe that makes people remember forgotten songs."],
+
+        ["Experimental", "Write a story entirely through fictional newspaper headlines."],
+
+        ["Descriptive", "A mysterious greenhouse contains plants from imaginary worlds."],
+
+        ["Reflective", "A character learns that winning a competition is not the only way to succeed."],
+
+        ["Imaginative", "A clockmaker creates a clock that measures moments of inspiration."],
+
+        ["Experimental", "Write a story that can be read from beginning to end or end to beginning."],
+
+        ["Descriptive", "An artist travels to a village where every building is painted a different shade of blue."],
+
+        ["Reflective", "A character discovers the importance of a small act of generosity."],
+
+        ["Imaginative", "A postal service delivers letters to fictional characters."],
+
+        ["Experimental", "Tell a story through a collection of objects found in an imaginary attic."],
+
+        ["Descriptive", "A traveler visits a town where lanterns float above every street."],
+
+        ["Reflective", "A character decides to finish a creative project they abandoned years earlier."],
+
+        ["Imaginative", "A librarian discovers a book that creates a new chapter every time someone laughs."]
+
+    ]
+
+};
+
+
+// CATEGORY INFORMATION
+
+const categoryInfo = {
+
+    "Poems": {
+        title: "Poetry",
+        symbol: "✧"
+    },
+
+    "Narratives": {
+        title: "Narratives",
+        symbol: "✎"
+    },
+
+    "Thoughts": {
+        title: "Thoughts",
+        symbol: "☾"
+    },
+
+    "Short Stories": {
+        title: "Short Stories",
+        symbol: "❝"
+    }
+
+};
+
+
+// BUILD PROMPT COLLECTION
+
+const allPrompts = [];
+
+Object.entries(prompts).forEach(
+    ([category, collection]) => {
+
+        collection.forEach(([style, text], index) => {
+
+            allPrompts.push({
+
+                id: category + "-" + index,
+
+                category: category,
+
+                style: style,
+
+                text: text
+
+            });
+
+        });
+
+    }
+);
+
+const promptMap = new Map(
+
+    allPrompts.map(item => [item.id, item])
+
+);
+
+
+// PAGE ELEMENTS
+
+const dailyContainer =
+    document.getElementById("daily-prompts");
+
+const randomCategory =
+    document.getElementById("random-category");
+
+const randomStyle =
+    document.getElementById("random-style");
+
+const randomResult =
+    document.getElementById("random-result");
+
+const randomMessage =
+    document.getElementById("random-message");
+
+const favoriteMessage =
+    document.getElementById("favorite-message");
+
+
+// FAVORITES STORAGE
+
+const storageKey =
+    "writersSpacePromptFavorites_v1";
+
+let favorites = new Set();
+
+try {
+
+    const stored = JSON.parse(
+
+        localStorage.getItem(storageKey) || "[]"
+
+    );
+
+    if (Array.isArray(stored)) {
+
+        favorites = new Set(
+
+            stored.filter(id => promptMap.has(id))
+
+        );
+
+    }
+
+} catch (error) {
+
+    favoriteMessage.textContent =
+        "Saved favorites could not be loaded.";
+
+}
+
+function saveFavorites() {
+
+    try {
+
+        localStorage.setItem(
+
+            storageKey,
+
+            JSON.stringify([...favorites])
+
+        );
+
+        return true;
+
+    } catch (error) {
+
+        return false;
+
+    }
+
+}
+
+function toggleFavorite(id) {
+
+    const wasSaved = favorites.has(id);
+
+    if (wasSaved) {
+
+        favorites.delete(id);
+
+    } else {
+
+        favorites.add(id);
+
+    }
+
+    if (!saveFavorites()) {
+
+        if (wasSaved) {
+
+            favorites.add(id);
+
+        } else {
+
+            favorites.delete(id);
+
+        }
+
+        favoriteMessage.textContent =
+            "Your browser could not save this change.";
+
+        return;
+
+    }
+
+    favoriteMessage.textContent = wasSaved
+
+        ? "Prompt removed from your collection."
+
+        : "Prompt added to your collection.";
+
+    updateFavoriteButtons();
+
+    renderFavorites();
+
+}
+
+
+// SAFE PAGE ELEMENTS
+
+function createElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+
+        element.className = className;
+
+    }
+
+    if (text !== undefined) {
+
+        element.textContent = text;
+
+    }
+
+    return element;
+
+}
+
+
+// CREATE PROMPT CARD
+
+function createPromptCard(item, random = false) {
+
+    const card = createElement(
+
+        "article",
+
+        random ? "random-card" : "prompt-card"
+
+    );
+
+    const top = createElement("div", "card-top");
+
+    const symbol = createElement(
+
+        "div",
+
+        "symbol",
+
+        categoryInfo[item.category].symbol
+
+    );
+
+    const favoriteButton = createElement(
+
+        "button",
+
+        "favorite-button",
+
+        favorites.has(item.id) ? "♥" : "♡"
+
+    );
+
+    favoriteButton.type = "button";
+
+    favoriteButton.dataset.promptId = item.id;
+
+    favoriteButton.classList.toggle(
+
+        "saved",
+
+        favorites.has(item.id)
+
+    );
+
+    favoriteButton.setAttribute(
+
+        "aria-pressed",
+
+        String(favorites.has(item.id))
+
+    );
+
+    favoriteButton.setAttribute(
+
+        "aria-label",
+
+        favorites.has(item.id)
+
+            ? "Remove saved prompt"
+
+            : "Save prompt"
+
+    );
+
+    favoriteButton.addEventListener("click", () => {
+
+        toggleFavorite(item.id);
+
+    });
+
+    top.append(symbol, favoriteButton);
+
+    const heading = createElement(
+
+        "h3",
+
+        "",
+
+        categoryInfo[item.category].title
+
+    );
+
+    const style = createElement(
+
+        "span",
+
+        "style-label",
+
+        item.style
+
+    );
+
+    const text = createElement(
+
+        "p",
+
+        "prompt-text",
+
+        item.text
+
+    );
+
+    const link = createElement(
+
+        "a",
+
+        "write-button",
+
+        "Write From This Prompt →"
+
+    );
+
+    const params = new URLSearchParams({
+
+        type: item.category,
+
+        prompt: item.text
+
+    });
+
+    link.href = "write.html?" + params.toString();
+
+    card.append(
+
+        top,
+
+        heading,
+
+        style,
+
+        text,
+
+        link
+
+    );
+
+    return card;
+
+}
+
+
+// SYNCHRONIZE FAVORITE BUTTONS
+
+function updateFavoriteButtons() {
+
+    document.querySelectorAll(
+
+        ".favorite-button"
+
+    ).forEach(button => {
+
+        const saved = favorites.has(
+
+            button.dataset.promptId
+
+        );
+
+        button.textContent = saved ? "♥" : "♡";
+
+        button.classList.toggle("saved", saved);
+
+        button.setAttribute(
+
+            "aria-pressed",
+
+            String(saved)
+
+        );
+
+        button.setAttribute(
+
+            "aria-label",
+
+            saved
+
+                ? "Remove saved prompt"
+
+                : "Save prompt"
+
+        );
+
+    });
+
+}
+
+
+// DAILY PROMPT ROTATION
+
+const DAY = 86400000;
+
+let displayedDay = null;
+
+function renderDailyPrompts() {
+
+    const today = new Date();
+
+    const dayNumber = Math.floor(
+
+        today.getTime() / DAY
+
+    );
+
+    if (displayedDay === dayNumber) return;
+
+    displayedDay = dayNumber;
+
+    document.getElementById("today-date").textContent =
+
+        today.toLocaleDateString("en-US", {
+
+            weekday: "long",
+
+            month: "long",
+
+            day: "numeric",
+
+            year: "numeric",
+
+            timeZone: "UTC"
+
+        });
+
+    dailyContainer.replaceChildren();
+
+    Object.keys(prompts).forEach((category, index) => {
+
+        const collection = allPrompts.filter(
+
+            item => item.category === category
+
+        );
+
+        const promptIndex =
+
+            ((dayNumber + index * 7) % collection.length
+
+            + collection.length) % collection.length;
+
+        dailyContainer.appendChild(
+
+            createPromptCard(collection[promptIndex])
+
+        );
+
+    });
+
+}
+
+
+// RANDOM PROMPT GENERATOR
+
+const usedByFilter = new Map();
+
+let previousRandomId = null;
+
+function getMatchingPrompts() {
+
+    return allPrompts.filter(item => {
+
+        const categoryMatches =
+
+            randomCategory.value === "Any" ||
+
+            item.category === randomCategory.value;
+
+        const styleMatches =
+
+            randomStyle.value === "Any" ||
+
+            item.style === randomStyle.value;
+
+        return categoryMatches && styleMatches;
+
+    });
+
+}
+
+function updatePoolCount() {
+
+    const count = getMatchingPrompts().length;
+
+    document.getElementById("pool-count").textContent =
+
+        count + (count === 1
+
+            ? " matching prompt"
+
+            : " matching prompts");
+
+}
+
+function generateRandomPrompt() {
+
+    const pool = getMatchingPrompts();
+
+    if (pool.length === 0) {
+
+        randomResult.replaceChildren();
+
+        randomMessage.textContent =
+            "Try choosing a different category or style.";
+
+        return;
+
+    }
+
+    const filterKey =
+
+        randomCategory.value + "|" + randomStyle.value;
+
+    if (!usedByFilter.has(filterKey)) {
+
+        usedByFilter.set(filterKey, new Set());
+
+    }
+
+    const used = usedByFilter.get(filterKey);
+
+    let available = pool.filter(
+
+        item => !used.has(item.id)
+
+    );
+
+    let restarted = false;
+
+    if (available.length === 0) {
+
+        used.clear();
+
+        available = [...pool];
+
+        restarted = true;
+
+    }
+
+    if (available.length > 1) {
+
+        available = available.filter(
+
+            item => item.id !== previousRandomId
+
+        );
+
+    }
+
+    const choice = available[
+
+        Math.floor(Math.random() * available.length)
+
+    ];
+
+    used.add(choice.id);
+
+    previousRandomId = choice.id;
+
+    randomResult.replaceChildren(
+
+        createPromptCard(choice, true)
+
+    );
+
+    randomMessage.textContent = restarted
+
+        ? "You've explored this entire collection. A fresh rotation has begun."
+
+        : "";
+
+}
+
+document.getElementById("random-button")
+
+    .addEventListener("click", generateRandomPrompt);
+
+function handleFilterChange() {
+
+    updatePoolCount();
+
+    randomResult.replaceChildren();
+
+    randomMessage.textContent = "";
+
+}
+
+randomCategory.addEventListener(
+
+    "change",
+
+    handleFilterChange
+
+);
+
+randomStyle.addEventListener(
+
+    "change",
+
+    handleFilterChange
+
+);
+
+
+// WRITING STYLE SHORTCUTS
+
+document.querySelectorAll(".style-choice")
+
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            randomCategory.value = "Any";
+
+            randomStyle.value = button.dataset.style;
+
+            updatePoolCount();
+
+            generateRandomPrompt();
+
+            document.getElementById("generator")
+
+                .scrollIntoView({
+
+                    behavior: "smooth"
+
+                });
+
+        });
+
+    });
+
+
+// RENDER FAVORITES
+
+function renderFavorites() {
+
+    const grid =
+
+        document.getElementById("favorites-grid");
+
+    grid.replaceChildren();
+
+    const saved = [...favorites]
+
+        .reverse()
+
+        .map(id => promptMap.get(id))
+
+        .filter(Boolean);
+
+    document.getElementById("favorite-count").textContent =
+
+        saved.length + (saved.length === 1
+
+            ? " saved prompt"
+
+            : " saved prompts");
+
+    document.getElementById("favorites-empty").hidden =
+
+        saved.length > 0;
+
+    saved.forEach(item => {
+
+        grid.appendChild(
+
+            createPromptCard(item)
+
+        );
+
+    });
+
+}
+
+
+// INITIALIZE PAGE
+
+renderDailyPrompts();
+
+renderFavorites();
+
+updatePoolCount();
+
+// Check for a new day every 30 seconds.
+
+setInterval(renderDailyPrompts, 30000);
+
+document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden) {
+
+        renderDailyPrompts();
+
+    }
+
+});
+
+</script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin-left: 20px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    color: #40362e;
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.section-title {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #89735b;
+    line-height: 1.6;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 25px 50px;
+}
+
+.category {
+    display: block;
+    text-decoration: none;
+    color: #40362e;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 35px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-6px);
+    background: #e9decc;
+    box-shadow: 0 8px 20px #40362e15;
+}
+
+.category h3 {
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.category p {
+    color: #796b5d;
+    line-height: 1.6;
+}
+
+.symbol {
+    font-size: 35px;
+}
+
+.emotions {
+    background: #eee5d7;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.search-container {
+    display: flex;
+    max-width: 550px;
+    margin: 25px auto;
+    gap: 10px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #fffaf2;
+    border: 1px solid #c9b9a4;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #40362e;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-button {
+    padding: 12px 20px;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.search-button:hover {
+    background: #66523e;
+}
+
+.emotion-tag {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 18px;
+    border: 1px solid #bca98f;
+    border-radius: 30px;
+    background: transparent;
+    color: #796b5d;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.emotion-tag:hover {
+    background: #d9cbb7;
+    color: #40362e;
+}
+
+.latest {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 25px 60px;
+}
+
+.post {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.post-info {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #89735b;
+    line-height: 1.8;
+}
+
+.post h3 {
+    font-size: 27px;
+    font-weight: normal;
+}
+
+.post-content {
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+.notice {
+    text-align: center;
+    color: #89735b;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.post-emotions {
+    margin-top: 20px;
+}
+
+.post-emotions .emotion-tag {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.load-more {
+    display: block;
+    margin: 30px auto;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 25px;
+    font-size: 16px;
+}
+
+.load-more:hover {
+    background: #66523e;
+}
+
+.load-more:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+footer a {
+    color: #89735b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .post {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Between the Lines</h1>
+
+    <p class="motto">
+        Somewhere, someone's words will feel like your own.
+    </p>
+
+</section>
+
+
+<!-- EXPLORE BY CATEGORY -->
+
+<h2 class="section-title">Explore by Category</h2>
+
+<p class="subtitle">
+    Different voices. Different stories. Endless perspectives.
+</p>
+
+<section class="categories">
+
+    <a href="category.html?type=Poems"
+       class="category">
+
+        <div class="symbol">✒</div>
+
+        <h3>Poems</h3>
+
+        <p>Find meaning between the lines.</p>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="category.html?type=Narratives"
+       class="category">
+
+        <div class="symbol">📖</div>
+
+        <h3>Narratives</h3>
+
+        <p>Experience life through another lens.</p>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="category.html?type=Thoughts"
+       class="category">
+
+        <div class="symbol">☁</div>
+
+        <h3>Thoughts</h3>
+
+        <p>Discover the words left unspoken.</p>
+
+        <span>→</span>
+
+    </a>
+
+    <a href="category.html?type=Short%20Stories"
+       class="category">
+
+        <div class="symbol">✧</div>
+
+        <h3>Short Stories</h3>
+
+        <p>Escape into a world beyond your own.</p>
+
+        <span>→</span>
+
+    </a>
+
+</section>
+
+
+<!-- EXPLORE BY EMOTION -->
+
+<section class="emotions">
+
+    <h2>Explore by Emotion</h2>
+
+    <p class="subtitle">
+        Whatever you're feeling, find words that resonate.
+    </p>
+
+    <form class="search-container"
+          action="category.html">
+
+        <input
+            type="search"
+            name="emotion"
+            placeholder="What are you feeling today?"
+            aria-label="Search writing by emotion"
+            maxlength="60"
+            required
+        >
+
+        <button class="search-button"
+                type="submit">
+
+            Search
+
+        </button>
+
+    </form>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Love">
+        Love
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Nostalgia">
+        Nostalgia
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Hope">
+        Hope
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Loneliness">
+        Loneliness
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Joy">
+        Joy
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Grief">
+        Grief
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Fear">
+        Fear
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Peace">
+        Peace
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Anger">
+        Anger
+    </a>
+
+    <a class="emotion-tag"
+       href="category.html?emotion=Confusion">
+        Confusion
+    </a>
+
+</section>
+
+
+<!-- LATEST WRITING -->
+
+<section class="latest">
+
+    <h2 class="section-title">Latest Writing</h2>
+
+    <p class="subtitle">
+        Fresh words from the minds of fellow creators.
+    </p>
+
+    <p class="notice"
+       id="loading-message"
+       role="status">
+
+        Discovering new voices...
+
+    </p>
+
+    <div id="posts-container"></div>
+
+
+    <!-- SAMPLE WRITING -->
+
+    <div id="sample-posts" hidden>
+
+        <p class="notice">
+
+            A little inspiration while we wait for our first
+            community submissions.
+
+        </p>
+
+        <article class="post">
+
+            <div class="post-info">
+                POEM · SAMPLE WRITING
+            </div>
+
+            <h3>The Quiet Hours</h3>
+
+            <div class="post-content">Perhaps the quietest moments
+hold the loudest thoughts.
+
+And perhaps the words we never say
+are the ones that understand us most.</div>
+
+        </article>
+
+        <article class="post">
+
+            <div class="post-info">
+                THOUGHTS · SAMPLE WRITING
+            </div>
+
+            <h3>Little Things</h3>
+
+            <div class="post-content">Sometimes the smallest moments become the memories we carry the longest.
+
+The familiar smell of an old book. The sound of rain against a window. A conversation that lasted longer than we expected.
+
+Perhaps ordinary things are not so ordinary after all.</div>
+
+        </article>
+
+    </div>
+
+
+    <!-- LOAD MORE -->
+
+    <button
+        id="load-more"
+        class="load-more"
+        type="button"
+        hidden
+    >
+
+        Discover More Writing
+
+    </button>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>
+        <a href="index.html">
+            Return to Homepage
+        </a>
+    </p>
+
+    <p>© 2026 The Writer’s Space</p>
+
+</footer>
+
+
+<!-- CONNECT SHARED FILES -->
+
+<script src="supabase.js"></script>
+
+<script src="post-interactions.js"></script>
+
+
+<script>
+
+
+// PAGE ELEMENTS
+
+const postsContainer =
+    document.getElementById("posts-container");
+
+const samplePosts =
+    document.getElementById("sample-posts");
+
+const loadingMessage =
+    document.getElementById("loading-message");
+
+const loadMoreButton =
+    document.getElementById("load-more");
+
+const pageSize = 10;
+
+let offset = 0;
+
+let loading = false;
+
+
+// DATABASE REQUESTS
+
+async function readDatabase(table, parameters) {
+
+    const query = new URLSearchParams(parameters);
+
+    const response = await fetch(
+
+        SUPABASE_URL +
+        "/rest/v1/" +
+        table +
+        "?" +
+        query,
+
+        {
+            headers: {
+                "apikey": SUPABASE_KEY
+            }
+        }
+
+    );
+
+    if (!response.ok) {
+
+        throw new Error(
+            "Database request failed: " +
+            response.status
+        );
+
+    }
+
+    return await response.json();
+
+}
+
+
+// DISPLAY DATES
+
+function formatDate(date) {
+
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) {
+
+        return "";
+
+    }
+
+    return parsed.toLocaleDateString("en-US", {
+
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+
+    });
+
+}
+
+
+// CREATE A PUBLISHED POST
+
+function createPost(post) {
+
+    const article =
+        document.createElement("article");
+
+    article.className = "post";
+
+
+    // POST INFORMATION
+
+    const info =
+        document.createElement("div");
+
+    info.className = "post-info";
+
+    info.textContent =
+
+        post.category.toUpperCase() +
+
+        " · ANONYMOUS WRITER · " +
+
+        formatDate(post.published_at);
+
+
+    // POST TITLE
+
+    const title =
+        document.createElement("h3");
+
+    title.textContent =
+        post.title || "Untitled";
+
+
+    // POST CONTENT
+
+    const content =
+        document.createElement("div");
+
+    content.className = "post-content";
+
+    content.textContent = post.content;
+
+    article.append(
+        info,
+        title,
+        content
+    );
+
+
+    // EMOTION TAGS
+
+    if (
+        Array.isArray(post.emotion_tags) &&
+        post.emotion_tags.length > 0
+    ) {
+
+        const tags =
+            document.createElement("div");
+
+        tags.className = "post-emotions";
+
+        post.emotion_tags.forEach(item => {
+
+            const tag =
+                document.createElement("a");
+
+            tag.className = "emotion-tag";
+
+            tag.textContent = item.emotion;
+
+            tag.href =
+
+                "category.html?emotion=" +
+
+                encodeURIComponent(item.emotion);
+
+            tags.appendChild(tag);
+
+        });
+
+        article.appendChild(tags);
+
+    }
+
+
+    // SHARED APPRECIATION AND FEEDBACK
+
+    window.WriterPostInteractions.attach(
+        article,
+        post
+    );
+
+
+    return article;
+
+}
+
+
+// CONNECT SAMPLE POST INTERACTIONS
+
+function initializeSamplePosts() {
+
+    document.querySelectorAll(
+        "#sample-posts .post"
+    ).forEach((article, index) => {
+
+        window.WriterPostInteractions.attach(
+
+            article,
+
+            {
+                id: "sample-" + index,
+
+                title:
+                    article.querySelector("h3")
+                        .textContent,
+
+                sample: true
+            }
+
+        );
+
+    });
+
+}
+
+
+// LOAD PUBLISHED WRITING
+
+async function loadPosts() {
+
+    if (loading) return;
+
+    loading = true;
+
+    loadMoreButton.disabled = true;
+
+    loadingMessage.hidden = false;
+
+    loadingMessage.textContent =
+        "Discovering new voices...";
+
+    try {
+
+        const posts = await readDatabase(
+
+            "posts",
+
+            {
+
+                select:
+                    "id,title,content,category," +
+                    "published_at,emotion_tags(emotion)",
+
+                order:
+                    "published_at.desc,id.desc",
+
+                limit:
+                    String(pageSize + 1),
+
+                offset:
+                    String(offset)
+
+            }
+
+        );
+
+
+        // REMOVE SAMPLE POSTS WHEN REAL POSTS EXIST
+
+        if (offset === 0) {
+
+            postsContainer.replaceChildren();
+
+            samplePosts.hidden =
+                posts.length !== 0;
+
+        }
+
+
+        // DISPLAY POSTS
+
+        const visiblePosts =
+            posts.slice(0, pageSize);
+
+        visiblePosts.forEach(post => {
+
+            postsContainer.appendChild(
+                createPost(post)
+            );
+
+        });
+
+
+        // PAGINATION
+
+        offset += visiblePosts.length;
+
+        loadMoreButton.hidden =
+            posts.length <= pageSize;
+
+        loadingMessage.hidden = true;
+
+    } catch (error) {
+
+        loadingMessage.textContent =
+
+            "Writing could not be loaded. " +
+
+            "Please refresh the page to try again.";
+
+        samplePosts.hidden = true;
+
+        console.error(
+            "Unable to load writing:",
+            error
+        );
+
+    } finally {
+
+        loading = false;
+
+        loadMoreButton.disabled = false;
+
+    }
+
+}
+
+
+// START THE PAGE
+
+if (
+    window.WriterPostInteractions &&
+    typeof window.WriterPostInteractions.attach === "function"
+) {
+
+    initializeSamplePosts();
+
+    loadMoreButton.addEventListener(
+        "click",
+        loadPosts
+    );
+
+    loadPosts();
+
+} else {
+
+    loadingMessage.textContent =
+
+        "The post interaction system could not load. " +
+
+        "Please refresh the page.";
+
+    console.error(
+        "Check that post-interactions.js exists " +
+        "in the same folder as read.html."
+    );
+
+}
+
+</script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Creating | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 25px;
+    background-image: linear-gradient(
+        rgba(247, 242, 233, 0.65),
+        rgba(247, 242, 233, 0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 25px 70px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.intro h2 {
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.intro p {
+    color: #796b5d;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(260px, 1fr)
+    );
+    gap: 25px;
+}
+
+.tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 35px 25px;
+    text-decoration: none;
+    color: #40362e;
+    transition: 0.3s;
+}
+
+.tool:hover {
+    background: #eee5d7;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(64,54,46,0.08);
+}
+
+.symbol {
+    font-size: 38px;
+    color: #89735b;
+    margin-bottom: 10px;
+}
+
+.tool h3 {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.tool p {
+    color: #796b5d;
+    font-size: 16px;
+    line-height: 1.8;
+    flex-grow: 1;
+}
+
+.arrow {
+    color: #89735b;
+    font-size: 23px;
+    margin-top: 15px;
+}
+
+.quote {
+    background: #eee5d7;
+    text-align: center;
+    margin-top: 50px;
+    padding: 45px 25px;
+    border-radius: 8px;
+}
+
+.quote p {
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.7;
+    margin: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .tools {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Beyond the Blank Page</h1>
+
+    <p class="motto">
+        Even the greatest stories begin with uncertainty.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <section class="intro">
+
+        <h2>A Little Help Along the Way</h2>
+
+        <p>
+            Writing isn't always about knowing what to say.
+            Sometimes, it's about discovering what you
+            wanted to say all along.
+            Explore tools, inspiration and resources
+            designed to help you grow as a writer
+            without losing the voice that makes you unique.
+        </p>
+
+    </section>
+
+    <section class="tools">
+
+        <a href="toolkit.html" class="tool">
+
+            <div class="symbol">✧</div>
+
+            <h3>The Writer's Toolkit</h3>
+
+            <p>
+                Discover new vocabulary, strengthen your
+                grammar and explore literary devices.
+                Refine your writing without replacing
+                your unique voice.
+            </p>
+
+            <span class="arrow">→</span>
+
+        </a>
+
+        <a href="prompts.html" class="tool">
+
+            <div class="symbol">☀</div>
+
+            <h3>Daily Writing Prompts</h3>
+
+            <p>
+                Find a new spark of inspiration every day.
+                Explore prompts for poetry, narratives,
+                thoughts and short stories.
+            </p>
+
+            <span class="arrow">→</span>
+
+        </a>
+
+        <a href="journal.html" class="tool">
+
+            <div class="symbol">✎</div>
+
+            <h3>Private Writing Journal</h3>
+
+            <p>
+                A personal place for unfinished ideas,
+                reflections and words you aren't ready
+                to share with the world.
+            </p>
+
+            <span class="arrow">→</span>
+
+        </a>
+
+        <a href="unwritten.html" class="tool">
+
+            <div class="symbol">❝</div>
+
+            <h3>The Unwritten</h3>
+
+            <p>
+                Every week, discover a new unfinished
+                sentence. Take it somewhere unexpected
+                and explore how differently one beginning
+                can unfold.
+            </p>
+
+            <span class="arrow">→</span>
+
+        </a>
+
+        <a href="writersblock.html" class="tool">
+
+            <div class="symbol">☾</div>
+
+            <h3>Overcoming Writer's Block</h3>
+
+            <p>
+                When the words refuse to come,
+                discover creative exercises, helpful
+                resources and new ways to approach
+                the blank page.
+            </p>
+
+            <span class="arrow">→</span>
+
+        </a>
+
+        <a href="contact.html" class="tool">
+
+            <div class="symbol">✉</div>
+
+            <h3>Contact Us</h3>
+
+            <p>
+                Have an idea, suggestion or concern?
+                Help us create a more welcoming
+                and inspiring space for writers.
+            </p>
+
+            <span class="arrow">→</span>
+
+        </a>
+
+    </section>
+
+    <section class="quote">
+
+        <p>
+            You don't need the perfect words.
+            You just need somewhere to begin.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+    <p>© 2026 The Writer’s Space</p>
+
+</footer>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

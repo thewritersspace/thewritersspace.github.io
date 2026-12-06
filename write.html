@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Write | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+    padding: 40px 25px 60px;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #89735b;
+    line-height: 1.7;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.category {
+    padding: 12px 20px;
+    border: 1px solid #c9b9a4;
+    border-radius: 30px;
+    background: #fffaf2;
+    color: #796b5d;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.category:hover {
+    background: #eee5d7;
+}
+
+.category.active {
+    background: #89735b;
+    color: white;
+    border-color: #89735b;
+}
+
+.editor {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.title-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #d6c9b7;
+    background: transparent;
+    padding: 15px 5px;
+    font-size: 27px;
+    font-family: Georgia, serif;
+    color: #40362e;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 480px;
+    padding: 25px 5px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #40362e;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #c9b9a4;
+    outline-offset: 3px;
+}
+
+.editor-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #d6c9b7;
+    font-size: 13px;
+    color: #89735b;
+}
+
+.emotion-note {
+    background: #eee5d7;
+    border-radius: 8px;
+    padding: 22px;
+    margin: 25px 0;
+    line-height: 1.7;
+}
+
+.emotion-note h3 {
+    font-weight: normal;
+    margin-top: 0;
+}
+
+.prompt-dismiss {
+    background: transparent;
+    border: 1px solid #c9b9a4;
+    border-radius: 5px;
+    color: #796b5d;
+    font-family: Georgia, serif;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.prompt-dismiss:hover {
+    background: #e0d1bd;
+}
+
+.guidelines {
+    color: #796b5d;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.agreement input {
+    accent-color: #89735b;
+    margin-top: 4px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    color: #796b5d;
+    line-height: 1.7;
+}
+
+.development-notice {
+    background: #eee5d7;
+    border-left: 3px solid #89735b;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 25px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #796b5d;
+}
+
+.development-notice strong {
+    color: #40362e;
+}
+
+.extra-tools {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.tool {
+    display: block;
+    padding: 30px 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #40362e;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.tool:hover {
+    background: #e9decc;
+    transform: translateY(-5px);
+}
+
+.tool h3 {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.tool p {
+    color: #796b5d;
+    line-height: 1.7;
+}
+
+.symbol {
+    font-size: 30px;
+    color: #89735b;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .editor {
+        padding: 18px;
+    }
+
+    textarea {
+        min-height: 330px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Let the Words Flow</h1>
+
+    <p class="motto">
+        Not every thought needs a name.
+        Every thought deserves a voice.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <h2>What are you writing today?</h2>
+
+    <p class="subtitle">
+        Choose the form that feels right for your words.
+    </p>
+
+    <!-- WRITING CATEGORIES -->
+
+    <div class="categories">
+
+        <button
+            type="button"
+            class="category"
+            aria-pressed="false"
+        >
+            Poems
+        </button>
+
+        <button
+            type="button"
+            class="category"
+            aria-pressed="false"
+        >
+            Narratives
+        </button>
+
+        <button
+            type="button"
+            class="category"
+            aria-pressed="false"
+        >
+            Thoughts
+        </button>
+
+        <button
+            type="button"
+            class="category"
+            aria-pressed="false"
+        >
+            Short Stories
+        </button>
+
+        <button
+            type="button"
+            class="category"
+            aria-pressed="false"
+        >
+            Other
+        </button>
+
+    </div>
+
+    <!-- MAIN WRITING WORKSPACE -->
+
+    <form id="writing-form">
+
+        <div class="editor">
+
+            <input
+                type="text"
+                id="writing-title"
+                class="title-input"
+                placeholder="Give your piece a title..."
+                aria-label="Writing title"
+                maxlength="150"
+                autocomplete="off"
+            >
+
+            <textarea
+                id="writing-content"
+                placeholder="It all begins with a word..."
+                aria-label="Your writing"
+                maxlength="30000"
+                spellcheck="true"
+                autocorrect="off"
+                lang="en"
+            ></textarea>
+
+            <div class="editor-bottom">
+
+                <span id="word-count">
+                    0 words
+                </span>
+
+                <span>
+                    Anonymous author
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- EMOTION DISCOVERY -->
+
+        <div class="emotion-note">
+
+            <h3>
+                ✧ Let your writing speak for itself.
+            </h3>
+
+            <p>
+                Our emotion discovery feature is being
+                developed to help readers discover
+                writing through the feelings and themes
+                expressed within each piece.
+            </p>
+
+            <p>
+                Your words remain your own.
+                Emotion suggestions will not change
+                or rewrite your writing.
+            </p>
+
+        </div>
+
+        <!-- COMMUNITY GUIDELINES -->
+
+        <div class="guidelines">
+
+            <strong>
+                A welcoming space for every voice.
+            </strong>
+
+            <p>
+                Please keep submissions respectful,
+                original, and appropriate for our
+                writing community.
+            </p>
+
+            <p>
+                Do not include personal information such
+                as your full name, address, school,
+                phone number or private contact details.
+            </p>
+
+            <p>
+                Once public submissions become available,
+                writing will require moderation before
+                publication.
+            </p>
+
+        </div>
+
+        <!-- DEVELOPMENT NOTICE -->
+
+        <div class="development-notice">
+
+            <strong>
+                A little note from The Writer's Space
+            </strong>
+
+            <p>
+                Our writing workspace is currently
+                being developed. You can experiment
+                with the editor, formatting tools and
+                Writer's Toolkit.
+            </p>
+
+            <p>
+                Public submissions are temporarily
+                unavailable while we complete our
+                community safety and moderation features.
+            </p>
+
+            <p>
+                Draft saving is coming in the next update.
+                Keep a separate copy of important writing
+                before refreshing or leaving this page.
+            </p>
+
+        </div>
+
+        <!-- RESERVED SUBMISSION INTERFACE -->
+
+        <label class="agreement" hidden>
+
+            <input
+                type="checkbox"
+                id="agreement"
+                disabled
+            >
+
+            <span>
+                I understand that approved writing
+                will be public, and I agree to respect
+                the community guidelines.
+            </span>
+
+        </label>
+
+        <button
+            type="submit"
+            class="submit-button"
+            id="submit-button"
+            disabled
+            hidden
+        >
+            Submit Anonymously
+        </button>
+
+        <p id="message" role="status"></p>
+
+    </form>
+
+    <!-- ADDITIONAL WRITING TOOLS -->
+
+    <section class="extra-tools">
+
+        <a href="journal.html" class="tool">
+
+            <div class="symbol">✎</div>
+
+            <h3>Private Writing Journal</h3>
+
+            <p>
+                For everything you aren't ready
+                to share with the world.
+            </p>
+
+            <span>→</span>
+
+        </a>
+
+        <a href="toolkit.html" class="tool">
+
+            <div class="symbol">✧</div>
+
+            <h3>Explore the Full Writer's Toolkit</h3>
+
+            <p>
+                Refine your vocabulary, grammar
+                and literary devices without
+                losing your unique voice.
+            </p>
+
+            <span>→</span>
+
+        </a>
+
+        <a href="prompts.html" class="tool">
+
+            <div class="symbol">☼</div>
+
+            <h3>A Spark of Inspiration</h3>
+
+            <p>
+                Discover daily writing prompts
+                and unexpected creative beginnings.
+            </p>
+
+            <span>→</span>
+
+        </a>
+
+        <a href="writersblock.html" class="tool">
+
+            <div class="symbol">☾</div>
+
+            <h3>When Words Won't Come</h3>
+
+            <p>
+                Find creative exercises and
+                different approaches to writer's block.
+            </p>
+
+            <span>→</span>
+
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer's Space</p>
+
+</footer>
+
+<script>
+
+// WRITING CATEGORY SELECTION
+
+let selectedCategory = "";
+
+const content =
+    document.getElementById("writing-content");
+
+const agreement =
+    document.getElementById("agreement");
+
+const submitButton =
+    document.getElementById("submit-button");
+
+const message =
+    document.getElementById("message");
+
+const categoryButtons =
+    document.querySelectorAll(".category");
+
+
+// LIVE WORD COUNT
+
+function updateForm() {
+
+    const words = content.value.trim()
+
+        ? content.value.trim().split(/\s+/).length
+
+        : 0;
+
+    document.getElementById("word-count")
+        .textContent =
+
+        words + (words === 1 ? " word" : " words");
+
+    // Public submissions remain paused.
+
+    submitButton.disabled = true;
+
+}
+
+
+// SELECT WRITING CATEGORY
+
+function selectCategory(category) {
+
+    const validCategories = [
+
+        "Poems",
+
+        "Narratives",
+
+        "Thoughts",
+
+        "Short Stories",
+
+        "Other"
+
+    ];
+
+    if (!validCategories.includes(category)) {
+
+        return;
+
+    }
+
+    selectedCategory = category;
+
+    categoryButtons.forEach(button => {
+
+        const active =
+
+            button.textContent.trim() === category;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+
+            "aria-pressed",
+
+            String(active)
+
+        );
+
+    });
+
+    updateForm();
+
+}
+
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectCategory(
+
+            button.textContent.trim()
+
+        );
+
+    });
+
+});
+
+
+content.addEventListener("input", updateForm);
+
+agreement.addEventListener("change", updateForm);
+
+
+// PUBLIC SUBMISSION PAUSE
+
+document.getElementById("writing-form")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        message.textContent =
+
+            "Public submissions are temporarily unavailable. " +
+
+            "Your writing remains in the editor.";
+
+    });
+
+
+// DAILY PROMPTS AND THE UNWRITTEN INTEGRATION
+
+const promptParams = new URLSearchParams(
+
+    window.location.search
+
+);
+
+const incomingPrompt = promptParams.get("prompt");
+
+const incomingCategory = promptParams.get("type");
+
+
+if (incomingCategory) {
+
+    selectCategory(incomingCategory);
+
+}
+
+
+if (incomingPrompt) {
+
+    const promptBox = document.createElement("div");
+
+    promptBox.className = "emotion-note";
+
+    promptBox.id = "incoming-prompt";
+
+    const promptHeading = document.createElement("h3");
+
+    promptHeading.textContent =
+
+        "✧ Your Writing Prompt";
+
+    const promptText = document.createElement("p");
+
+    promptText.textContent =
+
+        incomingPrompt.slice(0, 500);
+
+    promptText.style.fontStyle = "italic";
+
+    const dismiss = document.createElement("button");
+
+    dismiss.type = "button";
+
+    dismiss.className = "prompt-dismiss";
+
+    dismiss.textContent = "Dismiss Prompt";
+
+    dismiss.addEventListener("click", () => {
+
+        promptBox.remove();
+
+    });
+
+    promptBox.append(
+
+        promptHeading,
+
+        promptText,
+
+        dismiss
+
+    );
+
+    const editor = document.querySelector(".editor");
+
+    editor.parentNode.insertBefore(
+
+        promptBox,
+
+        editor
+
+    );
+
+}
+
+
+// INITIALIZE PAGE
+
+updateForm();
+
+</script>
+
+<!-- SUPABASE CONNECTION -->
+
+<script src="supabase.js"></script>
+
+<!-- INTEGRATED WRITER'S TOOLKIT -->
+
+<script src="toolkit-sidebar.js"></script>
+
+<!-- ADVANCED WRITING EDITOR -->
+
+<script src="writing-editor.js"></script>
+
+<script src="writing-drafts.js"></script>
+
+<script src="writing-insights.js"></script>
+
+<script src="writing-submission.js"></script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

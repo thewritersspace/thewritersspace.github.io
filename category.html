@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 25px;
+    background: #eee5d7;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.subtitle {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+.back {
+    display: inline-block;
+    color: #89735b;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #fffaf2;
+    border: 1px solid #c9b9a4;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #40362e;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-button,
+.load-more {
+    padding: 12px 20px;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.search-button:hover,
+.load-more:hover {
+    background: #66523e;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filter {
+    padding: 10px 18px;
+    border: 1px solid #c9b9a4;
+    border-radius: 30px;
+    color: #796b5d;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.filter:hover,
+.filter.active {
+    background: #e4d7c3;
+    color: #40362e;
+}
+
+.post {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.post-info {
+    color: #89735b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.post h2 {
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.post-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.post-emotions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.emotion-tag {
+    padding: 7px 13px;
+    border: 1px solid #c9b9a4;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #89735b;
+    font-size: 12px;
+}
+
+.emotion-tag:hover {
+    background: #eee5d7;
+}
+
+.empty {
+    text-align: center;
+    padding: 60px 25px;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+}
+
+.empty h2 {
+    font-weight: normal;
+    font-size: 28px;
+}
+
+.empty p {
+    color: #89735b;
+    line-height: 1.8;
+}
+
+.write-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 25px;
+    background: #89735b;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.write-button:hover {
+    background: #66523e;
+}
+
+.notice {
+    text-align: center;
+    color: #89735b;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.load-more {
+    display: block;
+    margin: 30px auto;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .post {
+        padding: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+
+<!-- DYNAMIC PAGE TITLE -->
+
+<section class="hero">
+
+    <h1 id="page-title">
+        Explore Writing
+    </h1>
+
+    <p class="subtitle" id="page-description">
+
+        Every piece holds a different perspective.
+
+    </p>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <a href="read.html" class="back">
+
+        ← Back to Read
+
+    </a>
+
+
+    <!-- EMOTION SEARCH -->
+
+    <form class="search-container"
+          action="category.html">
+
+        <input
+            type="search"
+            name="emotion"
+            id="emotion-search"
+            placeholder="Explore another emotion..."
+            maxlength="60"
+            aria-label="Search by emotion"
+            required
+        >
+
+        <button class="search-button"
+                type="submit">
+
+            Search
+
+        </button>
+
+    </form>
+
+
+    <!-- CATEGORY FILTERS -->
+
+    <div class="filters">
+
+        <a href="category.html?type=Poems"
+           class="filter">
+            Poems
+        </a>
+
+        <a href="category.html?type=Narratives"
+           class="filter">
+            Narratives
+        </a>
+
+        <a href="category.html?type=Thoughts"
+           class="filter">
+            Thoughts
+        </a>
+
+        <a href="category.html?type=Short%20Stories"
+           class="filter">
+            Short Stories
+        </a>
+
+        <a href="category.html?type=Other"
+           class="filter">
+            Other
+        </a>
+
+    </div>
+
+
+    <!-- LOADING MESSAGE -->
+
+    <p class="notice"
+       id="loading-message"
+       role="status">
+
+        Discovering new voices...
+
+    </p>
+
+
+    <!-- PUBLISHED POSTS -->
+
+    <div id="posts"></div>
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty"
+         id="empty-state"
+         hidden>
+
+        <h2>
+            A page waiting to be written.
+        </h2>
+
+        <p id="empty-description">
+
+            There are no community pieces available yet.
+            Every collection begins with a single voice.
+
+        </p>
+
+        <p>
+            Perhaps that voice could be yours.
+        </p>
+
+        <a href="write.html"
+           class="write-button">
+
+            Share Your Writing
+
+        </a>
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    <button
+        type="button"
+        class="load-more"
+        id="load-more"
+        hidden
+    >
+
+        Discover More Writing
+
+    </button>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer’s Space</p>
+
+</footer>
+
+
+<!-- CONNECT SHARED FILES -->
+
+<script src="supabase.js"></script>
+
+<script src="post-interactions.js"></script>
+
+
+<script>
+
+
+// PAGE SETTINGS
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+const type = params.get("type");
+
+const emotion = (params.get("emotion") || "")
+    .trim()
+    .slice(0, 60);
+
+
+const descriptions = {
+
+    "Poems":
+        "Where feelings become words, and words become art.",
+
+    "Narratives":
+        "Every life holds a story worth telling.",
+
+    "Thoughts":
+        "A collection of the words we often leave unspoken.",
+
+    "Short Stories":
+        "Entire worlds waiting to be discovered.",
+
+    "Other":
+        "Creativity has no boundaries."
+
+};
+
+
+const title =
+    document.getElementById("page-title");
+
+const description =
+    document.getElementById("page-description");
+
+const postsContainer =
+    document.getElementById("posts");
+
+const loadingMessage =
+    document.getElementById("loading-message");
+
+const emptyState =
+    document.getElementById("empty-state");
+
+const loadMoreButton =
+    document.getElementById("load-more");
+
+
+const validCategory =
+    type && Object.hasOwn(descriptions, type);
+
+const pageSize = 10;
+
+let offset = 0;
+
+let loading = false;
+
+let emotionResults = null;
+
+
+// PAGE HEADINGS
+
+if (validCategory) {
+
+    title.textContent = type;
+
+    description.textContent =
+        descriptions[type];
+
+} else if (emotion) {
+
+    title.textContent =
+
+        emotion.charAt(0).toUpperCase() +
+
+        emotion.slice(1);
+
+    description.textContent =
+        "Explore writing that captures this feeling.";
+
+    document.getElementById("emotion-search")
+        .value = emotion;
+
+    document.getElementById("empty-description")
+        .textContent =
+
+        "No published pieces match this emotion yet. " +
+
+        "Try exploring another feeling.";
+
+}
+
+
+// HIGHLIGHT ACTIVE CATEGORY
+
+document.querySelectorAll(".filter")
+    .forEach(link => {
+
+        const linkParams = new URLSearchParams(
+
+            link.getAttribute("href").split("?")[1]
+
+        );
+
+        if (linkParams.get("type") === type) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+
+document.title =
+
+    title.textContent +
+
+    " | The Writer's Space";
+
+
+// DATABASE REQUESTS
+
+async function readDatabase(table, parameters) {
+
+    const query = new URLSearchParams(parameters);
+
+    const response = await fetch(
+
+        SUPABASE_URL +
+
+        "/rest/v1/" +
+
+        table +
+
+        "?" +
+
+        query,
+
+        {
+
+            headers: {
+
+                "apikey": SUPABASE_KEY
+
+            }
+
+        }
+
+    );
+
+    if (!response.ok) {
+
+        throw new Error(
+
+            "Database request failed: " +
+
+            response.status +
+
+            ": " +
+
+            await response.text()
+
+        );
+
+    }
+
+    return await response.json();
+
+}
+
+
+// DATE FORMATTING
+
+function formatDate(date) {
+
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) {
+
+        return "";
+
+    }
+
+    return parsed.toLocaleDateString("en-US", {
+
+        month: "long",
+
+        day: "numeric",
+
+        year: "numeric"
+
+    });
+
+}
+
+
+// CREATE A PUBLISHED POST
+
+function createPost(post) {
+
+    const article =
+        document.createElement("article");
+
+    article.className = "post";
+
+
+    // POST INFORMATION
+
+    const info =
+        document.createElement("div");
+
+    info.className = "post-info";
+
+    info.textContent =
+
+        post.category.toUpperCase() +
+
+        " · ANONYMOUS WRITER · " +
+
+        formatDate(post.published_at);
+
+
+    // POST TITLE
+
+    const heading =
+        document.createElement("h2");
+
+    heading.textContent =
+        post.title || "Untitled";
+
+
+    // POST CONTENT
+
+    const content =
+        document.createElement("div");
+
+    content.className = "post-content";
+
+    content.textContent = post.content;
+
+    article.append(
+
+        info,
+
+        heading,
+
+        content
+
+    );
+
+
+    // EMOTION TAGS
+
+    if (
+
+        Array.isArray(post.emotion_tags) &&
+
+        post.emotion_tags.length > 0
+
+    ) {
+
+        const tags =
+            document.createElement("div");
+
+        tags.className = "post-emotions";
+
+        post.emotion_tags.forEach(item => {
+
+            const tag =
+                document.createElement("a");
+
+            tag.className = "emotion-tag";
+
+            tag.textContent = item.emotion;
+
+            tag.href =
+
+                "category.html?emotion=" +
+
+                encodeURIComponent(item.emotion);
+
+            tags.appendChild(tag);
+
+        });
+
+        article.appendChild(tags);
+
+    }
+
+
+    // SHARED APPRECIATION AND FEEDBACK
+
+    window.WriterPostInteractions.attach(
+
+        article,
+
+        post
+
+    );
+
+
+    return article;
+
+}
+
+
+// FLEXIBLE EMOTION SEARCH
+
+async function searchByEmotion() {
+
+    const response = await fetch(
+
+        SUPABASE_URL +
+
+        "/rest/v1/rpc/search_by_emotion",
+
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "apikey": SUPABASE_KEY,
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                search_emotion: emotion
+
+            })
+
+        }
+
+    );
+
+    if (!response.ok) {
+
+        throw new Error(
+
+            await response.text()
+
+        );
+
+    }
+
+    const matches = await response.json();
+
+    if (matches.length === 0) {
+
+        return [];
+
+    }
+
+
+    // RETRIEVE MATCHING POSTS
+
+    const ids = matches.map(post => post.id);
+
+    const details = await readDatabase(
+
+        "posts",
+
+        {
+
+            select:
+
+                "id,title,content,category," +
+
+                "published_at,emotion_tags(emotion)",
+
+            id: "in.(" + ids.join(",") + ")"
+
+        }
+
+    );
+
+
+    // PRESERVE EMOTION RELEVANCE ORDER
+
+    const postMap = new Map(
+
+        details.map(post => [post.id, post])
+
+    );
+
+    return matches
+
+        .filter(match => postMap.has(match.id))
+
+        .map(match => ({
+
+            ...postMap.get(match.id),
+
+            matched_emotion: match.emotion,
+
+            relevance: match.relevance
+
+        }));
+
+}
+
+
+// LOAD MATCHING WRITING
+
+async function loadPosts() {
+
+    if (loading) return;
+
+    loading = true;
+
+    loadingMessage.hidden = false;
+
+    loadingMessage.textContent =
+        "Discovering new voices...";
+
+    loadMoreButton.disabled = true;
+
+    try {
+
+        let posts;
+
+
+        // EMOTION SEARCH
+
+        if (emotion && !validCategory) {
+
+            if (emotionResults === null) {
+
+                emotionResults =
+                    await searchByEmotion();
+
+            }
+
+            posts = emotionResults.slice(
+
+                offset,
+
+                offset + pageSize + 1
+
+            );
+
+        }
+
+
+        // CATEGORY FILTERING
+
+        else {
+
+            const query = {
+
+                select:
+
+                    "id,title,content,category," +
+
+                    "published_at,emotion_tags(emotion)",
+
+                order:
+
+                    "published_at.desc,id.desc",
+
+                limit:
+
+                    String(pageSize + 1),
+
+                offset:
+
+                    String(offset)
+
+            };
+
+            if (validCategory) {
+
+                query.category = "eq." + type;
+
+            }
+
+            posts = await readDatabase(
+
+                "posts",
+
+                query
+
+            );
+
+        }
+
+
+        // EMPTY STATE
+
+        if (offset === 0) {
+
+            postsContainer.replaceChildren();
+
+            emptyState.hidden =
+                posts.length !== 0;
+
+        }
+
+
+        // DISPLAY MATCHING POSTS
+
+        const visiblePosts =
+            posts.slice(0, pageSize);
+
+        visiblePosts.forEach(post => {
+
+            postsContainer.appendChild(
+
+                createPost(post)
+
+            );
+
+        });
+
+
+        // PAGINATION
+
+        offset += visiblePosts.length;
+
+        loadMoreButton.hidden =
+            posts.length <= pageSize;
+
+        loadingMessage.hidden = true;
+
+    } catch (error) {
+
+        loadingMessage.textContent =
+
+            "Writing could not be loaded. " +
+
+            "Please refresh the page to try again.";
+
+        emptyState.hidden = true;
+
+        console.error(
+
+            "Unable to load writing:",
+
+            error
+
+        );
+
+    } finally {
+
+        loading = false;
+
+        loadMoreButton.disabled = false;
+
+    }
+
+}
+
+
+// START THE PAGE
+
+if (
+
+    window.WriterPostInteractions &&
+
+    typeof window.WriterPostInteractions.attach
+        === "function"
+
+) {
+
+    loadMoreButton.addEventListener(
+
+        "click",
+
+        loadPosts
+
+    );
+
+    loadPosts();
+
+} else {
+
+    loadingMessage.textContent =
+
+        "The post interaction system could not load. " +
+
+        "Please refresh the page.";
+
+    console.error(
+
+        "Check that post-interactions.js exists " +
+
+        "in the same folder as category.html."
+
+    );
+
+}
+
+</script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

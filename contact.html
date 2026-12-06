@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2, h3 {
+    font-weight: normal;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+.back {
+    color: #89735b;
+    text-decoration: none;
+}
+
+.introduction {
+    max-width: 750px;
+    margin: 40px auto;
+    text-align: center;
+    color: #796b5d;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px 0 45px;
+}
+
+.quick-links a {
+    color: #66523e;
+}
+
+.contact-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.contact-option {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 28px;
+    text-align: left;
+    color: #40362e;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.contact-option:hover {
+    background: #eee5d7;
+    transform: translateY(-3px);
+}
+
+.contact-option.active {
+    background: #e0d1bd;
+    border-color: #89735b;
+}
+
+.symbol {
+    font-size: 30px;
+    color: #89735b;
+}
+
+.contact-option h3 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.contact-option p {
+    color: #796b5d;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.contact-form {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 35px;
+    margin-top: 40px;
+}
+
+.contact-form h2 {
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.field {
+    margin: 25px 0;
+}
+
+.field label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+input, textarea, select {
+    width: 100%;
+    background: #f7f2e9;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    padding: 14px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #40362e;
+}
+
+textarea {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+    outline: 2px solid #89735b;
+    outline-offset: 3px;
+}
+
+.character-count {
+    text-align: right;
+    color: #89735b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.field-note {
+    color: #796b5d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.privacy-note {
+    background: #eee5d7;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 25px 0;
+    font-size: 14px;
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 25px 0;
+}
+
+.agreement input {
+    width: auto;
+    accent-color: #89735b;
+    margin-top: 4px;
+}
+
+.submit-button {
+    width: 100%;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 17px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #66523e;
+}
+
+.submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#form-message {
+    text-align: center;
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.preview {
+    background: #f7f2e9;
+    border: 1px solid #d6c9b7;
+    padding: 24px;
+    border-radius: 8px;
+    margin-top: 24px;
+}
+
+.preview dt {
+    font-weight: bold;
+    color: #40362e;
+}
+
+.preview dd {
+    margin: 6px 0 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+.preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.secondary {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #40362e;
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.secondary:hover {
+    background: #e0d1bd;
+}
+
+.primary {
+    background: #89735b;
+    color: white;
+}
+
+.primary:hover {
+    background: #66523e;
+}
+
+.faq-section {
+    margin-top: 60px;
+}
+
+.faq-section h2 {
+    text-align: center;
+    font-size: 32px;
+}
+
+.faq-search-box {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+#faq-count {
+    color: #89735b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+details {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+details p {
+    color: #796b5d;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+details a {
+    color: #89735b;
+}
+
+.guidelines {
+    background: #eee5d7;
+    padding: 28px;
+    border-radius: 8px;
+    margin-top: 40px;
+    line-height: 1.8;
+}
+
+.guidelines h2 {
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.guidelines li {
+    margin-bottom: 12px;
+}
+
+.quote {
+    background: #eee5d7;
+    border-radius: 8px;
+    padding: 35px;
+    margin-top: 45px;
+    text-align: center;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 650px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    header nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .contact-options {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .preview {
+        padding: 16px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Let's Hear Your Voice</h1>
+
+    <p class="motto">
+        A community grows through the voices within it.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <a href="help.html" class="back">
+        ← Back to Help Creating
+    </a>
+
+    <div class="introduction">
+
+        The Writer's Space was created for writers,
+        and its future should be shaped by them.
+
+        Whether you have an idea, a concern,
+        or simply something you would like us to know,
+        your perspective matters.
+
+    </div>
+
+    <nav class="quick-links"
+         aria-label="Contact page sections">
+
+        <a href="#contact-form">Contact Form</a>
+        <a href="#faq">FAQs</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#guidelines">Community Guidelines</a>
+
+    </nav>
+
+    <h2>What brings you here?</h2>
+
+    <div class="contact-options">
+
+        <button
+            type="button"
+            class="contact-option"
+            data-type="suggestion"
+            aria-pressed="false">
+
+            <span class="symbol">✧</span>
+
+            <h3>Share an Idea</h3>
+
+            <p>
+                Have an idea for a new feature,
+                writing activity or improvement?
+                Help shape the future of our space.
+            </p>
+
+        </button>
+
+        <button
+            type="button"
+            class="contact-option"
+            data-type="report"
+            aria-pressed="false">
+
+            <span class="symbol">⚑</span>
+
+            <h3>Report Content</h3>
+
+            <p>
+                Let us know about bullying, spam,
+                inappropriate content or other
+                community guideline violations.
+            </p>
+
+        </button>
+
+        <button
+            type="button"
+            class="contact-option"
+            data-type="technical"
+            aria-pressed="false">
+
+            <span class="symbol">⚙</span>
+
+            <h3>Technical Issues</h3>
+
+            <p>
+                Is something not working correctly?
+                Tell us what happened so we can
+                investigate the problem.
+            </p>
+
+        </button>
+
+        <button
+            type="button"
+            class="contact-option"
+            data-type="feedback"
+            aria-pressed="false">
+
+            <span class="symbol">✎</span>
+
+            <h3>General Feedback</h3>
+
+            <p>
+                Share your experience, thoughts,
+                appreciation or constructive
+                suggestions about the website.
+            </p>
+
+        </button>
+
+    </div>
+
+    <section class="contact-form">
+
+        <h2>Leave Us a Note</h2>
+
+        <p class="subtitle" id="form-description">
+            Choose a reason for contacting us,
+            then tell us what's on your mind.
+        </p>
+
+        <div class="privacy-note">
+
+            <strong>Development Preview</strong>
+
+            <p>
+                Use fictional examples only.
+                Nothing entered here is sent or saved.
+                Real contact and reporting are not
+                available yet.
+            </p>
+
+        </div>
+
+        <form id="contact-form">
+
+            <div class="field">
+
+                <label for="contact-type">
+                    Reason for contacting us
+                </label>
+
+                <select id="contact-type" required>
+
+                    <option value="">
+                        Select a reason
+                    </option>
+
+                    <option value="suggestion">
+                        Feature Suggestion
+                    </option>
+
+                    <option value="report">
+                        Report Content
+                    </option>
+
+                    <option value="technical">
+                        Technical Issue
+                    </option>
+
+                    <option value="feedback">
+                        General Feedback
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field" id="feature-field">
+
+                <label for="feature">
+                    Which part of the website?
+                </label>
+
+                <select id="feature">
+
+                    <option value="">
+                        Select a feature (optional)
+                    </option>
+
+                    <option>Homepage</option>
+                    <option>Read Page</option>
+                    <option>Explore by Emotion</option>
+                    <option>Writing Editor</option>
+                    <option>Writing Insights</option>
+                    <option>Draft Management</option>
+                    <option>Writer's Toolkit</option>
+                    <option>Word Finder</option>
+                    <option>Private Journal</option>
+                    <option>Daily Writing Prompts</option>
+                    <option>The Unwritten</option>
+                    <option>Writer's Block</option>
+                    <option>Reader Appreciation</option>
+                    <option>Constructive Feedback</option>
+                    <option>Website Design</option>
+                    <option>Accessibility</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+            <div class="field"
+                 id="content-type-field" hidden>
+
+                <label for="content-type">
+                    What are you reporting?
+                </label>
+
+                <select id="content-type">
+
+                    <option value="">
+                        Select content type
+                    </option>
+
+                    <option>Writing</option>
+                    <option>Feedback</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+            <div class="field" id="report-field" hidden>
+
+                <label for="report-reason">
+                    Reason for reporting
+                </label>
+
+                <select id="report-reason">
+
+                    <option value="">
+                        Select a reason
+                    </option>
+
+                    <option>Bullying or harassment</option>
+                    <option>Spam or advertising</option>
+                    <option>Inappropriate content</option>
+                    <option>Personal information</option>
+                    <option>Copyright concern</option>
+                    <option>Safety concern</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+            <div class="field" id="reference-field" hidden>
+
+                <label for="content-reference">
+                    Post ID or title (optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="content-reference"
+                    maxlength="200"
+                    placeholder="Which piece are you reporting?"
+                >
+
+                <p class="field-note">
+
+                    Provide the public post ID or title
+                    if available. Please do not reproduce
+                    harmful content or personal information.
+
+                </p>
+
+            </div>
+
+            <div class="field">
+
+                <label for="subject">
+                    Subject
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    maxlength="150"
+                    placeholder="Give your message a short title..."
+                    required
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="message">
+                    Your message
+                </label>
+
+                <textarea
+                    id="message"
+                    maxlength="3000"
+                    placeholder="We're listening..."
+                    spellcheck="true"
+                    lang="en"
+                    required
+                ></textarea>
+
+                <div class="character-count"
+                     id="character-count">
+
+                    0 / 3000 characters
+
+                </div>
+
+            </div>
+
+            <div class="privacy-note">
+
+                <strong>✧ Your privacy matters.</strong>
+
+                <p>
+
+                    You do not need to provide your name,
+                    email address or other contact information.
+
+                    Please do not include your school,
+                    address, phone number, passwords or
+                    anyone else's personal details.
+
+                </p>
+
+                <p>
+
+                    This form is currently a local
+                    development prototype. Messages
+                    are not transmitted or stored.
+
+                </p>
+
+                <p>
+
+                    This form is not an emergency service.
+                    For urgent safety concerns, seek help
+                    from a trusted adult or appropriate
+                    emergency services.
+
+                </p>
+
+            </div>
+
+            <label class="agreement">
+
+                <input
+                    type="checkbox"
+                    id="agreement"
+                    required
+                >
+
+                <span>
+
+                    I am using a fictional test example,
+                    have avoided including personal
+                    information, and understand that
+                    this message will not be sent.
+
+                </span>
+
+            </label>
+
+            <button
+                type="submit"
+                id="submit-button"
+                class="submit-button"
+                disabled>
+
+                Preview Message
+
+            </button>
+
+            <p id="form-message" role="status"></p>
+
+        </form>
+
+        <section class="preview" id="preview" hidden>
+
+            <h2 id="preview-title" tabindex="-1">
+                Review Your Message
+            </h2>
+
+            <p class="subtitle">
+
+                Make sure everything looks correct
+                before completing this fictional test.
+
+            </p>
+
+            <dl id="preview-details"></dl>
+
+            <div class="preview-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="edit-preview">
+
+                    Edit Message
+
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary primary"
+                    id="complete-preview">
+
+                    Complete Test
+
+                </button>
+
+            </div>
+
+            <p class="field-note">
+
+                Completing this test does not send
+                or save your message.
+
+            </p>
+
+        </section>
+
+    </section>
+
+    <section class="faq-section" id="faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p class="subtitle"
+           style="text-align:center;">
+
+            Find answers to common questions
+            about The Writer's Space.
+
+        </p>
+
+        <div class="faq-search-box">
+
+            <label for="faq-search">
+                Search our frequently asked questions
+            </label>
+
+            <input
+                type="search"
+                id="faq-search"
+                placeholder="Search for an answer..."
+                style="margin-top:10px;"
+            >
+
+            <p id="faq-count" role="status"></p>
+
+        </div>
+
+        <details>
+
+            <summary>
+                Is my writing anonymous?
+            </summary>
+
+            <p>
+
+                Published writing is designed to appear
+                without a public author name. However,
+                anonymity does not guarantee that someone
+                cannot identify you through details you
+                include in your writing.
+
+                Avoid sharing personal information.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How do I save my writing?
+            </summary>
+
+            <p>
+
+                Visit the <a href="write.html">Write page</a>
+                and select Save Draft underneath the
+                writing editor.
+
+                Your saved pieces will appear in
+                Your Writing Studio.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can I save multiple drafts?
+            </summary>
+
+            <p>
+
+                Yes. Your Writing Studio allows you
+                to create, reopen, rename, duplicate,
+                search and delete multiple drafts.
+
+                Drafts are stored in your current browser.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Does the writing editor automatically save?
+            </summary>
+
+            <p>
+
+                You can enable the autosave option
+                underneath the writing editor.
+
+                Autosave is optional and saves your
+                writing locally in your browser.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can I access my drafts on another device?
+            </summary>
+
+            <p>
+
+                Not automatically. Drafts are currently
+                stored locally rather than synchronized
+                through an online account.
+
+                You can download your writing and
+                transfer the file to another device.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can I download my writing?
+            </summary>
+
+            <p>
+
+                Yes. The writing editor allows you to
+                download your work as plain text or
+                formatted HTML.
+
+                The formatted version preserves
+                supported formatting such as bold,
+                italic and underline.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can everyone see my private journal?
+            </summary>
+
+            <p>
+
+                Journal entries are stored locally
+                in your browser and are not automatically
+                published.
+
+                They are not password-protected.
+                Someone with access to your browser
+                may be able to read them.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                What happens if I clear my browser data?
+            </summary>
+
+            <p>
+
+                Locally saved drafts, journal entries,
+                favorite prompts and other preferences
+                may be permanently removed.
+
+                Download important writing before
+                clearing your browser data.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How does Writing Insights work?
+            </summary>
+
+            <p>
+
+                Writing Insights uses local writing
+                rules to identify repeated words,
+                sentence patterns, vocabulary alternatives
+                and basic punctuation issues.
+
+                It provides suggestions rather than
+                automatically changing your writing.
+
+                The analysis is approximate and may
+                miss errors.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Does Writing Insights work for poetry?
+            </summary>
+
+            <p>
+
+                Yes. Select Poems as your category.
+
+                Writing Insights disables conventional
+                sentence-length, readability and
+                capitalization checks for poetry.
+
+                Poetic repetition and unconventional
+                structure can be intentional.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Will AI rewrite my work?
+            </summary>
+
+            <p>
+
+                No. The current writing tools use
+                rule-based analysis and vocabulary
+                resources to support your creative process.
+
+                Your writing is not automatically
+                rewritten or sent to an external AI service
+                by Writing Insights.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How does the Word Finder work?
+            </summary>
+
+            <p>
+
+                The Word Finder in the
+                <a href="toolkit.html">Writer's Toolkit</a>
+                helps you discover related words, rhymes
+                and vocabulary alternatives.
+
+                It uses an external word service,
+                Datamuse, to process your search terms.
+
+                Avoid entering private information
+                into the search box.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How often do daily prompts change?
+            </summary>
+
+            <p>
+
+                Daily writing prompts rotate at
+                midnight UTC.
+
+                You can also generate additional
+                prompts and save your favorites
+                on the <a href="prompts.html">
+                Writing Prompts page</a>.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                What is The Unwritten?
+            </summary>
+
+            <p>
+
+                <a href="unwritten.html">The Unwritten</a>
+                provides a weekly sentence starter
+                that writers can continue in their
+                own unique way.
+
+                A new prompt becomes available
+                every Sunday at midnight UTC.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How can I overcome writer's block?
+            </summary>
+
+            <p>
+
+                Visit the
+                <a href="writersblock.html">
+                Writer's Block page</a>
+                for timed freewriting exercises,
+                creative challenges, writing guidance
+                and the Story Rescue worksheet.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Why hasn't my writing appeared yet?
+            </summary>
+
+            <p>
+
+                Public submissions are currently paused
+                during development.
+
+                Before public publishing becomes available,
+                submissions will need appropriate review
+                and moderation arrangements.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How does emotion discovery work?
+            </summary>
+
+            <p>
+
+                The current emotion discovery prototype
+                uses keyword-based emotion tags and
+                related search terms.
+
+                This helps readers discover writing
+                associated with feelings such as hope,
+                nostalgia, joy and loneliness.
+
+                It may not recognize every emotional
+                nuance in a piece.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How do reader appreciation and feedback work?
+            </summary>
+
+            <p>
+
+                Reader appreciation allows visitors to
+                select supportive expressions.
+
+                The current reactions are stored locally.
+
+                Constructive feedback currently uses
+                local tests and approved fictional
+                examples rather than live public comments.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                How can I report inappropriate content?
+            </summary>
+
+            <p>
+
+                Select Report Content and choose
+                the relevant reporting category.
+
+                Include the public post ID or title
+                if available.
+
+                This form currently previews fictional
+                reports only. Real reporting will require
+                appropriate moderation before launch.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Can I suggest a new feature?
+            </summary>
+
+            <p>
+
+                Yes. Select Share an Idea and choose
+                the relevant website feature.
+
+                You can currently preview a fictional
+                suggestion, but it will not be delivered.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Is The Writer's Space free?
+            </summary>
+
+            <p>
+
+                The current prototype uses free tools.
+
+                Our goal is to make the core reading
+                and writing experience freely accessible
+                to the community.
+
+                Hosting and external services may have
+                free usage limits.
+
+            </p>
+
+        </details>
+
+    </section>
+
+    <section class="faq-section"
+             id="troubleshooting">
+
+        <h2>Technical Troubleshooting</h2>
+
+        <p class="subtitle"
+           style="text-align:center;">
+
+            Having trouble with something?
+            Try these simple solutions.
+
+        </p>
+
+        <details>
+
+            <summary>
+                A feature is missing from the page
+            </summary>
+
+            <p>
+
+                Save your files and refresh the page.
+
+                During development, check that the
+                relevant JavaScript file is connected
+                to the HTML page and that the filename
+                matches exactly.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                My saved draft is missing
+            </summary>
+
+            <p>
+
+                Make sure you are using the same
+                browser and website address where
+                you originally saved the draft.
+
+                Private browsing, cleared browser data
+                or moving between website addresses
+                may affect access to locally saved drafts.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                The Word Finder is not loading
+            </summary>
+
+            <p>
+
+                Check your internet connection
+                and try searching again.
+
+                The external vocabulary service
+                may occasionally be unavailable.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                Writing Insights is not updating
+            </summary>
+
+            <p>
+
+                After changing your writing,
+                click Analyze Writing again.
+
+                Previous results are cleared when
+                the text changes to prevent outdated
+                suggestions from being displayed.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                My formatting looks different
+            </summary>
+
+            <p>
+
+                Some formatting may behave differently
+                depending on your browser.
+
+                Downloading plain text removes formatting.
+
+                Choose the formatted HTML download
+                when you want to preserve supported
+                formatting.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>
+                The website looks strange on my phone
+            </summary>
+
+            <p>
+
+                Refresh the page and make sure your
+                browser is up to date.
+
+                Mobile layouts are still being tested
+                and improved during development.
+
+            </p>
+
+        </details>
+
+    </section>
+
+    <section class="guidelines" id="guidelines">
+
+        <h2>Our Community Guidelines</h2>
+
+        <p>
+
+            The Writer's Space is intended to be
+            a welcoming environment where creativity
+            and individuality are respected.
+
+        </p>
+
+        <ul>
+
+            <li>
+
+                <strong>Respect every voice.</strong>
+
+                Do not engage in bullying,
+                harassment or hateful language.
+
+            </li>
+
+            <li>
+
+                <strong>Protect personal information.</strong>
+
+                Avoid sharing names, addresses,
+                schools, phone numbers or private
+                contact details.
+
+            </li>
+
+            <li>
+
+                <strong>Celebrate originality.</strong>
+
+                Share your own writing or material
+                that you have permission to use.
+
+            </li>
+
+            <li>
+
+                <strong>Offer constructive feedback.</strong>
+
+                Focus on the writing rather than
+                criticizing the writer personally.
+
+            </li>
+
+            <li>
+
+                <strong>Keep the community appropriate.</strong>
+
+                Do not publish spam, explicit material
+                or dangerous instructions.
+
+            </li>
+
+            <li>
+
+                <strong>Respect creative differences.</strong>
+
+                Writers have different voices,
+                styles, experiences and perspectives.
+
+            </li>
+
+            <li>
+
+                <strong>Report concerns responsibly.</strong>
+
+                Use appropriate reporting channels
+                rather than confronting other users.
+
+            </li>
+
+        </ul>
+
+        <p>
+
+            Live community reporting and publishing
+            require trusted adult moderation arrangements
+            before public launch.
+
+            For urgent safety concerns, contact a
+            trusted adult or appropriate emergency services.
+
+        </p>
+
+    </section>
+
+    <div class="quote">
+
+        Every great community begins with
+        someone willing to listen.
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer's Space</p>
+
+</footer>
+
+<script>
+
+// CONTACT FORM ELEMENTS
+
+const contactType =
+    document.getElementById("contact-type");
+
+const subject =
+    document.getElementById("subject");
+
+const message =
+    document.getElementById("message");
+
+const agreement =
+    document.getElementById("agreement");
+
+const reportReason =
+    document.getElementById("report-reason");
+
+const reference =
+    document.getElementById("content-reference");
+
+const contentType =
+    document.getElementById("content-type");
+
+const feature =
+    document.getElementById("feature");
+
+const submitButton =
+    document.getElementById("submit-button");
+
+const formMessage =
+    document.getElementById("form-message");
+
+const optionButtons =
+    document.querySelectorAll(".contact-option");
+
+const form =
+    document.getElementById("contact-form");
+
+const preview =
+    document.getElementById("preview");
+
+const previewDetails =
+    document.getElementById("preview-details");
+
+
+// DYNAMIC FORM DESCRIPTIONS
+
+const descriptions = {
+
+    suggestion:
+        "What would make The Writer's Space " +
+        "more meaningful or useful to you?",
+
+    report:
+        "Tell us which fictional public content " +
+        "concerns you and why it may violate " +
+        "our guidelines.",
+
+    technical:
+        "Describe what happened, which page you " +
+        "were using, and what you expected to happen.",
+
+    feedback:
+        "Tell us about your experience and " +
+        "what you think we could improve.",
+
+    other:
+        "Let us know what you would like to share."
+
+};
+
+const placeholders = {
+
+    suggestion:
+        "Describe your idea and how it could help writers...",
+
+    report:
+        "Briefly explain a fictional concern without reproducing harmful content...",
+
+    technical:
+        "Describe the problem and the steps that led to it...",
+
+    feedback:
+        "What do you enjoy? What could be better?",
+
+    other:
+        "We're listening..."
+
+};
+
+
+// UPDATE CONTACT TYPE
+
+function updateContactType() {
+
+    const type = contactType.value;
+
+    optionButtons.forEach(button => {
+
+        const active =
+            button.dataset.type === type;
+
+        button.classList.toggle(
+            "active", active
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+
+    const isReport = type === "report";
+
+    document.getElementById("report-field")
+        .hidden = !isReport;
+
+    document.getElementById("reference-field")
+        .hidden = !isReport;
+
+    document.getElementById("content-type-field")
+        .hidden = !isReport;
+
+    document.getElementById("feature-field")
+        .hidden = isReport;
+
+    reportReason.required = isReport;
+
+    contentType.required = isReport;
+
+    reportReason.disabled = !isReport;
+
+    contentType.disabled = !isReport;
+
+    reference.disabled = !isReport;
+
+    feature.disabled = isReport;
+
+    document.getElementById("form-description")
+        .textContent =
+        descriptions[type] ||
+        "Choose a reason for contacting us.";
+
+    message.placeholder =
+        placeholders[type] ||
+        "We're listening...";
+
+    updateForm();
+
+}
+
+
+// CHARACTER COUNTER AND VALIDATION
+
+function updateForm() {
+
+    document.getElementById("character-count")
+        .textContent =
+        message.value.length +
+        " / 3000 characters";
+
+    const reportValid =
+        contactType.value !== "report" ||
+        (
+            reportReason.value !== "" &&
+            contentType.value !== ""
+        );
+
+    submitButton.disabled = !(
+
+        contactType.value &&
+        subject.value.trim() &&
+        message.value.trim() &&
+        agreement.checked &&
+        reportValid
+
+    );
+
+}
+
+
+// INVALIDATE OUTDATED PREVIEWS
+
+function invalidatePreview() {
+
+    preview.hidden = true;
+
+    previewDetails.replaceChildren();
+
+    formMessage.textContent = "";
+
+    updateForm();
+
+}
+
+
+// CONTACT OPTION BUTTONS
+
+optionButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        contactType.value = button.dataset.type;
+
+        invalidatePreview();
+
+        updateContactType();
+
+        document.querySelector(".contact-form")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+    });
+
+});
+
+contactType.addEventListener(
+    "change",
+    updateContactType
+);
+
+form.addEventListener(
+    "input",
+    invalidatePreview
+);
+
+form.addEventListener(
+    "change",
+    invalidatePreview
+);
+
+
+// REPORT BUTTON INTEGRATION
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+if (params.get("type") === "report") {
+
+    contactType.value = "report";
+
+    const post = params.get("post");
+
+    if (post) {
+
+        reference.value = post.slice(0, 200);
+
+    }
+
+    subject.value = "Content Report";
+
+    contentType.value = "Writing";
+
+}
+
+
+// BASIC PRIVACY CHECK
+
+function containsContactDetails(text) {
+
+    const emailPattern =
+        /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+
+    const linkPattern =
+        /https?:\/\/|www\./i;
+
+    const phonePattern =
+        /(?:\+?\d[\s().-]*){7,}/;
+
+    return (
+        emailPattern.test(text) ||
+        linkPattern.test(text) ||
+        phonePattern.test(text)
+    );
+
+}
+
+
+// PREVIEW MESSAGE
+
+form.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    updateForm();
+
+    if (
+        submitButton.disabled ||
+        !form.reportValidity()
+    ) return;
+
+    const combinedText =
+        subject.value + " " + message.value;
+
+    if (containsContactDetails(combinedText)) {
+
+        invalidatePreview();
+
+        formMessage.textContent =
+            "Possible contact information or an " +
+            "external link was detected. Please use " +
+            "fictional examples without contact details.";
+
+        return;
+
+    }
+
+    const isReport =
+        contactType.value === "report";
+
+    const rows = [
+
+        [
+            "Reason",
+            contactType.selectedOptions[0]
+                .textContent.trim()
+        ]
+
+    ];
+
+    if (isReport) {
+
+        rows.push(
+
+            [
+                "Content Type",
+                contentType.value
+            ],
+
+            [
+                "Report Reason",
+                reportReason.value
+            ],
+
+            [
+                "Content Reference",
+                reference.value.trim() ||
+                "Not provided"
+            ]
+
+        );
+
+    } else {
+
+        rows.push(
+
+            [
+                "Website Feature",
+                feature.value ||
+                "Not specified"
+            ]
+
+        );
+
+    }
+
+    rows.push(
+
+        [
+            "Subject",
+            subject.value.trim()
+        ],
+
+        [
+            "Message",
+            message.value.trim()
+        ]
+
+    );
+
+    previewDetails.replaceChildren();
+
+    rows.forEach(([label, value]) => {
+
+        const dt =
+            document.createElement("dt");
+
+        const dd =
+            document.createElement("dd");
+
+        dt.textContent = label;
+
+        dd.textContent = value;
+
+        previewDetails.append(dt, dd);
+
+    });
+
+    preview.hidden = false;
+
+    formMessage.textContent =
+        "Preview only. Nothing has been sent.";
+
+    document.getElementById("preview-title")
+        .focus();
+
+    preview.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "start"
+
+    });
+
+});
+
+
+// EDIT MESSAGE
+
+document.getElementById("edit-preview")
+    .addEventListener("click", () => {
+
+        invalidatePreview();
+
+        subject.focus();
+
+    });
+
+
+// COMPLETE FICTIONAL TEST
+
+document.getElementById("complete-preview")
+    .addEventListener("click", () => {
+
+        if (preview.hidden) return;
+
+        form.reset();
+
+        invalidatePreview();
+
+        updateContactType();
+
+        formMessage.textContent =
+            "Test completed successfully. " +
+            "No message was sent or saved.";
+
+        contactType.focus();
+
+    });
+
+
+// SEARCHABLE FAQ
+
+const faqSearch =
+    document.getElementById("faq-search");
+
+const faqItems =
+    Array.from(
+        document.querySelectorAll("#faq details")
+    );
+
+function filterFaq() {
+
+    const query =
+        faqSearch.value.trim().toLowerCase();
+
+    let count = 0;
+
+    faqItems.forEach(item => {
+
+        const text =
+            item.textContent.toLowerCase();
+
+        const matches =
+            text.includes(query);
+
+        item.hidden = !matches;
+
+        if (matches) {
+
+            count++;
+
+        }
+
+    });
+
+    document.getElementById("faq-count")
+        .textContent = count
+
+        ? count + " questions found"
+
+        : "No matching questions. Try another search.";
+
+}
+
+faqSearch.addEventListener(
+    "input",
+    filterFaq
+);
+
+
+// INITIALIZE PAGE
+
+filterFaq();
+
+updateContactType();
+
+updateForm();
+
+</script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

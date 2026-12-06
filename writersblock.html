@@ -1,0 +1,2846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Writer's Block | The Writer's Space</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 25px;
+    background-image: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2, h3 {
+    font-weight: normal;
+}
+
+.motto {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+.back {
+    color: #89735b;
+    text-decoration: none;
+}
+
+.introduction {
+    max-width: 750px;
+    margin: 40px auto;
+    text-align: center;
+    color: #796b5d;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.section-heading {
+    font-size: 30px;
+    margin-top: 40px;
+}
+
+.subtitle {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.small-label {
+    color: #89735b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.quick-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 45px;
+}
+
+.quick-nav a {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 25px;
+    padding: 10px 18px;
+    color: #796b5d;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.quick-nav a:hover {
+    background: #eee5d7;
+}
+
+.problem-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(250px, 1fr)
+    );
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.problem {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: left;
+    color: #40362e;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.problem:hover {
+    background: #eee5d7;
+}
+
+.problem.active {
+    background: #e0d1bd;
+    border-color: #89735b;
+}
+
+.problem-symbol {
+    font-size: 28px;
+    color: #89735b;
+}
+
+.problem-title {
+    display: block;
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+.problem-description {
+    display: block;
+    color: #796b5d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.guidance {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 35px 0;
+    line-height: 1.9;
+}
+
+.guidance h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.guidance li {
+    margin: 12px 0;
+}
+
+.exercise-card {
+    background: #fffaf2;
+    border-left: 3px solid #89735b;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.exercise-card h3 {
+    margin-top: 0;
+}
+
+#exercise-text {
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.exercise-count {
+    color: #89735b;
+    font-size: 12px;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #89735b;
+    outline-offset: 3px;
+}
+
+.secondary-button {
+    background: #fffaf2;
+    border: 1px solid #c9b9a4;
+    border-radius: 6px;
+    color: #796b5d;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+.secondary-button:hover {
+    background: #e0d1bd;
+}
+
+.primary-button {
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 20px;
+    font-size: 15px;
+}
+
+.primary-button:hover {
+    background: #66523e;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.editor {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    min-width: 0;
+}
+
+#practice-writing {
+    display: block;
+    width: 100%;
+    min-height: 350px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    padding: 15px 5px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #40362e;
+}
+
+.editor-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #d6c9b7;
+    padding-top: 15px;
+    font-size: 13px;
+    color: #89735b;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.active-exercise {
+    background: #eee5d7;
+    border-radius: 6px;
+    padding: 18px;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.active-exercise p {
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+#message,
+.status-message {
+    font-size: 14px;
+    color: #796b5d;
+    line-height: 1.7;
+}
+
+.storage-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.storage-option input {
+    accent-color: #89735b;
+    margin-top: 5px;
+}
+
+.timer-card {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 35px 0;
+    text-align: center;
+}
+
+.timer-card p {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+#timer {
+    font-size: 48px;
+    margin: 25px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-options,
+.timer-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timer-actions {
+    margin-top: 20px;
+}
+
+.duration.active {
+    background: #89735b;
+    color: white;
+}
+
+.timer-progress {
+    max-width: 450px;
+    height: 7px;
+    background: #d6c9b7;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+#timer-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #89735b;
+    transition: width 0.3s linear;
+}
+
+.feature-section {
+    margin-top: 65px;
+    border-top: 1px solid #d6c9b7;
+    padding-top: 35px;
+}
+
+.story-card {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 30px;
+    margin: 25px 0;
+}
+
+.story-question {
+    margin-bottom: 25px;
+}
+
+.story-question label {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.question-number {
+    color: #89735b;
+    font-size: 13px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.story-question p {
+    color: #796b5d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.story-question textarea {
+    width: 100%;
+    min-height: 95px;
+    background: #f7f2e9;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    padding: 15px;
+    resize: vertical;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #40362e;
+}
+
+.story-result {
+    background: #eee5d7;
+    border-left: 3px solid #89735b;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.story-result p {
+    white-space: pre-wrap;
+}
+
+.challenge-card {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 35px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.challenge-symbol {
+    font-size: 38px;
+    color: #89735b;
+}
+
+#challenge-title {
+    font-size: 30px;
+}
+
+#challenge-text {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+.challenge-skill {
+    display: inline-block;
+    background: #fffaf2;
+    color: #796b5d;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 13px;
+}
+
+.challenge-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.resource {
+    display: block;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    text-decoration: none;
+    color: #40362e;
+    transition: 0.2s;
+}
+
+.resource:hover {
+    background: #eee5d7;
+}
+
+.resource h3 {
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.resource p {
+    color: #796b5d;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.resource span {
+    color: #89735b;
+    font-size: 13px;
+}
+
+.quote {
+    background: #eee5d7;
+    padding: 35px;
+    text-align: center;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.8;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .problem-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor,
+    .guidance,
+    .story-card,
+    .challenge-card,
+    .timer-card {
+        padding: 18px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>When Words Won't Come</h1>
+
+    <p class="motto">
+        Even silence can be the beginning of a story.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <a href="help.html" class="back">
+        ← Back to Help Creating
+    </a>
+
+    <div class="introduction">
+
+        Every writer encounters a moment when
+        the words simply refuse to arrive.
+
+        Sometimes, all we need is a different
+        perspective, a small exercise, or
+        permission to write something imperfect.
+
+    </div>
+
+    <nav class="quick-nav" aria-label="Writing tools">
+
+        <a href="#find-guidance">Find Guidance</a>
+        <a href="#practice">Freewriting</a>
+        <a href="#story-rescue">Story Rescue</a>
+        <a href="#creative-challenges">Creative Challenges</a>
+        <a href="#resources">Resources</a>
+
+    </nav>
+
+    <!-- PERSONALIZED WRITING GUIDANCE -->
+
+    <section id="find-guidance">
+
+        <h2 class="section-heading">
+            What's holding you back?
+        </h2>
+
+        <p class="subtitle">
+            Choose the writing struggle that feels most familiar.
+        </p>
+
+        <div class="problem-grid">
+
+            <button type="button"
+                    class="problem"
+                    data-problem="starting">
+
+                <span class="problem-symbol">✎</span>
+
+                <span class="problem-title">
+                    I don't know how to start.
+                </span>
+
+                <span class="problem-description">
+                    The blank page feels overwhelming,
+                    and I can't find the first words.
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="problem"
+                    data-problem="continuing">
+
+                <span class="problem-symbol">↝</span>
+
+                <span class="problem-title">
+                    I don't know what happens next.
+                </span>
+
+                <span class="problem-description">
+                    I've started writing, but my
+                    ideas have reached a dead end.
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="problem"
+                    data-problem="perfection">
+
+                <span class="problem-symbol">✧</span>
+
+                <span class="problem-title">
+                    Nothing I write feels good enough.
+                </span>
+
+                <span class="problem-description">
+                    I keep editing, doubting myself,
+                    or deleting everything I write.
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="problem"
+                    data-problem="emotion">
+
+                <span class="problem-symbol">♡</span>
+
+                <span class="problem-title">
+                    I can't express what I'm feeling.
+                </span>
+
+                <span class="problem-description">
+                    I know what I want to communicate,
+                    but I can't find the right words.
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="problem"
+                    data-problem="inspiration">
+
+                <span class="problem-symbol">☼</span>
+
+                <span class="problem-title">
+                    I've lost my inspiration.
+                </span>
+
+                <span class="problem-description">
+                    Nothing seems interesting enough
+                    to turn into a piece of writing.
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="problem"
+                    data-problem="repetition">
+
+                <span class="problem-symbol">∞</span>
+
+                <span class="problem-title">
+                    My writing feels repetitive.
+                </span>
+
+                <span class="problem-description">
+                    My words, themes or sentences
+                    always seem to sound the same.
+                </span>
+
+            </button>
+
+            <button type="button"
+                    class="problem"
+                    data-problem="motivation">
+
+                <span class="problem-symbol">☾</span>
+
+                <span class="problem-title">
+                    I've lost my motivation.
+                </span>
+
+                <span class="problem-description">
+                    Writing feels more like an obligation
+                    than something I enjoy.
+                </span>
+
+            </button>
+
+        </div>
+
+        <section class="guidance" id="guidance">
+
+            <div class="small-label">
+                A DIFFERENT PERSPECTIVE
+            </div>
+
+            <h2>A Different Approach</h2>
+
+            <p id="advice" aria-live="polite"></p>
+
+            <h3>Things you can try</h3>
+
+            <ul id="suggestions"></ul>
+
+            <div class="exercise-card">
+
+                <div class="exercise-count"
+                     id="exercise-count"></div>
+
+                <h3>✧ Your Writing Exercise</h3>
+
+                <p id="exercise-text"
+                   aria-live="polite"></p>
+
+                <div class="editor-actions">
+
+                    <button
+                        type="button"
+                        id="use-exercise"
+                        class="primary-button"
+                    >
+                        Try This Exercise
+                    </button>
+
+                    <button
+                        type="button"
+                        id="another-exercise"
+                        class="secondary-button"
+                    >
+                        Give Me Another Exercise
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- FREEWRITING TIMER -->
+
+    <section class="timer-card" id="practice">
+
+        <div class="small-label">
+            WRITE WITHOUT EXPECTATIONS
+        </div>
+
+        <h2>The Freewriting Challenge</h2>
+
+        <p>
+            Choose a few minutes to write freely.
+            Don't worry about grammar, structure
+            or finding the perfect words.
+            The timer is optional, and you can stop whenever you want.
+        </p>
+
+        <div class="timer-options">
+
+            <button type="button"
+                    class="secondary-button duration"
+                    data-minutes="3">
+                3 Minutes
+            </button>
+
+            <button type="button"
+                    class="secondary-button duration"
+                    data-minutes="5">
+                5 Minutes
+            </button>
+
+            <button type="button"
+                    class="secondary-button duration"
+                    data-minutes="10">
+                10 Minutes
+            </button>
+
+            <button type="button"
+                    class="secondary-button duration"
+                    data-minutes="15">
+                15 Minutes
+            </button>
+
+        </div>
+
+        <div id="timer">05:00</div>
+
+        <div class="timer-progress"
+             role="progressbar"
+             aria-label="Writing time remaining"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="100">
+
+            <div id="timer-progress-fill"></div>
+
+        </div>
+
+        <div class="timer-actions">
+
+            <button type="button"
+                    class="primary-button"
+                    id="start-timer">
+                Start Writing
+            </button>
+
+            <button type="button"
+                    class="secondary-button"
+                    id="pause-timer">
+                Pause
+            </button>
+
+            <button type="button"
+                    class="secondary-button"
+                    id="reset-timer">
+                Reset
+            </button>
+
+        </div>
+
+        <p id="timer-message" role="status"></p>
+
+    </section>
+
+    <!-- PRACTICE EDITOR -->
+
+    <section id="writing-section">
+
+        <h2 class="section-heading">
+            A Page Without Expectations
+        </h2>
+
+        <p class="subtitle">
+            Use this space to experiment.
+            You don't need to produce a finished piece.
+        </p>
+
+        <div class="editor">
+
+            <div class="active-exercise"
+                 id="active-exercise"
+                 hidden>
+
+                <div class="small-label">
+                    YOUR CURRENT EXERCISE
+                </div>
+
+                <p id="active-exercise-text"></p>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="remove-exercise"
+                    style="margin-top:15px;"
+                >
+                    Remove Exercise
+                </button>
+
+            </div>
+
+            <textarea
+                id="practice-writing"
+                placeholder="Give yourself permission to write imperfectly..."
+                aria-label="Practice writing"
+                maxlength="30000"
+                spellcheck="true"
+                autocorrect="off"
+                lang="en"
+            ></textarea>
+
+            <div class="editor-bottom">
+
+                <span id="word-count">0 words</span>
+
+                <span id="draft-status">
+                    Practice only · Not published
+                </span>
+
+            </div>
+
+            <div class="editor-actions">
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="copy-writing"
+                >
+                    Copy Writing
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="download-writing"
+                >
+                    ↓ Download Writing
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="clear-writing"
+                >
+                    Clear Page
+                </button>
+
+            </div>
+
+            <label class="storage-option">
+
+                <input type="checkbox" id="save-locally">
+
+                <span>
+                    Remember my practice writing in this browser.
+                </span>
+
+            </label>
+
+            <p class="subtitle" style="font-size:13px;">
+
+                Your practice writing is never automatically
+                uploaded or published. Optional local saving
+                is not password-protected and does not sync
+                across devices. Anyone with access to this
+                browser may be able to read saved writing.
+                Download anything important.
+
+            </p>
+
+            <p id="message" role="status"></p>
+
+        </div>
+
+    </section>
+
+    <!-- STORY RESCUE -->
+
+    <section class="feature-section" id="story-rescue">
+
+        <div class="small-label">
+            FOR UNFINISHED STORIES
+        </div>
+
+        <h2 class="section-heading">
+            Story Rescue
+        </h2>
+
+        <p class="subtitle">
+            Somewhere inside your unfinished story
+            is another possibility. Explore these
+            questions to discover where it might go next.
+        </p>
+
+        <div class="story-card">
+
+            <div class="story-question">
+
+                <span class="question-number">
+                    QUESTION 01
+                </span>
+
+                <label for="story-character">
+                    Who is at the center of your story?
+                </label>
+
+                <p>
+                    Think about your fictional character,
+                    their personality and what matters to them.
+                </p>
+
+                <textarea
+                    id="story-character"
+                    maxlength="1500"
+                    placeholder="My character is..."
+                ></textarea>
+
+            </div>
+
+            <div class="story-question">
+
+                <span class="question-number">
+                    QUESTION 02
+                </span>
+
+                <label for="story-goal">
+                    What does your character want?
+                </label>
+
+                <p>
+                    A character's goal can give the
+                    story direction and purpose.
+                </p>
+
+                <textarea
+                    id="story-goal"
+                    maxlength="1500"
+                    placeholder="More than anything, they want..."
+                ></textarea>
+
+            </div>
+
+            <div class="story-question">
+
+                <span class="question-number">
+                    QUESTION 03
+                </span>
+
+                <label for="story-obstacle">
+                    What stands in their way?
+                </label>
+
+                <p>
+                    Consider a misunderstanding, a difficult
+                    choice, an unfamiliar situation or an
+                    unexpected complication.
+                </p>
+
+                <textarea
+                    id="story-obstacle"
+                    maxlength="1500"
+                    placeholder="The challenge is..."
+                ></textarea>
+
+            </div>
+
+            <div class="story-question">
+
+                <span class="question-number">
+                    QUESTION 04
+                </span>
+
+                <label for="story-change">
+                    What unexpected thing could change everything?
+                </label>
+
+                <p>
+                    Imagine a discovery, a conversation,
+                    a new opportunity or a surprising event.
+                </p>
+
+                <textarea
+                    id="story-change"
+                    maxlength="1500"
+                    placeholder="Everything changes when..."
+                ></textarea>
+
+            </div>
+
+            <div class="story-question">
+
+                <span class="question-number">
+                    QUESTION 05
+                </span>
+
+                <label for="story-choice">
+                    What choice could your character make next?
+                </label>
+
+                <p>
+                    Think about how their decision might
+                    reveal something about who they are.
+                </p>
+
+                <textarea
+                    id="story-choice"
+                    maxlength="1500"
+                    placeholder="My character could decide to..."
+                ></textarea>
+
+            </div>
+
+            <div class="story-question">
+
+                <span class="question-number">
+                    QUESTION 06
+                </span>
+
+                <label for="story-ending">
+                    How might your character change by the end?
+                </label>
+
+                <p>
+                    Consider what they might discover,
+                    understand or appreciate differently.
+                </p>
+
+                <textarea
+                    id="story-ending"
+                    maxlength="1500"
+                    placeholder="By the end of the story..."
+                ></textarea>
+
+            </div>
+
+            <div class="editor-actions">
+
+                <button
+                    class="primary-button"
+                    id="build-story"
+                    type="button"
+                >
+                    Build My Story Plan
+                </button>
+
+                <button
+                    class="secondary-button"
+                    id="clear-story"
+                    type="button"
+                >
+                    Clear Answers
+                </button>
+
+            </div>
+
+            <p class="subtitle" style="font-size:13px;">
+                This tool organizes your own ideas and offers
+                writing suggestions. It does not use AI or
+                automatically write your story. Answers are
+                not automatically saved.
+            </p>
+
+            <p id="story-message"
+               class="status-message"
+               role="status"></p>
+
+            <div class="story-result"
+                 id="story-result"
+                 hidden>
+
+                <div class="small-label">
+                    YOUR STORY'S POSSIBILITIES
+                </div>
+
+                <h2>Your Story Plan</h2>
+
+                <div id="story-plan"></div>
+
+                <h3>Possible Next Steps</h3>
+
+                <ul id="story-next-steps"></ul>
+
+                <div class="editor-actions">
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="download-story"
+                    >
+                        ↓ Download Story Plan
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="practice-story"
+                    >
+                        Develop My Next Scene
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CREATIVE CHALLENGES -->
+
+    <section class="feature-section"
+             id="creative-challenges">
+
+        <div class="small-label">
+            EXPERIMENT WITH YOUR VOICE
+        </div>
+
+        <h2 class="section-heading">
+            Creative Challenges
+        </h2>
+
+        <p class="subtitle">
+            Step outside your usual writing habits.
+            Discover different ways to tell a story,
+            express an idea or create an image.
+        </p>
+
+        <div class="challenge-card">
+
+            <div class="challenge-symbol">✧</div>
+
+            <div class="small-label"
+                 id="challenge-number"></div>
+
+            <h3 id="challenge-title"></h3>
+
+            <span class="challenge-skill"
+                  id="challenge-skill"></span>
+
+            <p id="challenge-text"
+               aria-live="polite"></p>
+
+            <div class="challenge-actions">
+
+                <button
+                    class="primary-button"
+                    id="try-challenge"
+                    type="button"
+                >
+                    Try This Challenge
+                </button>
+
+                <button
+                    class="secondary-button"
+                    id="next-challenge"
+                    type="button"
+                >
+                    Another Challenge
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATIONAL RESOURCES -->
+
+    <section class="feature-section" id="resources">
+
+        <h2 class="section-heading">
+            A Little More Inspiration
+        </h2>
+
+        <p class="subtitle">
+            Explore educational writing resources
+            and other tools to help you find your words.
+        </p>
+
+        <div class="resource-grid">
+
+            <a class="resource"
+               href="https://owl.purdue.edu/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <h3>Purdue OWL</h3>
+
+                <p>
+                    Educational resources covering
+                    the writing process, grammar
+                    and revision.
+                </p>
+
+                <span>Purdue University ↗</span>
+
+            </a>
+
+            <a class="resource"
+               href="https://writingcenter.unc.edu/tips-and-tools/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <h3>The Writing Center</h3>
+
+                <p>
+                    Writing guides for brainstorming,
+                    developing ideas, organizing
+                    thoughts and revising drafts.
+                </p>
+
+                <span>UNC Chapel Hill ↗</span>
+
+            </a>
+
+            <a class="resource"
+               href="https://www.poetryfoundation.org/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <h3>Poetry Foundation</h3>
+
+                <p>
+                    Discover poetry, literary techniques,
+                    poetic forms and different ways
+                    of expressing an idea.
+                </p>
+
+                <span>Poetry Foundation ↗</span>
+
+            </a>
+
+            <a class="resource" href="prompts.html">
+
+                <h3>Daily Writing Prompts</h3>
+
+                <p>
+                    Discover a new idea and let
+                    your imagination take it somewhere.
+                </p>
+
+                <span>Explore Prompts →</span>
+
+            </a>
+
+            <a class="resource" href="toolkit.html">
+
+                <h3>The Writer's Toolkit</h3>
+
+                <p>
+                    Find better words, explore literary
+                    devices and strengthen your writing.
+                </p>
+
+                <span>Open Toolkit →</span>
+
+            </a>
+
+            <a class="resource" href="journal.html">
+
+                <h3>Your Writing Journal</h3>
+
+                <p>
+                    Experiment with unfinished thoughts
+                    without automatically sharing them.
+                </p>
+
+                <span>Open Journal →</span>
+
+            </a>
+
+            <a class="resource" href="unwritten.html">
+
+                <h3>The Unwritten</h3>
+
+                <p>
+                    Explore a weekly unfinished sentence
+                    and discover your own interpretation.
+                </p>
+
+                <span>Find a Beginning →</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="quote">
+        An imperfect sentence is still a beginning.
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer's Space</p>
+
+</footer>
+
+<script>
+
+// WRITER'S BLOCK GUIDANCE
+
+const guidance = {
+
+    starting: {
+
+        advice:
+            "You do not need to begin at the beginning. " +
+            "An opening sentence can be written after " +
+            "you discover what your piece is really about.",
+
+        suggestions: [
+
+            "Start with an image, object or sensory detail.",
+
+            "Write the middle of your piece first.",
+
+            "Describe a moment without explaining its meaning.",
+
+            "Try writing three different opening sentences."
+
+        ],
+
+        exercises: [
+
+            "Describe a room using three sensory details. Introduce someone entering it unexpectedly.",
+
+            "Begin with the words: The letter was never meant to arrive.",
+
+            "Describe an ordinary morning as though it were the beginning of an extraordinary adventure.",
+
+            "Write the final sentence of an imaginary story. Then explore what might have happened before it.",
+
+            "Begin a story with a conversation between two fictional characters.",
+
+            "Choose an ordinary object and make it the center of your opening paragraph."
+
+        ]
+
+    },
+
+    continuing: {
+
+        advice:
+            "When a story stops moving, consider what " +
+            "your character wants, what prevents them " +
+            "from getting it, and what choice comes next.",
+
+        suggestions: [
+
+            "Introduce an unexpected discovery.",
+
+            "Give your character a meaningful decision.",
+
+            "Explore a different character's perspective.",
+
+            "Use Story Rescue to organize possible directions."
+
+        ],
+
+        exercises: [
+
+            "Write three possible directions your story could take, including one that surprises you.",
+
+            "Introduce an object that changes what your character understands about the situation.",
+
+            "Rewrite your last scene from another character's perspective.",
+
+            "Imagine your character receives unexpected good news. How does it change their plans?",
+
+            "Write a conversation in which a character learns something surprising.",
+
+            "Imagine your character making a different choice in the previous scene. Explore what changes."
+
+        ]
+
+    },
+
+    perfection: {
+
+        advice:
+            "Creating and editing are different parts " +
+            "of writing. Allow yourself to discover " +
+            "your ideas before evaluating every sentence.",
+
+        suggestions: [
+
+            "Write a rough draft before revising.",
+
+            "Use temporary placeholders for difficult words.",
+
+            "Choose one small section instead of trying to perfect the entire piece.",
+
+            "Keep alternative versions rather than immediately deleting them."
+
+        ],
+
+        exercises: [
+
+            "Write freely for five minutes without revising a single sentence.",
+
+            "Describe a memory in the simplest language you can.",
+
+            "Write an intentionally silly opening to a serious story, then see what develops.",
+
+            "Write five unrelated sentences. Choose one to develop into a paragraph.",
+
+            "Write a rough paragraph using placeholders whenever you cannot find the right word.",
+
+            "Describe the same object in three different ways without choosing which version is best."
+
+        ]
+
+    },
+
+    emotion: {
+
+        advice:
+            "An emotion does not always need to be named. " +
+            "Imagery, actions, sounds and metaphors can " +
+            "communicate feelings in unexpected ways.",
+
+        suggestions: [
+
+            "Compare an emotion to weather or a landscape.",
+
+            "Describe how a fictional character behaves.",
+
+            "Experiment with symbolism and sensory details.",
+
+            "Use fictional situations if you prefer not to write about personal experiences."
+
+        ],
+
+        exercises: [
+
+            "If an emotion were a season, what would the world around it look like?",
+
+            "Describe happiness without using the words happy, joy or excitement.",
+
+            "Imagine nostalgia as a room. What objects would be inside it?",
+
+            "Write a conversation between two personified emotions.",
+
+            "Describe a fictional character experiencing wonder without naming the feeling.",
+
+            "Represent gratitude through an image from nature."
+
+        ]
+
+    },
+
+    inspiration: {
+
+        advice:
+            "Inspiration can come from ordinary experiences. " +
+            "Try observing something familiar with curiosity " +
+            "instead of searching for a perfect idea.",
+
+        suggestions: [
+
+            "Explore a genre you rarely write in.",
+
+            "Notice the details of an ordinary object.",
+
+            "Read a poem or try a new writing prompt.",
+
+            "Combine two unrelated ideas into one fictional setting."
+
+        ],
+
+        exercises: [
+
+            "Choose an ordinary object and imagine the extraordinary story behind it.",
+
+            "Invent a bookstore that sells memories instead of books.",
+
+            "Describe a city where everyone can understand the language of birds.",
+
+            "Imagine discovering a tiny garden inside an abandoned suitcase.",
+
+            "Invent a holiday celebrated in an imaginary town.",
+
+            "Combine a library, a thunderstorm and a mysterious photograph into one story."
+
+        ]
+
+    },
+
+    repetition: {
+
+        advice:
+            "Experimenting with form and perspective " +
+            "can help you discover new ways of expressing " +
+            "ideas without abandoning your own voice.",
+
+        suggestions: [
+
+            "Vary the length and rhythm of your sentences.",
+
+            "Experiment with an unfamiliar literary device.",
+
+            "Try writing from a different perspective.",
+
+            "Change the structure of a paragraph or poem."
+
+        ],
+
+        exercises: [
+
+            "Describe the same moment from two different perspectives.",
+
+            "Write a paragraph using only short sentences. Rewrite it using longer, flowing sentences.",
+
+            "Transform a paragraph of prose into a poem.",
+
+            "Describe a familiar place from the perspective of someone seeing it for the first time.",
+
+            "Write a scene entirely through dialogue, then rewrite it without dialogue.",
+
+            "Describe a landscape using sound and texture rather than visual imagery."
+
+        ]
+
+    },
+
+    motivation: {
+
+        advice:
+            "Writing does not need to be a daily obligation. " +
+            "Taking a break, reading something enjoyable " +
+            "or trying a smaller creative project can help " +
+            "you reconnect with what you enjoy about writing.",
+
+        suggestions: [
+
+            "Choose a small, enjoyable writing exercise.",
+
+            "Revisit a favorite genre or fictional character.",
+
+            "Try writing something that has no intended audience.",
+
+            "Give yourself permission to rest and return another time."
+
+        ],
+
+        exercises: [
+
+            "Invent a humorous conversation between two ordinary objects.",
+
+            "Write a tiny story about something that makes you curious.",
+
+            "Create a fictional character who has an unusual but delightful hobby.",
+
+            "Write three sentences about an imaginary place you would enjoy exploring.",
+
+            "Revisit an old creative idea and imagine a completely different version.",
+
+            "Write a short scene simply because the idea sounds fun."
+
+        ]
+
+    }
+
+};
+
+let selectedProblem = "starting";
+
+let exerciseIndex = 0;
+
+const problemButtons =
+    document.querySelectorAll(".problem");
+
+function showGuidance(problem) {
+
+    if (!guidance[problem]) return;
+
+    selectedProblem = problem;
+
+    exerciseIndex = 0;
+
+    const information = guidance[problem];
+
+    problemButtons.forEach(button => {
+
+        const active =
+            button.dataset.problem === problem;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+
+    document.getElementById("advice")
+        .textContent = information.advice;
+
+    const list =
+        document.getElementById("suggestions");
+
+    list.replaceChildren();
+
+    information.suggestions.forEach(suggestion => {
+
+        const item = document.createElement("li");
+
+        item.textContent = suggestion;
+
+        list.appendChild(item);
+
+    });
+
+    showExercise();
+
+}
+
+function showExercise() {
+
+    const exercises =
+        guidance[selectedProblem].exercises;
+
+    document.getElementById("exercise-text")
+        .textContent = exercises[exerciseIndex];
+
+    document.getElementById("exercise-count")
+        .textContent =
+        "Exercise " +
+        (exerciseIndex + 1) +
+        " of " +
+        exercises.length;
+
+}
+
+problemButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        showGuidance(button.dataset.problem);
+
+    });
+
+});
+
+document.getElementById("another-exercise")
+    .addEventListener("click", () => {
+
+        const exercises =
+            guidance[selectedProblem].exercises;
+
+        exerciseIndex =
+            (exerciseIndex + 1) % exercises.length;
+
+        showExercise();
+
+    });
+
+
+// PRACTICE WRITING
+
+const writing =
+    document.getElementById("practice-writing");
+
+const message =
+    document.getElementById("message");
+
+const saveLocally =
+    document.getElementById("save-locally");
+
+const draftStatus =
+    document.getElementById("draft-status");
+
+const storageKey =
+    "writersSpacePracticeDraft_v1";
+
+let activeExercise = "";
+
+function scrollToWriting() {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    document.getElementById("writing-section")
+        .scrollIntoView({
+
+            behavior: reducedMotion
+                ? "auto"
+                : "smooth"
+
+        });
+
+    writing.focus({ preventScroll: true });
+
+}
+
+function updateWordCount() {
+
+    const words = writing.value.trim()
+
+        ? writing.value.trim().split(/\s+/).length
+
+        : 0;
+
+    document.getElementById("word-count")
+        .textContent =
+        words + (words === 1 ? " word" : " words");
+
+}
+
+function saveDraft() {
+
+    if (!saveLocally.checked) return;
+
+    try {
+
+        localStorage.setItem(
+
+            storageKey,
+
+            JSON.stringify({
+
+                content: writing.value,
+
+                exercise: activeExercise
+
+            })
+
+        );
+
+        draftStatus.textContent =
+            "✓ Saved in this browser";
+
+    } catch (error) {
+
+        draftStatus.textContent =
+            "Could not save. Download your writing.";
+
+    }
+
+}
+
+function renderActiveExercise() {
+
+    document.getElementById("active-exercise")
+        .hidden = !activeExercise;
+
+    document.getElementById("active-exercise-text")
+        .textContent = activeExercise;
+
+}
+
+function setExercise(text) {
+
+    activeExercise = text;
+
+    renderActiveExercise();
+
+    saveDraft();
+
+    scrollToWriting();
+
+    message.textContent =
+        "Exercise added. Your existing writing has been kept.";
+
+}
+
+document.getElementById("use-exercise")
+    .addEventListener("click", () => {
+
+        setExercise(
+            guidance[selectedProblem]
+                .exercises[exerciseIndex]
+        );
+
+    });
+
+document.getElementById("remove-exercise")
+    .addEventListener("click", () => {
+
+        activeExercise = "";
+
+        renderActiveExercise();
+
+        saveDraft();
+
+    });
+
+writing.addEventListener("input", () => {
+
+    updateWordCount();
+
+    saveDraft();
+
+});
+
+
+// OPTIONAL LOCAL SAVING
+
+try {
+
+    const saved = JSON.parse(
+
+        localStorage.getItem(storageKey) || "null"
+
+    );
+
+    if (saved && typeof saved === "object") {
+
+        writing.value =
+            typeof saved.content === "string"
+                ? saved.content.slice(0, 30000)
+                : "";
+
+        activeExercise =
+            typeof saved.exercise === "string"
+                ? saved.exercise.slice(0, 10000)
+                : "";
+
+        saveLocally.checked = true;
+
+        draftStatus.textContent =
+            "Saved practice restored";
+
+    }
+
+} catch (error) {
+
+    message.textContent =
+        "Saved practice could not be loaded.";
+
+}
+
+saveLocally.addEventListener("change", () => {
+
+    if (saveLocally.checked) {
+
+        saveDraft();
+
+    } else {
+
+        try {
+
+            localStorage.removeItem(storageKey);
+
+            draftStatus.textContent =
+                "Practice only · Not saved";
+
+            message.textContent =
+                "Local saving is off. Your saved browser copy has been removed.";
+
+        } catch (error) {
+
+            saveLocally.checked = true;
+
+            message.textContent =
+                "Could not remove the saved copy. Please check your browser storage settings.";
+
+        }
+
+    }
+
+});
+
+
+// COPY WRITING
+
+document.getElementById("copy-writing")
+    .addEventListener("click", async () => {
+
+        if (!writing.value.trim()) {
+
+            message.textContent =
+                "There is nothing to copy yet.";
+
+            return;
+
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(
+                writing.value
+            );
+
+            message.textContent =
+                "Your writing has been copied.";
+
+        } catch (error) {
+
+            writing.focus();
+
+            writing.select();
+
+            message.textContent =
+                "Press Command + C or Control + C " +
+                "to copy your selected writing.";
+
+        }
+
+    });
+
+
+// DOWNLOAD HELPER
+
+function downloadText(text, filename) {
+
+    const blob = new Blob(
+
+        [text],
+
+        { type: "text/plain;charset=utf-8" }
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+
+document.getElementById("download-writing")
+    .addEventListener("click", () => {
+
+        if (!writing.value.trim()) {
+
+            message.textContent =
+                "Write something before downloading.";
+
+            return;
+
+        }
+
+        const text = activeExercise
+
+            ? "Writing Exercise:\n" +
+              activeExercise +
+              "\n\nMy Writing:\n" +
+              writing.value
+
+            : writing.value;
+
+        downloadText(
+            text,
+            "writing-practice.txt"
+        );
+
+    });
+
+
+// CLEAR WRITING
+
+document.getElementById("clear-writing")
+    .addEventListener("click", () => {
+
+        if (
+            writing.value.trim() &&
+            !confirm("Clear your current practice writing?")
+        ) {
+
+            return;
+
+        }
+
+        writing.value = "";
+
+        updateWordCount();
+
+        saveDraft();
+
+        message.textContent =
+            "Your practice page has been cleared.";
+
+    });
+
+
+// FREEWRITING TIMER
+
+let selectedMinutes = 5;
+
+let remainingMilliseconds = 300000;
+
+let timerInterval = null;
+
+let timerDeadline = null;
+
+const timerDisplay =
+    document.getElementById("timer");
+
+const timerMessage =
+    document.getElementById("timer-message");
+
+const startButton =
+    document.getElementById("start-timer");
+
+const pauseButton =
+    document.getElementById("pause-timer");
+
+function displayTimer() {
+
+    const remainingSeconds =
+        Math.ceil(remainingMilliseconds / 1000);
+
+    const minutes =
+        Math.floor(remainingSeconds / 60);
+
+    const seconds =
+        remainingSeconds % 60;
+
+    timerDisplay.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+    const percentage = Math.max(
+
+        0,
+
+        Math.min(
+
+            100,
+
+            remainingMilliseconds /
+            (selectedMinutes * 60000) * 100
+
+        )
+
+    );
+
+    document.getElementById("timer-progress-fill")
+        .style.width = percentage + "%";
+
+    document.querySelector(".timer-progress")
+        .setAttribute(
+            "aria-valuenow",
+            String(Math.round(percentage))
+        );
+
+    startButton.disabled =
+        timerInterval !== null;
+
+    pauseButton.disabled =
+        timerInterval === null;
+
+    startButton.textContent =
+
+        remainingMilliseconds > 0 &&
+        remainingMilliseconds < selectedMinutes * 60000
+
+            ? "Resume Writing"
+
+            : "Start Writing";
+
+}
+
+function stopTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+}
+
+function resetTimer() {
+
+    stopTimer();
+
+    remainingMilliseconds =
+        selectedMinutes * 60000;
+
+    timerMessage.textContent = "";
+
+    displayTimer();
+
+}
+
+function updateDurationButtons() {
+
+    document.querySelectorAll(".duration")
+        .forEach(button => {
+
+            const active =
+                Number(button.dataset.minutes) ===
+                selectedMinutes;
+
+            button.classList.toggle("active", active);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+        });
+
+}
+
+document.querySelectorAll(".duration")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedMinutes =
+                Number(button.dataset.minutes);
+
+            resetTimer();
+
+            updateDurationButtons();
+
+        });
+
+    });
+
+function tickTimer() {
+
+    remainingMilliseconds = Math.max(
+
+        0,
+
+        timerDeadline - Date.now()
+
+    );
+
+    if (remainingMilliseconds === 0) {
+
+        stopTimer();
+
+        timerMessage.textContent =
+            "Your freewriting session is complete. " +
+            "You can keep writing, save your work or take a break.";
+
+    }
+
+    displayTimer();
+
+}
+
+startButton.addEventListener("click", () => {
+
+    if (timerInterval !== null) return;
+
+    if (remainingMilliseconds <= 0) {
+
+        remainingMilliseconds =
+            selectedMinutes * 60000;
+
+    }
+
+    timerDeadline =
+        Date.now() + remainingMilliseconds;
+
+    timerMessage.textContent =
+        "Write freely. You can stop at any time.";
+
+    timerInterval =
+        setInterval(tickTimer, 250);
+
+    displayTimer();
+
+    scrollToWriting();
+
+});
+
+pauseButton.addEventListener("click", () => {
+
+    if (timerInterval === null) return;
+
+    remainingMilliseconds = Math.max(
+
+        0,
+
+        timerDeadline - Date.now()
+
+    );
+
+    stopTimer();
+
+    timerMessage.textContent =
+        remainingMilliseconds === 0
+            ? "Your session is complete."
+            : "Timer paused.";
+
+    displayTimer();
+
+});
+
+document.getElementById("reset-timer")
+    .addEventListener("click", resetTimer);
+
+
+// STORY RESCUE
+
+const storyFields = [
+
+    {
+        id: "story-character",
+        label: "Central Character"
+    },
+
+    {
+        id: "story-goal",
+        label: "Character's Goal"
+    },
+
+    {
+        id: "story-obstacle",
+        label: "Central Obstacle"
+    },
+
+    {
+        id: "story-change",
+        label: "Unexpected Change"
+    },
+
+    {
+        id: "story-choice",
+        label: "Next Decision"
+    },
+
+    {
+        id: "story-ending",
+        label: "Character Development"
+    }
+
+];
+
+let currentStoryPlan = "";
+
+let currentStorySuggestions = [];
+
+const storyMessage =
+    document.getElementById("story-message");
+
+const storyResult =
+    document.getElementById("story-result");
+
+function buildStoryPlan() {
+
+    const answers = storyFields.map(field => ({
+
+        label: field.label,
+
+        value: document.getElementById(field.id)
+            .value.trim()
+
+    }));
+
+    if (!answers.some(answer => answer.value)) {
+
+        storyMessage.textContent =
+            "Answer at least one question to begin your story plan.";
+
+        return;
+
+    }
+
+    const planContainer =
+        document.getElementById("story-plan");
+
+    planContainer.replaceChildren();
+
+    currentStoryPlan = "MY STORY PLAN\n\n";
+
+    answers.forEach(answer => {
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = answer.label;
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent =
+            answer.value || "Still to be explored.";
+
+        planContainer.append(heading, paragraph);
+
+        currentStoryPlan +=
+
+            answer.label + "\n" +
+
+            (answer.value || "Still to be explored.") +
+
+            "\n\n";
+
+    });
+
+    const suggestions = [];
+
+    if (!answers[0].value) {
+
+        suggestions.push(
+            "Introduce a central character through a small action that reveals their personality."
+        );
+
+    }
+
+    if (!answers[1].value) {
+
+        suggestions.push(
+            "Give your character a specific goal that can influence their decisions."
+        );
+
+    }
+
+    if (!answers[2].value) {
+
+        suggestions.push(
+            "Consider an obstacle that makes achieving the character's goal more interesting."
+        );
+
+    }
+
+    if (answers[3].value) {
+
+        suggestions.push(
+            "Develop the unexpected change into a scene. Explore what your character notices and how they respond."
+        );
+
+    } else {
+
+        suggestions.push(
+            "Introduce a discovery or unexpected conversation that changes the direction of the story."
+        );
+
+    }
+
+    if (answers[4].value) {
+
+        suggestions.push(
+            "Write the moment your character makes their next decision, including its immediate consequences."
+        );
+
+    } else {
+
+        suggestions.push(
+            "Brainstorm two possible choices your character could make and compare their consequences."
+        );
+
+    }
+
+    if (answers[5].value) {
+
+        suggestions.push(
+            "Connect the next scene to the change you want your character to experience by the ending."
+        );
+
+    } else {
+
+        suggestions.push(
+            "Consider what your character might understand differently at the end of the story."
+        );
+
+    }
+
+    currentStorySuggestions = suggestions;
+
+    const list =
+        document.getElementById("story-next-steps");
+
+    list.replaceChildren();
+
+    suggestions.forEach(suggestion => {
+
+        const item = document.createElement("li");
+
+        item.textContent = suggestion;
+
+        list.appendChild(item);
+
+    });
+
+    currentStoryPlan += "POSSIBLE NEXT STEPS\n\n";
+
+    suggestions.forEach((suggestion, index) => {
+
+        currentStoryPlan +=
+
+            (index + 1) + ". " +
+
+            suggestion + "\n";
+
+    });
+
+    storyResult.hidden = false;
+
+    storyMessage.textContent =
+        "Your ideas have been organized into a story plan.";
+
+}
+
+document.getElementById("build-story")
+    .addEventListener("click", buildStoryPlan);
+
+storyFields.forEach(field => {
+
+    document.getElementById(field.id)
+        .addEventListener("input", () => {
+
+            if (!storyResult.hidden) {
+
+                storyResult.hidden = true;
+
+                currentStoryPlan = "";
+
+                currentStorySuggestions = [];
+
+                storyMessage.textContent =
+                    "Your answers changed. Build your story plan again to update it.";
+
+            }
+
+        });
+
+});
+
+document.getElementById("clear-story")
+    .addEventListener("click", () => {
+
+        const hasAnswers = storyFields.some(field =>
+
+            document.getElementById(field.id)
+                .value.trim()
+
+        );
+
+        if (
+            hasAnswers &&
+            !confirm("Clear all your Story Rescue answers?")
+        ) return;
+
+        storyFields.forEach(field => {
+
+            document.getElementById(field.id)
+                .value = "";
+
+        });
+
+        storyResult.hidden = true;
+
+        currentStoryPlan = "";
+
+        currentStorySuggestions = [];
+
+        storyMessage.textContent =
+            "Your story worksheet has been cleared.";
+
+    });
+
+document.getElementById("download-story")
+    .addEventListener("click", () => {
+
+        if (!currentStoryPlan) return;
+
+        downloadText(
+
+            currentStoryPlan,
+
+            "my-story-plan.txt"
+
+        );
+
+    });
+
+document.getElementById("practice-story")
+    .addEventListener("click", () => {
+
+        if (!currentStoryPlan) return;
+
+        setExercise(
+
+            "Develop your next scene using your Story Rescue plan. " +
+
+            currentStorySuggestions.join(" ")
+
+        );
+
+    });
+
+
+// CREATIVE CHALLENGES
+
+const challenges = [
+
+    {
+        title: "The Six-Word Story",
+        skill: "Concise Writing",
+        text: "Tell a complete fictional story using exactly six words. Try to suggest a beginning, a change and an ending."
+    },
+
+    {
+        title: "A World Without Sight",
+        skill: "Sensory Imagery",
+        text: "Describe an imaginary garden without mentioning anything that can be seen. Use sound, scent, texture and temperature."
+    },
+
+    {
+        title: "The Unspoken Conversation",
+        skill: "Show, Don't Tell",
+        text: "Write a scene between two fictional characters without using dialogue. Communicate their relationship through gestures and actions."
+    },
+
+    {
+        title: "Two Sides of a Story",
+        skill: "Perspective",
+        text: "Describe the same unexpected event from two characters' perspectives. Let each character notice something different."
+    },
+
+    {
+        title: "An Ordinary Object",
+        skill: "Personification",
+        text: "Write from the perspective of a forgotten book, an old umbrella or a clock. Give the object a distinctive personality."
+    },
+
+    {
+        title: "The Circular Poem",
+        skill: "Structure",
+        text: "Begin and end a poem with exactly the same line. Change its meaning through everything that happens in between."
+    },
+
+    {
+        title: "The Invisible Emotion",
+        skill: "Symbolism",
+        text: "Describe a fictional character's excitement without naming the emotion. Use their surroundings, actions and observations."
+    },
+
+    {
+        title: "A Letter to Tomorrow",
+        skill: "Voice",
+        text: "Write a letter addressed to tomorrow as though tomorrow were a person who could respond."
+    },
+
+    {
+        title: "The Backward Story",
+        skill: "Narrative Structure",
+        text: "Begin with the ending of an imaginary story. Work backward through three events that explain how the ending became possible."
+    },
+
+    {
+        title: "A Different Rhythm",
+        skill: "Sentence Variety",
+        text: "Describe a train arriving using only short sentences. Rewrite the scene with longer, flowing sentences and compare the atmosphere."
+    },
+
+    {
+        title: "The Unexpected Metaphor",
+        skill: "Figurative Language",
+        text: "Compare curiosity to something unexpected, such as a key, a staircase or a garden. Develop the comparison into a paragraph."
+    },
+
+    {
+        title: "Dialogue Only",
+        skill: "Characterization",
+        text: "Write a conversation between two fictional characters in a bookstore. Reveal their personalities using only the words they say."
+    },
+
+    {
+        title: "A Story in Objects",
+        skill: "Indirect Storytelling",
+        text: "Choose five objects in an imaginary room. Use their arrangement to suggest a story without directly explaining what happened."
+    },
+
+    {
+        title: "The Changing Setting",
+        skill: "Atmosphere",
+        text: "Describe the same street at sunrise and at midnight. Change the mood through details rather than explaining how the reader should feel."
+    },
+
+    {
+        title: "Invent a Word",
+        skill: "Language and Creativity",
+        text: "Invent a word for a pleasant experience that is difficult to describe. Write its definition and use it in a short fictional scene."
+    },
+
+    {
+        title: "From Prose to Poetry",
+        skill: "Form",
+        text: "Write a paragraph about rain. Transform it into a poem by changing its rhythm, line breaks and imagery."
+    },
+
+    {
+        title: "A Different Ending",
+        skill: "Plot Development",
+        text: "Invent a simple story with an expected ending. Then create two alternative endings that change its meaning."
+    },
+
+    {
+        title: "The Tiny World",
+        skill: "Worldbuilding",
+        text: "Imagine an entire fictional civilization inside a desk drawer. Describe its customs, surroundings and one unusual tradition."
+    }
+
+];
+
+let challengeIndex = 0;
+
+function renderChallenge() {
+
+    const challenge = challenges[challengeIndex];
+
+    document.getElementById("challenge-number")
+        .textContent =
+        "Challenge " +
+        (challengeIndex + 1) +
+        " of " +
+        challenges.length;
+
+    document.getElementById("challenge-title")
+        .textContent = challenge.title;
+
+    document.getElementById("challenge-skill")
+        .textContent = challenge.skill;
+
+    document.getElementById("challenge-text")
+        .textContent = challenge.text;
+
+}
+
+document.getElementById("next-challenge")
+    .addEventListener("click", () => {
+
+        challengeIndex =
+
+            (challengeIndex + 1) %
+
+            challenges.length;
+
+        renderChallenge();
+
+    });
+
+document.getElementById("try-challenge")
+    .addEventListener("click", () => {
+
+        const challenge = challenges[challengeIndex];
+
+        setExercise(
+
+            challenge.title + " — " + challenge.text
+
+        );
+
+    });
+
+
+// INITIALIZE PAGE
+
+showGuidance("starting");
+
+renderActiveExercise();
+
+updateWordCount();
+
+updateDurationButtons();
+
+displayTimer();
+
+renderChallenge();
+
+</script>
+
+<!-- INTEGRATED WRITER'S TOOLKIT -->
+
+<script src="toolkit-sidebar.js"></script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>

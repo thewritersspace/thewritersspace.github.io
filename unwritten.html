@@ -1,0 +1,1746 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Unwritten | The Writer's Space</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 40px;
+    border-bottom: 1px solid #d6c9b7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #796b5d;
+    text-decoration: none;
+    margin: 0 10px;
+    letter-spacing: 0;
+}
+
+nav a:hover { text-decoration: underline; }
+
+.hero {
+    text-align: center;
+    padding: 90px 25px;
+    background: linear-gradient(
+        rgba(247,242,233,0.65),
+        rgba(247,242,233,0.70)
+    ), url("library.jpg") center/cover;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 70px);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2, h3 { font-weight: normal; }
+
+.motto {
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+.back {
+    color: #89735b;
+    text-decoration: none;
+}
+
+.introduction {
+    max-width: 750px;
+    margin: 40px auto;
+    text-align: center;
+    line-height: 1.9;
+    color: #796b5d;
+    font-size: 17px;
+}
+
+.prompt-card {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 45px 25px;
+    text-align: center;
+    margin: 35px 0;
+}
+
+.small-heading {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #89735b;
+}
+
+.decoration {
+    font-size: 28px;
+    color: #89735b;
+    margin: 20px 0;
+}
+
+#weekly-sentence {
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: normal;
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+#week-date {
+    color: #796b5d;
+    font-size: 14px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.time-box {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    min-width: 75px;
+    padding: 15px 10px;
+}
+
+.time-number {
+    display: block;
+    font-size: 25px;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-label {
+    font-size: 11px;
+    color: #89735b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-heading {
+    font-size: 30px;
+    margin-top: 45px;
+}
+
+.subtitle {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.editor {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.title-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #d6c9b7;
+    padding: 15px 5px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #40362e;
+}
+
+.sentence-starter {
+    color: #89735b;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    padding: 20px 5px 0;
+}
+
+textarea {
+    width: 100%;
+    display: block;
+    min-height: 380px;
+    padding: 15px 5px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #40362e;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #89735b;
+    outline-offset: 3px;
+}
+
+.editor-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #d6c9b7;
+    padding-top: 15px;
+    color: #89735b;
+    font-size: 13px;
+}
+
+.category-select {
+    width: 100%;
+    padding: 13px;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    color: #796b5d;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin: 10px 0 20px;
+}
+
+.guidelines {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #796b5d;
+    margin: 25px 0;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #89735b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 15px 22px;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.primary-button:hover {
+    background: #66523e;
+}
+
+.secondary-button {
+    background: #eee5d7;
+    border: 1px solid #d6c9b7;
+    color: #796b5d;
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+.secondary-button:hover {
+    background: #e5d8c5;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#message {
+    color: #796b5d;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.draft-notice {
+    background: #eee5d7;
+    border-left: 3px solid #89735b;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.selected-prompt {
+    background: #eee5d7;
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.archive-section {
+    margin-top: 65px;
+    border-top: 1px solid #d6c9b7;
+    padding-top: 30px;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(260px, 1fr)
+    );
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.archive-card {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.archive-date {
+    font-size: 12px;
+    color: #89735b;
+    letter-spacing: 1px;
+}
+
+.archive-sentence {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.archive-card button {
+    align-self: flex-start;
+}
+
+.archive-controls {
+    text-align: center;
+}
+
+.draft-label {
+    font-size: 12px;
+    color: #667b60;
+}
+
+.community-section {
+    margin-top: 65px;
+    border-top: 1px solid #d6c9b7;
+    padding-top: 35px;
+    text-align: center;
+}
+
+.community-section h2 {
+    font-size: 33px;
+}
+
+.empty-state {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 45px 25px;
+    margin: 30px 0;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    font-style: italic;
+}
+
+.empty-state p {
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.how-it-works {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(200px, 1fr)
+    );
+    gap: 20px;
+    margin: 35px 0;
+}
+
+.step {
+    background: #eee5d7;
+    border-radius: 8px;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.step-number {
+    font-size: 28px;
+    color: #89735b;
+}
+
+.step h3 { font-size: 21px; }
+
+.step p {
+    font-size: 14px;
+    color: #796b5d;
+    line-height: 1.8;
+}
+
+.quote {
+    text-align: center;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.8;
+    padding: 35px;
+    background: #eee5d7;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 14px;
+}
+
+[hidden] { display: none !important; }
+
+@media(max-width: 600px) {
+
+    header {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .editor { padding: 18px; }
+
+    textarea { min-height: 300px; }
+
+    .time-box { min-width: 60px; }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <span>THE WRITER'S SPACE</span>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="read.html">Read</a>
+        <a href="write.html">Write</a>
+        <a href="help.html">Help Creating</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>The Unwritten</h1>
+
+    <p class="motto">
+        One beginning. A thousand different endings.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <a href="help.html" class="back">
+        ← Back to Help Creating
+    </a>
+
+    <div class="introduction">
+
+        Every writer sees the world differently.
+        Each week, we offer a single unfinished
+        sentence to our entire community.
+        Where it goes, what it becomes, and how
+        it ends is entirely up to you.
+
+    </div>
+
+    <!-- CURRENT WEEK -->
+
+    <section class="prompt-card">
+
+        <p class="small-heading">
+            THIS WEEK'S UNFINISHED SENTENCE
+        </p>
+
+        <div class="decoration">✧</div>
+
+        <h2 id="weekly-sentence"></h2>
+
+        <p id="week-date"></p>
+
+        <button
+            class="primary-button"
+            id="continue-current"
+            type="button"
+        >
+            Continue This Sentence
+        </button>
+
+        <p class="small-heading" style="margin-top:35px;">
+            A NEW BEGINNING IN
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span class="time-number" id="days">00</span>
+                <span class="time-label">Days</span>
+            </div>
+
+            <div class="time-box">
+                <span class="time-number" id="hours">00</span>
+                <span class="time-label">Hours</span>
+            </div>
+
+            <div class="time-box">
+                <span class="time-number" id="minutes">00</span>
+                <span class="time-label">Minutes</span>
+            </div>
+
+            <div class="time-box">
+                <span class="time-number" id="seconds">00</span>
+                <span class="time-label">Seconds</span>
+            </div>
+
+        </div>
+
+        <p class="subtitle" style="font-size:12px;">
+            New prompts every Sunday at midnight UTC.
+        </p>
+
+    </section>
+
+    <!-- WRITING EDITOR -->
+
+    <section id="writing-section">
+
+        <h2 class="section-heading">
+            Where will your words take you?
+        </h2>
+
+        <p class="subtitle">
+            Turn this sentence into a poem, a memory,
+            a fictional world, or simply a thought.
+            There is no single right way to finish it.
+        </p>
+
+        <div class="selected-prompt">
+
+            <div id="selected-prompt-label"></div>
+
+            <button
+                class="secondary-button"
+                id="return-current"
+                type="button"
+                hidden
+            >
+                Return to This Week
+            </button>
+
+        </div>
+
+        <label for="category">
+            What form will your writing take?
+        </label>
+
+        <select id="category" class="category-select">
+
+            <option value="">Choose a category</option>
+            <option>Poems</option>
+            <option>Narratives</option>
+            <option>Thoughts</option>
+            <option>Short Stories</option>
+            <option>Other</option>
+
+        </select>
+
+        <div class="editor">
+
+            <input
+                type="text"
+                id="writing-title"
+                class="title-input"
+                placeholder="Give your piece a title..."
+                aria-label="Writing title"
+                maxlength="150"
+            >
+
+            <div
+                class="sentence-starter"
+                id="sentence-starter"
+            ></div>
+
+            <textarea
+                id="writing-content"
+                placeholder="Continue the sentence in your own way..."
+                aria-label="Your continuation"
+                maxlength="30000"
+                spellcheck="true"
+                autocorrect="off"
+                lang="en"
+            ></textarea>
+
+            <div class="editor-bottom">
+
+                <span id="word-count">0 words</span>
+
+                <span id="save-status">Ready to write</span>
+
+            </div>
+
+            <div class="editor-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="save-button"
+                >
+                    Save Draft
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="download-button"
+                >
+                    ↓ Download My Writing
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="clear-button"
+                >
+                    Clear Draft
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="draft-notice">
+
+            <strong>A little space for your own words.</strong>
+
+            <p>
+                Drafts are saved in this browser only.
+                They are not uploaded, password-protected
+                or synced across devices. Anyone with
+                access to this browser may be able to
+                read them. Download important drafts
+                before clearing browser data.
+            </p>
+
+        </div>
+
+        <div class="guidelines">
+
+            <strong>
+                Different voices. One welcoming space.
+            </strong>
+
+            <p>
+                Please avoid including personal information,
+                such as your full name, school, address,
+                phone number or private contact details.
+            </p>
+
+            <p>
+                Public sharing is not available during
+                development. You can write, save and
+                download your interpretations.
+            </p>
+
+        </div>
+
+        <a
+            href="write.html"
+            class="primary-button"
+            id="write-page-link"
+        >
+            Open Prompt in Write Page →
+        </a>
+
+        <p class="subtitle" style="font-size:13px;">
+            Opens the prompt as inspiration.
+            Your continuation stays here.
+        </p>
+
+        <p id="message" role="status"></p>
+
+    </section>
+
+    <!-- ARCHIVE -->
+
+    <section class="archive-section">
+
+        <div class="small-heading">
+            THE COLLECTION
+        </div>
+
+        <h2 class="section-heading" style="margin-top:15px;">
+            The Archive
+        </h2>
+
+        <p class="subtitle">
+            Past beginnings, waiting for new endings.
+            A sentence never loses its possibilities.
+        </p>
+
+        <div id="archive-grid" class="archive-grid"></div>
+
+        <div class="archive-controls">
+
+            <button
+                class="secondary-button"
+                id="load-archive"
+                type="button"
+            >
+                Discover More Beginnings
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- COMMUNITY SECTION -->
+
+    <section class="community-section">
+
+        <h2>Same Beginning, Different Worlds</h2>
+
+        <p class="subtitle">
+            Discover how different writers can transform
+            the very same sentence into something
+            entirely their own.
+        </p>
+
+        <div class="empty-state">
+
+            <div class="decoration">✎</div>
+
+            <h3>
+                The first ending is waiting to be written.
+            </h3>
+
+            <p>
+                Community interpretations will become
+                available after the public publishing
+                and adult moderation systems are ready.
+            </p>
+
+        </div>
+
+    </section>
+
+    <h2 class="section-heading" style="text-align:center;">
+        How It Works
+    </h2>
+
+    <div class="how-it-works">
+
+        <div class="step">
+
+            <span class="step-number">01</span>
+
+            <h3>A Beginning</h3>
+
+            <p>
+                Every Sunday, a new unfinished sentence
+                appears automatically.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <span class="step-number">02</span>
+
+            <h3>Your Interpretation</h3>
+
+            <p>
+                Take the sentence wherever your
+                imagination leads. Choose any form
+                of creative writing.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <span class="step-number">03</span>
+
+            <h3>Keep Your Words</h3>
+
+            <p>
+                Save your interpretation, download it
+                or return to a previous beginning
+                whenever inspiration finds you.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="quote">
+
+        The beauty of an unfinished sentence
+        is that it belongs to possibility.
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Every voice deserves a space.</p>
+
+    <p>© 2026 The Writer's Space</p>
+
+</footer>
+
+<script>
+
+// 104 ORIGINAL WEEKLY PROMPTS
+
+const sentences = [
+
+    // ORIGINAL 52 PROMPTS
+
+    "If memories could be folded into letters, I would",
+    "The last thing I expected to find in that old bookstore was",
+    "Somewhere between who I was and who I am becoming, I found",
+    "The sky looked different that morning, as though",
+    "If silence had a language, it would say",
+    "I kept the little things because",
+    "Nobody noticed when the ordinary world began to",
+    "There was something about the way the rain fell that",
+    "If I could give my younger self one sentence, it would be",
+    "The house remembered everything except",
+    "Perhaps growing up means learning to",
+    "In another version of this story, I",
+    "The letter arrived years after",
+    "I never understood the meaning of home until",
+    "Some feelings are too large for words, so",
+    "The world seemed to pause when",
+    "If time were something I could hold, I would",
+    "The most beautiful thing about beginnings is",
+    "Behind the door was something that",
+    "I wish the stars could remember",
+    "The words I never said became",
+    "On the other side of the window, I saw",
+    "Maybe the things we overlook are",
+    "The smallest act of kindness changed",
+    "If the ocean could tell stories, it would begin with",
+    "I knew something had changed when",
+    "Every forgotten object carries",
+    "The city was full of strangers, yet",
+    "I used to believe that happiness meant",
+    "There are places that exist only in",
+    "The moment I stopped searching, I discovered",
+    "If autumn could write a goodbye, it would",
+    "What nobody knew about the garden was",
+    "The first page of the notebook contained",
+    "I wondered whether the moon ever",
+    "Some doors open only when",
+    "If courage had a color, it would be",
+    "The photograph captured everything but",
+    "One day, the clocks began to",
+    "The most unexpected friendship began with",
+    "I found a piece of yesterday inside",
+    "The world would be a little kinder if",
+    "Every morning, the old piano",
+    "If dreams left footprints, mine would lead to",
+    "The train stopped at a station that",
+    "I had never noticed how beautiful",
+    "Some stories begin long before",
+    "The wind carried a message from",
+    "I think the heart remembers what",
+    "If I could preserve one ordinary moment, it would be",
+    "The best part of getting lost was",
+    "And when the final page turned, I realized",
+
+    // 52 NEW PROMPTS
+
+    "The library had a shelf reserved for books that",
+    "If the seasons could speak to one another, spring would",
+    "The map showed every road except",
+    "I began collecting moments that",
+    "The stranger left behind a notebook filled with",
+    "Perhaps the moon was waiting for",
+    "The smallest window in the house overlooked",
+    "If kindness could grow like a flower, it would",
+    "The sound of distant music reminded me of",
+    "Nobody could explain why the village fountain",
+    "There was a time when I believed",
+    "The last page was blank because",
+    "I wanted to remember the world exactly as it was when",
+    "Every morning, a different word appeared on",
+    "The old tree had witnessed",
+    "If I could borrow a moment from tomorrow, I would",
+    "The museum displayed an object that",
+    "I discovered that being brave sometimes meant",
+    "The lighthouse keeper had never seen",
+    "The most ordinary Tuesday became",
+    "If every thought became a bird, the sky would",
+    "The little cafe opened only when",
+    "I followed the trail of paper stars until",
+    "Somewhere beyond the familiar streets, there was",
+    "The clouds seemed to be practicing",
+    "If patience had a sound, it would resemble",
+    "The forgotten melody returned when",
+    "The envelope contained nothing but",
+    "I learned more from the quiet moments than",
+    "Every sunset seemed to leave behind",
+    "The garden grew something no one had planted, which",
+    "If the world began again tomorrow, I would",
+    "The bookshop owner had one unusual rule about",
+    "The most meaningful gift I ever received was",
+    "I imagined a city where every building",
+    "The bridge connected two places that",
+    "Perhaps the reason we tell stories is",
+    "The little paper boat carried",
+    "When the first snow fell, the town",
+    "If imagination were a place, its streets would",
+    "The clockmaker was searching for",
+    "I found beauty in something I had always",
+    "The old cinema played films that",
+    "Every unanswered question seemed to",
+    "The morning began with a promise to",
+    "If words could become lanterns, I would",
+    "The artist painted everything except",
+    "I wondered what the world looked like through",
+    "The smallest seed in the garden became",
+    "One evening, the stars arranged themselves into",
+    "The story changed when someone finally",
+    "And so, with a blank page before me, I decided to"
+
+];
+
+
+// WEEKLY ROTATION
+// Sunday at midnight UTC.
+// Same prompt worldwide.
+
+const WEEK = 7 * 24 * 60 * 60 * 1000;
+
+const REFERENCE = Date.UTC(2026, 0, 4);
+
+function getWeekNumber() {
+
+    return Math.floor(
+        (Date.now() - REFERENCE) / WEEK
+    );
+
+}
+
+function getWeekInfo(number) {
+
+    const index =
+        ((number % sentences.length) +
+        sentences.length) % sentences.length;
+
+    return {
+
+        number: number,
+
+        start: new Date(
+            REFERENCE + number * WEEK
+        ),
+
+        next: new Date(
+            REFERENCE + (number + 1) * WEEK
+        ),
+
+        sentence: sentences[index]
+
+    };
+
+}
+
+function formatDate(date) {
+
+    return date.toLocaleDateString(
+        "en-US",
+        {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC"
+        }
+    );
+
+}
+
+let currentWeek = getWeekInfo(getWeekNumber());
+
+let selectedWeek = currentWeek;
+
+let archiveCount = 6;
+
+
+// PAGE ELEMENTS
+
+const content =
+    document.getElementById("writing-content");
+
+const titleInput =
+    document.getElementById("writing-title");
+
+const category =
+    document.getElementById("category");
+
+const message =
+    document.getElementById("message");
+
+const saveStatus =
+    document.getElementById("save-status");
+
+const storageKey =
+    "writersSpaceUnwrittenDrafts_v1";
+
+const validCategories = [
+
+    "Poems",
+    "Narratives",
+    "Thoughts",
+    "Short Stories",
+    "Other"
+
+];
+
+
+// LOCAL DRAFT STORAGE
+
+let drafts = Object.create(null);
+
+let storageAvailable = true;
+
+try {
+
+    const stored = JSON.parse(
+        localStorage.getItem(storageKey) || "{}"
+    );
+
+    if (
+        stored &&
+        typeof stored === "object" &&
+        !Array.isArray(stored)
+    ) {
+
+        Object.assign(drafts, stored);
+
+    }
+
+} catch (error) {
+
+    storageAvailable = false;
+
+}
+
+function persistDrafts() {
+
+    try {
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(drafts)
+        );
+
+        storageAvailable = true;
+
+        return true;
+
+    } catch (error) {
+
+        storageAvailable = false;
+
+        saveStatus.textContent =
+            "Could not save locally. Download your draft.";
+
+        return false;
+
+    }
+
+}
+
+function saveDraft() {
+
+    const key = String(selectedWeek.number);
+
+    if (
+        !content.value.trim() &&
+        !titleInput.value.trim() &&
+        !category.value
+    ) {
+
+        delete drafts[key];
+
+        if (persistDrafts()) {
+
+            saveStatus.textContent =
+                "Ready to write";
+
+            return true;
+
+        }
+
+        return false;
+
+    }
+
+    drafts[key] = {
+
+        title: titleInput.value,
+
+        content: content.value,
+
+        category: category.value,
+
+        sentence: selectedWeek.sentence,
+
+        updatedAt: new Date().toISOString()
+
+    };
+
+    if (persistDrafts()) {
+
+        saveStatus.textContent =
+            "✓ Draft saved locally";
+
+        return true;
+
+    }
+
+    return false;
+
+}
+
+
+// UPDATE CURRENT PROMPT
+
+function renderCurrentWeek() {
+
+    document.getElementById("weekly-sentence")
+        .textContent =
+        "“" + currentWeek.sentence + "...”";
+
+    const endDate = new Date(
+        currentWeek.next.getTime() - 86400000
+    );
+
+    document.getElementById("week-date")
+        .textContent =
+        formatDate(currentWeek.start) +
+        " — " +
+        formatDate(endDate);
+
+}
+
+
+// UPDATE EDITOR
+
+function updateForm() {
+
+    const words = content.value.trim()
+
+        ? content.value.trim().split(/\s+/).length
+
+        : 0;
+
+    document.getElementById("word-count")
+        .textContent =
+        words + (words === 1 ? " word" : " words");
+
+    const params = new URLSearchParams({
+
+        prompt: selectedWeek.sentence + "..."
+
+    });
+
+    if (category.value) {
+
+        params.set("type", category.value);
+
+    }
+
+    document.getElementById("write-page-link")
+        .href = "write.html?" + params.toString();
+
+}
+
+function renderSelectedPrompt() {
+
+    const isCurrent =
+        selectedWeek.number === currentWeek.number;
+
+    document.getElementById("selected-prompt-label")
+        .textContent = isCurrent
+
+        ? "Writing this week's interpretation"
+
+        : "Archive prompt — " +
+          formatDate(selectedWeek.start);
+
+    document.getElementById("return-current")
+        .hidden = isCurrent;
+
+    document.getElementById("sentence-starter")
+        .textContent =
+        selectedWeek.sentence + "...";
+
+}
+
+function loadDraft() {
+
+    const draft =
+        drafts[String(selectedWeek.number)];
+
+    titleInput.value =
+        typeof draft?.title === "string"
+            ? draft.title.slice(0, 150)
+            : "";
+
+    content.value =
+        typeof draft?.content === "string"
+            ? draft.content.slice(0, 30000)
+            : "";
+
+    category.value =
+        validCategories.includes(draft?.category)
+            ? draft.category
+            : "";
+
+    saveStatus.textContent = !storageAvailable
+
+        ? "Local storage unavailable"
+
+        : draft
+            ? "Saved draft restored"
+            : "Ready to write";
+
+    renderSelectedPrompt();
+
+    updateForm();
+
+}
+
+function selectPrompt(number, scroll = true) {
+
+    if (number > currentWeek.number) return;
+
+    if (number === selectedWeek.number) {
+
+        if (scroll) {
+
+            document.getElementById("writing-section")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+        return;
+
+    }
+
+    if (!saveDraft()) {
+
+        const proceed = confirm(
+            "Your current draft could not be saved. " +
+            "Switch prompts anyway? " +
+            "Cancel to download your writing first."
+        );
+
+        if (!proceed) return;
+
+    }
+
+    selectedWeek = getWeekInfo(number);
+
+    const savedDraft =
+        drafts[String(number)];
+
+    if (
+        savedDraft &&
+        typeof savedDraft.sentence === "string"
+    ) {
+
+        selectedWeek.sentence =
+            savedDraft.sentence;
+
+    }
+
+    message.textContent = "";
+
+    loadDraft();
+
+    renderArchive();
+
+    if (scroll) {
+
+        document.getElementById("writing-section")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+}
+
+
+// AUTOMATIC COUNTDOWN
+
+function updateCountdown() {
+
+    const latestNumber = getWeekNumber();
+
+    if (latestNumber !== currentWeek.number) {
+
+        currentWeek = getWeekInfo(latestNumber);
+
+        renderCurrentWeek();
+
+        renderSelectedPrompt();
+
+        renderArchive();
+
+        message.textContent =
+            "A new weekly prompt is available. " +
+            "Your current writing has been kept in the editor.";
+
+    }
+
+    const remaining = Math.max(
+        0,
+        currentWeek.next.getTime() - Date.now()
+    );
+
+    const seconds = Math.ceil(remaining / 1000);
+
+    const values = {
+
+        days: Math.floor(seconds / 86400),
+
+        hours: Math.floor(
+            (seconds % 86400) / 3600
+        ),
+
+        minutes: Math.floor(
+            (seconds % 3600) / 60
+        ),
+
+        seconds: seconds % 60
+
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+
+        document.getElementById(id)
+            .textContent =
+            String(value).padStart(2, "0");
+
+    });
+
+}
+
+
+// ARCHIVE
+
+function createElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+
+        element.className = className;
+
+    }
+
+    if (text !== undefined) {
+
+        element.textContent = text;
+
+    }
+
+    return element;
+
+}
+
+function renderArchive() {
+
+    const grid =
+        document.getElementById("archive-grid");
+
+    grid.replaceChildren();
+
+    const maximum = Math.min(
+        104,
+        Math.max(0, currentWeek.number)
+    );
+
+    const count = Math.min(
+        archiveCount,
+        maximum
+    );
+
+    for (let offset = 1; offset <= count; offset++) {
+
+        const week = getWeekInfo(
+            currentWeek.number - offset
+        );
+
+        const card =
+            createElement("article", "archive-card");
+
+        card.appendChild(
+
+            createElement(
+                "div",
+                "archive-date",
+                formatDate(week.start)
+            )
+
+        );
+
+        card.appendChild(
+
+            createElement(
+                "div",
+                "archive-sentence",
+                "“" + week.sentence + "...”"
+            )
+
+        );
+
+        const draft = drafts[String(week.number)];
+
+        if (draft) {
+
+            card.appendChild(
+
+                createElement(
+                    "span",
+                    "draft-label",
+                    "✧ You have a saved draft"
+                )
+
+            );
+
+        }
+
+        const button = createElement(
+
+            "button",
+
+            "secondary-button",
+
+            draft
+                ? "Continue My Draft →"
+                : "Explore This Prompt →"
+
+        );
+
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+
+            selectPrompt(week.number);
+
+        });
+
+        card.appendChild(button);
+
+        grid.appendChild(card);
+
+    }
+
+    if (count === 0) {
+
+        grid.appendChild(
+
+            createElement(
+                "p",
+                "subtitle",
+                "Previous prompts will appear here."
+            )
+
+        );
+
+    }
+
+    document.getElementById("load-archive")
+        .hidden = count >= maximum;
+
+}
+
+document.getElementById("load-archive")
+    .addEventListener("click", () => {
+
+        archiveCount += 6;
+
+        renderArchive();
+
+    });
+
+
+// EDITOR EVENTS
+
+function handleDraftChange() {
+
+    updateForm();
+
+    saveDraft();
+
+}
+
+content.addEventListener(
+    "input",
+    handleDraftChange
+);
+
+titleInput.addEventListener(
+    "input",
+    handleDraftChange
+);
+
+category.addEventListener(
+    "change",
+    handleDraftChange
+);
+
+document.getElementById("save-button")
+    .addEventListener("click", () => {
+
+        if (saveDraft()) {
+
+            message.textContent =
+                "Your draft has been saved in this browser.";
+
+        } else {
+
+            message.textContent =
+                "Your draft could not be saved. " +
+                "Please download a copy.";
+
+        }
+
+        renderArchive();
+
+    });
+
+document.getElementById("continue-current")
+    .addEventListener("click", () => {
+
+        selectPrompt(currentWeek.number);
+
+    });
+
+document.getElementById("return-current")
+    .addEventListener("click", () => {
+
+        selectPrompt(currentWeek.number);
+
+    });
+
+
+// CLEAR DRAFT
+
+document.getElementById("clear-button")
+    .addEventListener("click", () => {
+
+        if (!confirm(
+            "Delete the saved draft for this prompt?"
+        )) return;
+
+        const key = String(selectedWeek.number);
+
+        const previous = drafts[key];
+
+        delete drafts[key];
+
+        if (!persistDrafts()) {
+
+            if (previous) drafts[key] = previous;
+
+            message.textContent =
+                "Could not delete the saved draft.";
+
+            return;
+
+        }
+
+        titleInput.value = "";
+
+        content.value = "";
+
+        category.value = "";
+
+        saveStatus.textContent = "Ready to write";
+
+        message.textContent =
+            "This prompt's draft has been cleared.";
+
+        updateForm();
+
+        renderArchive();
+
+    });
+
+
+// DOWNLOAD WRITING
+
+document.getElementById("download-button")
+    .addEventListener("click", () => {
+
+        if (!content.value.trim()) {
+
+            message.textContent =
+                "Write something before downloading.";
+
+            return;
+
+        }
+
+        const title =
+            titleInput.value.trim() || "The Unwritten";
+
+        const text =
+
+            title + "\n" +
+
+            (category.value || "Creative Writing") +
+
+            "\n" +
+
+            formatDate(selectedWeek.start) +
+
+            "\n\n" +
+
+            selectedWeek.sentence + " " +
+
+            content.value;
+
+        const blob = new Blob(
+
+            [text],
+
+            { type: "text/plain;charset=utf-8" }
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+
+            title.replace(/[^a-zA-Z0-9 _-]/g, "_")
+                .slice(0, 100) + ".txt";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => {
+
+            URL.revokeObjectURL(url);
+
+        }, 1000);
+
+        message.textContent =
+            "Your writing is ready to keep.";
+
+    });
+
+
+// INITIALIZE PAGE
+
+const initialDraft =
+    drafts[String(selectedWeek.number)];
+
+if (
+    initialDraft &&
+    typeof initialDraft.sentence === "string"
+) {
+
+    selectedWeek = {
+
+        ...selectedWeek,
+
+        sentence: initialDraft.sentence
+
+    };
+
+}
+
+renderCurrentWeek();
+
+loadDraft();
+
+renderArchive();
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+<!-- INTEGRATED WRITER'S TOOLKIT -->
+
+<script src="toolkit-sidebar.js"></script>
+
+<script src="site-design.js"></script>
+
+</body>
+</html>
