@@ -638,11 +638,11 @@
 
     notice.textContent =
         "Formatting is preserved in saved drafts. " +
-        "Public submissions are currently paused.";
+        "Use Submit Anonymously when you are ready to share.";
 
     editor.appendChild(notice);
 
-    // PAUSE LIVE SUBMISSIONS DURING DEVELOPMENT
+    // Keep the legacy form controls hidden; writing-submission.js owns submission.
 
     const form = document.getElementById("writing-form");
 

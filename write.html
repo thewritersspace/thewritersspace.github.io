@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -500,9 +499,9 @@ footer {
             </p>
 
             <p>
-                Once public submissions become available,
-                writing will require moderation before
-                publication.
+                When submissions are available, your writing
+                can appear publicly after a successful submission.
+                Readers can report concerns to the moderation team.
             </p>
 
         </div>
@@ -529,7 +528,7 @@ footer {
             </p>
 
             <p>
-                Draft saving is coming in the next update.
+                Drafts can be saved on this browser.
                 Keep a separate copy of important writing
                 before refreshing or leaving this page.
             </p>
@@ -547,8 +546,8 @@ footer {
             >
 
             <span>
-                I understand that approved writing
-                will be public, and I agree to respect
+                I understand that submitted writing may
+                be public, and I agree to respect
                 the community guidelines.
             </span>
 
@@ -682,7 +681,7 @@ function updateForm() {
 
         words + (words === 1 ? " word" : " words");
 
-    // Public submissions remain paused.
+    // Keep the legacy form button disabled; writing-submission.js owns the visible submission button.
 
     submitButton.disabled = true;
 

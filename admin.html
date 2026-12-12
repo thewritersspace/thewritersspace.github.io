@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Editor's Desk | The Writer's Space</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e9;
+    color: #40362e;
+    font-family: Georgia, serif;
+}
+
+header {
+    padding: 24px 6%;
+    border-bottom: 1px solid #d6c9b7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: #40362e;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.small-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #89735b;
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+h2, h3 {
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #89735b;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.login-card {
+    max-width: 430px;
+    margin: 10px auto 70px;
+    padding: 35px;
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d6c9b7;
+    border-radius: 4px;
+    background: #f7f2e9;
+    color: #40362e;
+    font: 15px Georgia, serif;
+}
+
+button {
+    padding: 12px 20px;
+    border: 1px solid #89735b;
+    border-radius: 5px;
+    background: #89735b;
+    color: white;
+    font: 14px Georgia, serif;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid #89735b;
+    outline-offset: 4px;
+}
+
+.login-button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.message {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #98574b;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px 70px;
+}
+
+.workspaces {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.workspace {
+    text-align: left;
+    background: #fffaf2;
+    color: #40362e;
+    border: 1px solid #d6c9b7;
+    border-radius: 8px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.workspace:hover {
+    background: #eee5d7;
+}
+
+.workspace.active {
+    background: #e9decc;
+    border-color: #89735b;
+}
+
+.workspace-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #89735b;
+}
+
+.workspace-title {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.workspace-description {
+    color: #796b5d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 6px;
+    padding: 25px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 38px;
+    margin: 10px;
+}
+
+.stat-label {
+    color: #89735b;
+    font-size: 14px;
+}
+
+.notice {
+    padding: 18px;
+    background: #eee5d7;
+    border-left: 3px solid #89735b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.tab {
+    background: transparent;
+    color: #40362e;
+}
+
+.tab.active {
+    background: #89735b;
+    color: white;
+}
+
+.submission {
+    background: #fffaf2;
+    border: 1px solid #d6c9b7;
+    border-radius: 7px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.submission-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #89735b;
+}
+
+.status {
+    font-size: 12px;
+    background: #eee5d7;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.status.pending,
+.status.unread {
+    background: #eee2c8;
+    color: #80683d;
+}
+
+.status.resolved,
+.status.read {
+    background: #dce6d6;
+    color: #52684b;
+}
+
+.status.dismissed {
+    background: #efdbd6;
+    color: #98574b;
+}
+
+.writing {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+    padding: 15px 0;
+}
+
+.report-reason {
+    background: #eee5d7;
+    border-left: 3px solid #89735b;
+    padding: 16px;
+    margin: 20px 0;
+    line-height: 1.7;
+}
+
+.report-date {
+    color: #89735b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.approve {
+    background: #667b60;
+    border-color: #667b60;
+}
+
+.reject {
+    background: #a16d60;
+    border-color: #a16d60;
+}
+
+.hold {
+    background: transparent;
+    color: #40362e;
+}
+
+.empty {
+    padding: 40px;
+    text-align: center;
+    color: #89735b;
+    border: 1px dashed #d6c9b7;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #d6c9b7;
+    color: #89735b;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .workspaces {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    header a {
+        font-size: 17px;
+    }
+
+    .login-card {
+        margin: 10px 20px 50px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px 5px;
+    }
+
+    .submission {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">The Writer's Space</a>
+    <button id="logout-button" hidden>Sign Out</button>
+</header>
+
+<section class="hero">
+    <div class="small-label">Administration</div>
+
+    <h1>The Editor's Desk</h1>
+
+    <p class="subtitle">
+        Every voice deserves a space.
+    </p>
+</section>
+
+<section id="login-section" class="login-card">
+
+    <h2>Welcome to the Desk</h2>
+
+    <p class="subtitle">
+        Sign in to manage the community.
+    </p>
+
+    <form id="login-form">
+
+        <label for="email">Email Address</label>
+
+        <input id="email"
+               type="email"
+               autocomplete="username"
+               required>
+
+        <label for="password">Password</label>
+
+        <input id="password"
+               type="password"
+               autocomplete="current-password"
+               required>
+
+        <button id="login-button"
+                class="login-button"
+                type="submit">
+            Enter the Desk
+        </button>
+
+        <p id="login-message"
+           class="message"
+           role="status"></p>
+
+    </form>
+</section>
+
+<main id="dashboard" class="dashboard" hidden>
+
+    <div class="notice" id="desk-mode">
+        <strong>Testing Mode</strong><br>
+        Reports use fictional database records.
+        Contact messages use temporary fictional examples.
+        No live content or messages are affected.
+    </div>
+
+    <div class="workspaces">
+
+        <button type="button"
+                class="workspace active"
+                data-workspace="reported-posts"
+                aria-pressed="true">
+
+            <div class="workspace-icon">⚐</div>
+
+            <div class="workspace-title">
+                Reported Posts
+            </div>
+
+            <div class="workspace-description">
+                Manage reports concerning published writing.
+            </div>
+        </button>
+
+        <button type="button"
+                class="workspace"
+                data-workspace="reported-comments"
+                aria-pressed="false">
+
+            <div class="workspace-icon">✧</div>
+
+            <div class="workspace-title">
+                Reported Comments
+            </div>
+
+            <div class="workspace-description">
+                Manage reports concerning reader feedback.
+            </div>
+        </button>
+
+        <button type="button"
+                class="workspace"
+                data-workspace="contact"
+                aria-pressed="false">
+
+            <div class="workspace-icon">✉</div>
+
+            <div class="workspace-title">
+                Contact Messages
+            </div>
+
+            <div class="workspace-description">
+                View suggestions, questions and concerns.
+            </div>
+        </button>
+
+    </div>
+
+    <div id="stats" class="stats"></div>
+
+    <h2 id="workspace-heading"></h2>
+
+    <p id="workspace-description"
+       class="subtitle"></p>
+
+    <div id="tabs" class="tabs"></div>
+
+    <p id="dashboard-message"
+       class="message"
+       role="status"></p>
+
+    <div id="submission-list"></div>
+
+</main>
+
+<footer>
+    The Writer's Space · The Editor's Desk
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const loginSection = $("login-section");
+const dashboard = $("dashboard");
+const loginMessage = $("login-message");
+const loginButton = $("login-button");
+const logoutButton = $("logout-button");
+const dashboardMessage = $("dashboard-message");
+
+const workspaceButtons =
+    document.querySelectorAll(".workspace");
+
+let adminClient;
+let reports = [];
+let contacts = [];
+
+let currentWorkspace = "reported-posts";
+let currentFilter = "pending";
+let updating = false;
+let signedIn = false;
+let liveDesk = false;
+
+const reportFilters = {
+    pending: "Pending",
+    resolved: "Resolved",
+    dismissed: "Dismissed",
+    held: "On Hold"
+};
+
+const contactFilters = {
+    unread: "Unread",
+    read: "Read",
+    archived: "Archived"
+};
+
+try {
+    adminClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+        {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: true
+            }
+        }
+    );
+} catch (error) {
+    console.error(error);
+
+    loginMessage.textContent =
+        "Could not connect to Supabase.";
+
+    loginButton.disabled = true;
+}
+
+function createElement(tag, className, content) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (content !== undefined) {
+        element.textContent = content;
+    }
+
+    return element;
+}
+
+function formatDate(value) {
+
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? ""
+        : date.toLocaleString();
+}
+
+function createTestContacts() {
+
+    return [
+        {
+            id: "example-contact-1",
+            type: "Feature Suggestion",
+            subject: "More writing prompts",
+            message:
+                "Fictional example: It would be nice to have more poetry prompts.",
+            status: "unread",
+            created_at: new Date().toISOString()
+        }
+    ];
+}
+
+async function editorRPC(name, args = {}) {
+    const {data, error} = await adminClient.rpc(name, args);
+    if (error) throw error;
+    return data;
+}
+
+async function loadReports() {
+    if (liveDesk) {
+        const result = await editorRPC("editor_workspace");
+        if (!result || !Array.isArray(result.reports) || !Array.isArray(result.contacts)) {
+            throw new Error("The Editor’s Desk response was incomplete.");
+        }
+        reports = result.reports;
+        contacts = result.contacts;
+        return;
+    }
+
+    const { data, error } = await adminClient
+        .from("reports_test")
+        .select(`
+            id,
+            content_type,
+            content_reference,
+            reason,
+            details,
+            status,
+            created_at,
+            reviewed_at
+        `)
+        .order("created_at", {
+            ascending: false
+        });
+
+    if (error) throw error;
+
+    reports = data || [];
+}
+
+async function verifyAdmin() {
+
+    const { data, error } =
+        await adminClient.rpc("is_admin");
+
+    if (error || data !== true) {
+        throw new Error(
+            "Administrator access is required."
+        );
+    }
+}
+
+$("login-form").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        if (!adminClient || loginButton.disabled) return;
+
+        loginButton.disabled = true;
+
+        loginMessage.textContent =
+            "Checking your credentials...";
+
+        try {
+
+            const { error } =
+                await adminClient.auth.signInWithPassword({
+                    email: $("email").value.trim(),
+                    password: $("password").value
+                });
+
+            if (error) {
+                throw new Error(
+                    "Unable to sign in. Check your credentials."
+                );
+            }
+
+            await verifyAdmin();
+            const mode = await adminClient.rpc("editor_status");
+            liveDesk = !mode.error && mode.data === true;
+            await loadReports();
+            if (!liveDesk) contacts = createTestContacts();
+            $("desk-mode").textContent = liveDesk
+                ? "Editor’s Desk — restricted to authorized moderators."
+                : "Testing Mode — fictional reports and contact examples only. No live content is affected.";
+            signedIn = true;
+
+            currentWorkspace = "reported-posts";
+            currentFilter = "pending";
+
+            loginSection.hidden = true;
+            dashboard.hidden = false;
+            logoutButton.hidden = false;
+
+            loginMessage.textContent = "";
+
+            renderDashboard();
+
+        } catch (error) {
+
+            console.error(error);
+
+            resetDashboard();
+
+            try {
+                await adminClient.auth.signOut();
+            } catch (signOutError) {
+                console.error(signOutError);
+            }
+
+            loginMessage.textContent =
+                error.message || "Unable to sign in.";
+
+        } finally {
+
+            $("password").value = "";
+            loginButton.disabled = false;
+
+        }
+    }
+);
+
+function resetDashboard() {
+
+    signedIn = false;
+    liveDesk = false;
+
+    reports = [];
+    contacts = [];
+
+    currentWorkspace = "reported-posts";
+    currentFilter = "pending";
+
+    dashboard.hidden = true;
+    logoutButton.hidden = true;
+    loginSection.hidden = false;
+
+    $("submission-list").replaceChildren();
+    $("stats").replaceChildren();
+    $("tabs").replaceChildren();
+
+    dashboardMessage.textContent = "";
+}
+
+logoutButton.addEventListener("click", async () => {
+
+    if (updating) return;
+
+    setUpdating(true);
+
+    try {
+
+        const { error } =
+            await adminClient.auth.signOut();
+
+        if (error) throw error;
+
+        resetDashboard();
+
+        $("login-form").reset();
+
+        loginMessage.textContent =
+            "You have been signed out.";
+
+    } catch (error) {
+
+        dashboardMessage.textContent =
+            "Could not sign out. Please try again.";
+
+    } finally {
+
+        setUpdating(false);
+
+    }
+});
+
+function getCurrentItems() {
+
+    if (currentWorkspace === "contact") {
+        return contacts;
+    }
+
+    if (currentWorkspace === "reported-posts") {
+
+        return reports.filter(
+            item => item.content_type === "writing"
+        );
+    }
+
+    return reports.filter(
+        item => item.content_type === "feedback"
+    );
+}
+
+function getFilters() {
+
+    return currentWorkspace === "contact"
+        ? contactFilters
+        : reportFilters;
+}
+
+function setUpdating(value) {
+
+    updating = value;
+
+    logoutButton.disabled = value;
+
+    document.querySelectorAll(
+        ".workspace, .tab, .actions button"
+    ).forEach(button => {
+        button.disabled = value;
+    });
+}
+
+function renderStatistics(items) {
+
+    const stats = $("stats");
+
+    stats.replaceChildren();
+
+    Object.entries(getFilters()).forEach(
+        ([status, label]) => {
+
+            const card = createElement("div", "stat");
+
+            const count = items.filter(
+                item => item.status === status
+            ).length;
+
+            card.append(
+                createElement(
+                    "div",
+                    "stat-number",
+                    count
+                ),
+                createElement(
+                    "div",
+                    "stat-label",
+                    label
+                )
+            );
+
+            stats.appendChild(card);
+        }
+    );
+}
+
+function renderFilters() {
+
+    const tabs = $("tabs");
+
+    tabs.replaceChildren();
+
+    const filters = {
+        ...getFilters(),
+        all: "All"
+    };
+
+    Object.entries(filters).forEach(
+        ([value, label]) => {
+
+            const active = currentFilter === value;
+
+            const button = createElement(
+                "button",
+                active ? "tab active" : "tab",
+                label
+            );
+
+            button.type = "button";
+            button.disabled = updating;
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            button.addEventListener("click", () => {
+
+                if (updating) return;
+
+                currentFilter = value;
+
+                dashboardMessage.textContent = "";
+
+                renderDashboard();
+            });
+
+            tabs.appendChild(button);
+        }
+    );
+}
+
+function createCardHeader(category, status) {
+
+    const top = createElement(
+        "div",
+        "submission-top"
+    );
+
+    top.append(
+        createElement(
+            "span",
+            "category",
+            category
+        ),
+        createElement(
+            "span",
+            "status " + status,
+            status === "held"
+                ? "ON HOLD"
+                : status.toUpperCase()
+        )
+    );
+
+    return top;
+}
+
+function createAction(label, className, callback) {
+
+    const button = createElement(
+        "button",
+        className,
+        label
+    );
+
+    button.type = "button";
+    button.disabled = updating;
+
+    button.addEventListener("click", callback);
+
+    return button;
+}
+
+async function changeReportStatus(id, status) {
+
+    if (updating || !signedIn) return;
+
+    if (!Object.hasOwn(reportFilters, status)) return;
+
+    setUpdating(true);
+
+    dashboardMessage.textContent =
+        "Saving report status...";
+
+    let saved = false;
+
+    try {
+
+        await verifyAdmin();
+
+        if (liveDesk) {
+            WSCommunity.confirmed(await editorRPC("editor_action", {
+                item_kind: "report", item_id: id, action_name: status
+            }));
+            saved = true;
+            await loadReports();
+            dashboardMessage.textContent = "Report status updated.";
+            renderDashboard();
+            return;
+        }
+        const { data, error } = await adminClient
+            .from("reports_test")
+            .update({
+                status: status,
+                reviewed_at: status === "pending"
+                    ? null
+                    : new Date().toISOString()
+            })
+            .eq("id", id)
+            .select("id");
+
+        if (error) throw error;
+
+        if (!data || data.length !== 1) {
+            throw new Error("Update was not authorized.");
+        }
+
+        saved = true;
+
+        await loadReports();
+
+        dashboardMessage.textContent =
+            "Test report updated successfully.";
+
+        renderDashboard();
+
+    } catch (error) {
+
+        console.error(error);
+
+        dashboardMessage.textContent = saved
+            ? "Saved, but unable to refresh reports."
+            : "Could not update the report.";
+
+    } finally {
+
+        setUpdating(false);
+
+    }
+}
+
+async function changeContactStatus(id, status) {
+
+    if (!signedIn || updating) return;
+
+    if (!Object.hasOwn(contactFilters, status)) return;
+
+    const item = contacts.find(
+        contact => contact.id === id
+    );
+
+    if (!item) return;
+
+    if (liveDesk) {
+        setUpdating(true);
+        try {
+            await verifyAdmin();
+            WSCommunity.confirmed(await editorRPC("editor_action", {
+                item_kind: "contact", item_id: id, action_name: status
+            }));
+            await loadReports();
+            dashboardMessage.textContent = "Contact message updated.";
+            renderDashboard();
+        } catch (error) {
+            console.error(error);
+            dashboardMessage.textContent = "Unable to confirm the update. Please sign in again to refresh.";
+        } finally {
+            setUpdating(false);
+        }
+        return;
+    }
+    item.status = status;
+
+    dashboardMessage.textContent =
+        "Fictional message updated for this session.";
+
+    renderDashboard();
+}
+
+async function changeContentVisibility(item, action) {
+    if (!liveDesk || !signedIn || updating) return;
+    if (!confirm(action === "remove"
+        ? "Hide this reported content from public readers?"
+        : "Restore this reported content to public readers?")) return;
+    setUpdating(true);
+    try {
+        await verifyAdmin();
+        WSCommunity.confirmed(await editorRPC("editor_action", {
+            item_kind: "report", item_id: item.id, action_name: action
+        }));
+        await loadReports();
+        dashboardMessage.textContent = action === "remove"
+            ? "Reported content has been hidden." : "Reported content has been restored.";
+        renderDashboard();
+    } catch (error) {
+        console.error(error);
+        dashboardMessage.textContent = "Could not confirm the change. Please sign in again to refresh.";
+    } finally {
+        setUpdating(false);
+    }
+}
+
+function createReportCard(item) {
+
+    const card = createElement(
+        "article",
+        "submission"
+    );
+
+    const category = item.content_type === "writing"
+        ? "Reported Post"
+        : "Reported Comment";
+
+    card.append(
+        createCardHeader(category, item.status),
+
+        createElement(
+            "h2",
+            "",
+            item.content_reference || "Unknown reference"
+        ),
+
+        createElement(
+            "div",
+            "report-reason",
+            "Reason: " + item.reason
+        ),
+
+        createElement(
+            "div",
+            "writing",
+            item.details || "No additional details."
+        ),
+
+        createElement(
+            "p",
+            "report-date",
+            "Received: " + formatDate(item.created_at)
+        )
+    );
+
+    if (item.reviewed_at) {
+
+        card.appendChild(
+            createElement(
+                "p",
+                "report-date",
+                "Last reviewed: " +
+                formatDate(item.reviewed_at)
+            )
+        );
+    }
+
+    const actions = createElement("div", "actions");
+
+    if (
+        item.status === "pending" ||
+        item.status === "held"
+    ) {
+
+        actions.append(
+            createAction(
+                "Resolve Report",
+                "approve",
+                () => changeReportStatus(
+                    item.id,
+                    "resolved"
+                )
+            ),
+
+            createAction(
+                "Dismiss Report",
+                "reject",
+                () => changeReportStatus(
+                    item.id,
+                    "dismissed"
+                )
+            )
+        );
+
+        if (item.status === "pending") {
+
+            actions.appendChild(
+                createAction(
+                    "Hold for Review",
+                    "hold",
+                    () => changeReportStatus(
+                        item.id,
+                        "held"
+                    )
+                )
+            );
+        }
+    }
+
+    if (item.status !== "pending") {
+
+        actions.appendChild(
+            createAction(
+                "Reopen Report",
+                "hold",
+                () => changeReportStatus(
+                    item.id,
+                    "pending"
+                )
+            )
+        );
+    }
+
+    if (liveDesk && (item.post_id || item.feedback_id)) {
+        const hidden = item.content_hidden === true;
+        if (typeof item.content_excerpt === "string" && item.content_excerpt) {
+            card.appendChild(createElement("div", "writing", item.content_excerpt));
+        }
+        card.appendChild(createElement("p", "subtitle",
+            hidden ? "Reported content is hidden." : "Reported content is currently visible."));
+        actions.appendChild(createAction(
+            hidden ? "Restore Content" : "Remove Content",
+            hidden ? "approve" : "reject",
+            () => changeContentVisibility(item, hidden ? "restore" : "remove")
+        ));
+    }
+
+    card.appendChild(actions);
+    if (!liveDesk) card.appendChild(createElement("p", "subtitle",
+        "These actions update the test report only. They do not remove published content."));
+
+    return card;
+}
+
+function createContactCard(item) {
+
+    const card = createElement(
+        "article",
+        "submission"
+    );
+
+    card.append(
+        createCardHeader(item.type, item.status),
+
+        createElement(
+            "h2",
+            "",
+            item.subject
+        ),
+
+        createElement(
+            "div",
+            "writing",
+            item.message
+        ),
+
+        createElement(
+            "p",
+            "report-date",
+            "Received: " + formatDate(item.created_at)
+        )
+    );
+
+    const actions = createElement("div", "actions");
+
+    if (item.status === "unread") {
+
+        actions.appendChild(
+            createAction(
+                "Mark as Read",
+                "approve",
+                () => changeContactStatus(
+                    item.id,
+                    "read"
+                )
+            )
+        );
+
+    } else {
+
+        actions.appendChild(
+            createAction(
+                "Mark as Unread",
+                "hold",
+                () => changeContactStatus(
+                    item.id,
+                    "unread"
+                )
+            )
+        );
+    }
+
+    if (item.status !== "archived") {
+
+        actions.appendChild(
+            createAction(
+                "Archive",
+                "hold",
+                () => changeContactStatus(
+                    item.id,
+                    "archived"
+                )
+            )
+        );
+
+    } else {
+
+        actions.appendChild(
+            createAction(
+                "Restore",
+                "hold",
+                () => changeContactStatus(
+                    item.id,
+                    "read"
+                )
+            )
+        );
+    }
+
+    card.appendChild(actions);
+
+    return card;
+}
+
+function renderDashboard() {
+
+    if (!signedIn) return;
+
+    workspaceButtons.forEach(button => {
+
+        const active =
+            button.dataset.workspace === currentWorkspace;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+    });
+
+    const headings = {
+
+        "reported-posts": [
+            "Reported Posts",
+            "Manage concerns about published writing."
+        ],
+
+        "reported-comments": [
+            "Reported Comments",
+            "Keep reader feedback respectful and constructive."
+        ],
+
+        contact: [
+            "Contact Messages",
+            "Every great community begins with listening."
+        ]
+    };
+
+    const [heading, description] =
+        headings[currentWorkspace];
+
+    $("workspace-heading").textContent = heading;
+
+    $("workspace-description").textContent =
+        description;
+
+    const items = getCurrentItems();
+
+    renderStatistics(items);
+    renderFilters();
+
+    const list = $("submission-list");
+
+    list.replaceChildren();
+
+    const filtered = items.filter(item =>
+        currentFilter === "all" ||
+        item.status === currentFilter
+    );
+
+    if (!filtered.length) {
+
+        list.appendChild(
+            createElement(
+                "div",
+                "empty",
+                "There are no items in this section."
+            )
+        );
+
+        return;
+    }
+
+    filtered.forEach(item => {
+
+        list.appendChild(
+            currentWorkspace === "contact"
+                ? createContactCard(item)
+                : createReportCard(item)
+        );
+    });
+}
+
+workspaceButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (updating || !signedIn) return;
+
+        currentWorkspace = button.dataset.workspace;
+
+        currentFilter =
+            currentWorkspace === "contact"
+                ? "unread"
+                : "pending";
+
+        dashboardMessage.textContent = "";
+
+        renderDashboard();
+    });
+});
+
+</script>
+
+</body>
+</html>

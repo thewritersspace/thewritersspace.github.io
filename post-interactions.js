@@ -1,4 +1,3 @@
-
 (() => {
 
     const reactions = [
@@ -635,6 +634,24 @@
     let backgroundElements = [];
 
     let pendingFeedback = null;
+    let savingFeedback = false;
+
+    const feedbackDraftKey = "writersSpaceFeedbackDrafts_v1";
+
+const feedbackDrafts = loadStorage(feedbackDraftKey);
+
+form.addEventListener("input", () => {
+
+    if (!activePost) return;
+
+    feedbackDrafts[String(activePost.id)] = {
+        positive: positiveInput.value,
+        improvement: improvementInput.value
+    };
+
+    saveStorage(feedbackDraftKey, feedbackDrafts);
+
+});
 
     let requestVersion = 0;
 
@@ -745,6 +762,9 @@
     async function fetchTestFeedback(post) {
 
         if (post.sample) return [];
+        if ((await WSCommunity.status()).feedback) {
+            return WSCommunity.rpc("get_public_feedback", {target_post_id: post.id});
+        }
 
         const response = await fetch(
 
@@ -794,6 +814,8 @@
         const version = ++requestVersion;
 
         const postId = String(post.id);
+        const live = !post.sample && (await WSCommunity.status()).feedback;
+        if (version !== requestVersion || activePost !== post) return;
 
         readContent.replaceChildren();
 
@@ -801,7 +823,7 @@
 
         testLabel.className = "ws-test-label";
 
-        testLabel.textContent = "FEEDBACK TEST MODE";
+        testLabel.textContent = live ? "READER FEEDBACK" : "FEEDBACK TEST MODE";
 
         readContent.appendChild(testLabel);
 
@@ -809,7 +831,7 @@
         // DISPLAY LOCAL TEST COMMENTS
 
         const localComments =
-            Array.isArray(savedFeedback[postId])
+            !live && Array.isArray(savedFeedback[postId])
                 ? savedFeedback[postId]
                 : [];
 
@@ -878,7 +900,7 @@
 
             readContent,
 
-            "Loading example feedback..."
+            live ? "Loading reader feedback…" : "Loading example feedback..."
 
         );
 
@@ -895,22 +917,19 @@
             loadingNotice.remove();
 
             comments.forEach(item => {
-
-                readContent.appendChild(
-
-                    feedbackCard(
-
-                        "Example Reader — Fictional",
-
-                        formatFeedback(
-                            item.positive_feedback,
-                            item.improvement
-                        )
-
-                    )
-
+                const card = feedbackCard(
+                    live ? "Anonymous Reader" : "Example Reader — Fictional",
+                    formatFeedback(item.positive_feedback, item.improvement)
                 );
-
+                if (live && item.id) {
+                    const link = document.createElement("a");
+                    link.className = "ws-report";
+                    link.textContent = "Report this comment";
+                    link.href = "contact.html?type=report&post=" +
+                        encodeURIComponent(postId) + "&feedback=" + encodeURIComponent(item.id);
+                    card.appendChild(link);
+                }
+                readContent.appendChild(card);
             });
 
             if (
@@ -937,14 +956,14 @@
 
             loadingNotice.textContent =
 
-                "Database examples could not be loaded. " +
-                "Your local test feedback is still available.";
+                live ? "Reader feedback could not be loaded. Please try again." :
+                "Database examples could not be loaded. Your local test feedback is still available.";
 
             console.error(error);
 
         }
 
-        addNotice(
+        if (!live) addNotice(
 
             readContent,
 
@@ -991,11 +1010,26 @@
 
         form.reset();
 
+        const draft = feedbackDrafts[String(post.id)];
+
+if (draft) {
+    positiveInput.value = draft.positive || "";
+    improvementInput.value = draft.improvement || "";
+}
+
         resetPreview();
 
         formMessage.textContent =
             "Testing mode. Use fictional feedback only.";
 
+        saveButton.textContent = "Save Test Feedback";
+        WSCommunity.status().then(features => {
+            if (activePost !== post) return;
+            if (features.feedback && !post.sample) {
+                formMessage.textContent = "Share thoughtful feedback anonymously.";
+                saveButton.textContent = "Submit Feedback";
+            }
+        });
         switchTab("read");
 
         backgroundElements = [
@@ -1042,7 +1076,7 @@
 
     function closeFeedback() {
 
-        if (!drawer.classList.contains("open")) return;
+        if (!drawer.classList.contains("open") || savingFeedback) return;
 
         requestVersion++;
 
@@ -1065,6 +1099,8 @@
         backgroundElements = [];
 
         activePost = null;
+
+
 
         form.reset();
 
@@ -1154,7 +1190,7 @@
 
         event.preventDefault();
 
-        if (!activePost) return;
+        if (!activePost || savingFeedback) return;
 
         resetPreview();
 
@@ -1262,6 +1298,7 @@
 
     editButton.addEventListener("click", () => {
 
+        if (savingFeedback) return;
         resetPreview();
 
         positiveInput.focus();
@@ -1274,13 +1311,58 @@
 
     // SAVE TEST FEEDBACK LOCALLY
 
-    saveButton.addEventListener("click", () => {
+    saveButton.addEventListener("click", async () => {
 
-        if (!activePost || !pendingFeedback) return;
+    if (!activePost || !pendingFeedback || savingFeedback) return;
 
+    const confirmed = window.confirm(
+        "Before you share your words...\n\n" +
+        "Behind every piece of writing is a person.\n\n" +
+        "Is your feedback respectful, constructive, " +
+        "and free from bullying or personal attacks?\n\n" +
+        "Select OK to continue or Cancel to reconsider."
+    );
+
+    if (!confirmed) return;
         const postId = String(activePost.id);
 
         if (pendingFeedback.postId !== postId) return;
+
+        savingFeedback = true;
+        saveButton.disabled = true;
+        editButton.disabled = true;
+        positiveInput.disabled = true;
+        improvementInput.disabled = true;
+        try {
+            const live = !activePost.sample && (await WSCommunity.status()).feedback;
+            if (live) {
+                const result = WSCommunity.confirmed(await WSCommunity.send("feedback", "submit_feedback", {
+                    target_post_id: postId,
+                    positive_feedback: pendingFeedback.positive,
+                    improvement: pendingFeedback.improvement,
+                    browser_token: WSCommunity.token()
+                }));
+                delete feedbackDrafts[postId];
+                saveStorage(feedbackDraftKey, feedbackDrafts);
+                form.reset();
+                resetPreview();
+                formMessage.textContent = result.status === "published"
+                    ? "Your feedback has been published."
+                    : "Your feedback has been submitted for review.";
+                if (result.status === "published") loadTestFeedback(activePost);
+                return;
+            }
+        } catch(error) {
+            console.error(error);
+            formMessage.textContent = "Feedback could not be confirmed. Your draft remains here.";
+            return;
+        } finally {
+            savingFeedback = false;
+            saveButton.disabled = false;
+            editButton.disabled = false;
+            positiveInput.disabled = false;
+            improvementInput.disabled = false;
+        }
 
         const comments =
             Array.isArray(savedFeedback[postId])
@@ -1340,6 +1422,8 @@
 
         }
 
+        delete feedbackDrafts[postId];
+        saveStorage(feedbackDraftKey, feedbackDrafts);
         form.reset();
 
         resetPreview();
@@ -1358,6 +1442,36 @@
 
     // ADD INTERACTIONS TO ANY POST
 
+async function getAppreciationCounts(postId) {
+    const response = await fetch(
+        SUPABASE_URL +
+        "/rest/v1/rpc/get_appreciation_counts",
+        {
+            method: "POST",
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                target_post_id: postId
+            })
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load appreciations");
+    }
+
+    const rows = await response.json();
+
+    return Object.fromEntries(
+        rows.map(row => [
+            row.reaction,
+            Number(row.total)
+        ])
+    );
+}
+
     function attach(article, post) {
 
         if (article.dataset.wsInteractions === "true") {
@@ -1369,6 +1483,14 @@
         article.dataset.wsInteractions = "true";
 
         const postId = String(post.id);
+
+        let appreciationCounts = {};
+        let live = false;
+        let ready = false;
+        let busy = false;
+        let liveSelected = [];
+        const reactionButtons = [];
+const reactionUpdates = [];
 
         const actions = document.createElement("div");
 
@@ -1395,6 +1517,7 @@
 
             function getSelected() {
 
+                if (live) return liveSelected;
                 return Array.isArray(saved[postId])
 
                     ? saved[postId].filter(
@@ -1415,9 +1538,12 @@
                     selected
                 );
 
-                button.textContent =
-                    (selected ? "♥ " : "♡ ") +
-                    reaction;
+                const count = appreciationCounts[reaction] || 0;
+
+button.textContent =
+    (selected ? "♥ " : "♡ ") +
+    reaction +
+    (count > 0 ? " · " + count : "");
 
                 button.setAttribute(
                     "aria-pressed",
@@ -1427,8 +1553,34 @@
             }
 
             updateButton();
+            button.disabled = true;
+            reactionButtons.push(button);
+            reactionUpdates.push(updateButton);
 
-            button.addEventListener("click", () => {
+            button.addEventListener("click", async () => {
+                if (!ready || busy) return;
+                if (live) {
+                    busy = true;
+                    reactionButtons.forEach(b => b.disabled = true);
+                    try {
+                        WSCommunity.confirmed(await WSCommunity.send("appreciations", "set_appreciation", {
+                            target_post_id: postId,
+                            reaction_name: reaction,
+                            browser_token: WSCommunity.token(),
+                            selected: !getSelected().includes(reaction)
+                        }));
+                        await refreshAppreciations();
+                        message.textContent = "Your appreciation has been updated.";
+                    } catch(error) {
+                        message.textContent = "Could not confirm your appreciation. Reload to check its status.";
+                        ready = false;
+                        console.error(error);
+                    } finally {
+                        busy = false;
+                        reactionButtons.forEach(b => b.disabled = !ready);
+                    }
+                    return;
+                }
 
                 let selected = getSelected();
 
@@ -1488,6 +1640,33 @@
 
         });
 
+        async function refreshAppreciations() {
+            const [counts, selections] = await Promise.all([
+                getAppreciationCounts(postId),
+                WSCommunity.rpc("get_my_appreciations", {
+                    target_post_id: postId, browser_token: WSCommunity.token()
+                })
+            ]);
+            appreciationCounts = counts;
+            liveSelected = selections.filter(value => reactions.includes(value));
+            reactionUpdates.forEach(update => update());
+        }
+
+        WSCommunity.status().then(async features => {
+            live = !post.sample && features.appreciations;
+            if (live) {
+                try {
+                    await refreshAppreciations();
+                    message.textContent = "Appreciations are shared with all readers.";
+                } catch(error) {
+                    message.textContent = "Appreciations could not be loaded. Please refresh.";
+                    console.error(error);
+                    return;
+                }
+            }
+            ready = true;
+            reactionButtons.forEach(b => b.disabled = false);
+        });
 
         // FEEDBACK BUTTON
 
@@ -1542,6 +1721,16 @@
 
         bottom.appendChild(feedbackButton);
 
+const safetyNotice = document.createElement("p");
+
+safetyNotice.className = "ws-message";
+
+safetyNotice.textContent =
+    "Every voice deserves respect. If you encounter " +
+    "bullying, harassment or inappropriate content, " +
+    "please use our reporting option.";
+
+article.appendChild(safetyNotice);
 
         // REPORT LINK
 
